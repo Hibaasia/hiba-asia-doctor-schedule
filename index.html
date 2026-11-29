@@ -4980,7 +4980,9 @@ function render(){
 
  document.getElementById("doctors").innerHTML = rows.map(d => {
    let activeSess = getActiveSessions(d);
-   let sessions = activeSess.map(formatSession).join(" &nbsp; | &nbsp; ");
+let sessions = activeSess.map((s,i) =>
+  `<div class="shift-time"><span>SHIFT ${i+1}</span><b>${formatSession(s)}</b></div>`
+).join("");
    let cls = d.leave ? "leave" : (d.dayOff ? "off" : (d.live ? "live" : "soon"));
    let statusText = d.leave ? "ON LEAVE · VACATION (أجازة)" : (d.dayOff ? "OFF TODAY · إجازة اليوم" : (d.consultationClosed ? "CONSULTING CLOSED · انتهى الكشف" : (d.live ? "ON DUTY · مناوب الآن" : "UPCOMING · القادم")));
    let countHtml = d.leave
@@ -5613,6 +5615,32 @@ setInterval(refreshCloudSchedule, 20000);
 
 .dept{
   font-weight:800!important;
+}
+
+</style>
+      .dept{
+  font-weight:800!important;
+}
+
+.shift-time{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 10px;
+  margin-top:6px;
+  background:#f0fdfa;
+  border:1px solid #cceee5;
+  border-radius:8px;
+}
+.shift-time span{
+  font-size:11px;
+  font-weight:800;
+  color:#087b60;
+}
+.shift-time b{
+  font-size:14px;
+  color:#173b59;
 }
 
 </style>
