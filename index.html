@@ -5304,6 +5304,7 @@ setInterval(refreshCloudSchedule, 20000);
  function add(text,who){const d=document.createElement('div');d.className='hiba-ai-msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
  function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  function currentDoctors(){return Array.isArray(window.doctors)?window.doctors:(typeof doctors!=='undefined'?doctors:[])}
+      console.log("HIBA DOCTORS:", currentDoctors().length, currentDoctors());
  function docText(d){return [d.name,d.nameAr,d.country,d.dept,d.opd].join(' ')}
  function fmtSessions(d){const arr=(typeof getActiveSessions==='function'?getActiveSessions(d):d.sessions)||[];return arr.map(x=>{const f=v=>{let [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?'PM':'AM')};return f(x[0])+' – '+f(x[1])}).join(' / ')||'Not listed'}
  function reply(q){const t=tr(),n=norm(q),ds=currentDoctors();
