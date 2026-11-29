@@ -5284,11 +5284,19 @@ setInterval(refreshCloudSchedule, 20000);
 <button id="hiba-ai-launch" type="button" aria-label="Open clinic assistant"><span class="assistant-icon" aria-hidden="true">🧑‍⚕️</span><span>Clinic<br>Assistant</span></button>
 <section id="hiba-ai-panel" aria-label="Hiba Asia multilingual clinic assistant">
  <div class="hiba-ai-head"><div><strong>🧑‍⚕️ Hiba Asia Assistant</strong><small>Doctor & clinic information · 24/7 search</small></div><button id="hiba-ai-close" type="button" aria-label="Close">×</button></div>
- <div class="hiba-ai-tools"><select id="hiba-ai-lang" aria-label="Choose language"><option value="en">English</option><option value="ar">العربية</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select></div>
-      <option value="ur">اردو</option>
- <div class="hiba-ai-hint" id="hiba-ai-hint">Ask about doctors, specialties, OPD numbers, duty times or weekly off days.</div>
- <div id="hiba-ai-messages" aria-live="polite"></div>
- <div class="hiba-ai-chips" id="hiba-ai-chips"></div>
+<div class="hiba-ai-tools">
+  <select id="hiba-ai-lang" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+    <option value="ml">മലയാളം</option>
+    <option value="hi">हिन्दी</option>
+    <option value="ur">اردو</option>
+  </select>
+</div>
+<div class="hiba-ai-hint" id="hiba-ai-hint">Ask about doctors, specialties, OPD numbers, duty times or weekly off days.</div>
+<div id="hiba-ai-messages" aria-live="polite"></div>
+<div class="hiba-ai-chips" id="hiba-ai-chips"></div>
+
  <form class="hiba-ai-compose" id="hiba-ai-form"><input id="hiba-ai-input" autocomplete="off" placeholder="Type your question…"><button id="hiba-ai-voice" type="button" aria-label="Voice search" title="Voice search">🎙️</button><button id="hiba-ai-send" type="submit">Send</button></form>
 </section>
 <script>
