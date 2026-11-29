@@ -5464,6 +5464,12 @@ if(localReply !== tr().unknown){
   stopVoice();
   setLang();
   setLanguageDirection();
+
+  if(messages.children.length === 1 && messages.dataset.started){
+    const welcome = messages.querySelector('.hiba-ai-msg.bot');
+    if(welcome) welcome.textContent = tr().welcome;
+  }
+});
 });document.getElementById('hiba-ai-form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});setLang();
 setLanguageDirection();
 })();
