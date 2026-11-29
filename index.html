@@ -5557,7 +5557,14 @@ setInterval(refreshCloudSchedule, 20000);
 }
 
 </style>
-<button id="hiba-ai-launch" type="button" aria-label="Open clinic assistant"><span class="assistant-icon" aria-hidden="true">🧑‍⚕️</span><span>Clinic<br>Assistant</span></button>
+<button id="hiba-ai-launch" type="button" aria-label="Open clinic assistant"><span class="assistant-icon" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+    <circle cx="32" cy="32" r="29" fill="#ffffff"/>
+    <path d="M32 12v12M26 18h12" stroke="#087b60" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 31c0-8 6-13 14-13s14 5 14 13v7c0 8-6 14-14 14S18 46 18 38v-7Z" fill="#d9f5e8" stroke="#087b60" stroke-width="2.5"/>
+    <path d="M25 35h14M32 28v14" stroke="#087b60" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</span><span>Clinic<br>Assistant</span></button>
 <section id="hiba-ai-panel" aria-label="Hiba Asia multilingual clinic assistant">
  <div class="hiba-ai-head"><div><strong>🧑‍⚕️ Hiba Asia Assistant</strong><small>Doctor & clinic information · 24/7 search</small></div><button id="hiba-ai-close" type="button" aria-label="Close">×</button></div>
 <div class="hiba-ai-tools">
