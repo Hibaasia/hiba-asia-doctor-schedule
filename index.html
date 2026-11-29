@@ -5321,7 +5321,6 @@ setInterval(refreshCloudSchedule, 20000);
   else if(/women|gyne|obstet|نساء|ഗൈന|महिला/.test(n))matches=ds.filter(d=>/gyne|obstet/i.test(norm(d.dept)));
   else if(/eye|ophthal|عيون|കണ്ണ്|आंख/.test(n))matches=ds.filter(d=>/ophthal/i.test(norm(d.dept)));
   if(matches.length)return matches.map(d=>d.name+' — '+d.dept+' — OPD '+d.opd+' — '+t.time+': '+fmtSessions(d)+(intentOff?' — '+t.off+': '+d.off:'')).join('\n');
-  if(/clinic|hiba|مركز|عيادة|ക്ലിനിക്|ആശുപത്രി|क्लिनिक/.test(n))return t.clinic;
   return t.unknown;
  }
 
