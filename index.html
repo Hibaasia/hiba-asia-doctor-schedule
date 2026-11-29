@@ -5688,7 +5688,33 @@ setInterval(refreshCloudSchedule, 20000);
   input.dir = isRTL ? 'rtl' : 'ltr';
 }     
  function tr(){return words[lang.value]||words.en}
- function add(text,who){const d=document.createElement('div');d.className='hiba-ai-msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+ function add(text,who){
+  const d=document.createElement('div');
+  d.className='hiba-ai-msg '+who;
+  const mapUrl='https://maps.app.goo.gl/zPagr5yBAAugVfAc7';
+
+  if(String(text).includes(mapUrl)){
+    const parts=String(text).split(mapUrl);
+    d.appendChild(document.createTextNode(parts[0]));
+
+    const a=document.createElement('a');
+    a.href=mapUrl;
+    a.textContent='📍 Open Google Maps';
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.style.cssText='display:inline-block;margin-top:8px;color:#087b60;font-weight:700;text-decoration:underline';
+
+    d.appendChild(a);
+    if(parts.length>1){
+      d.appendChild(document.createTextNode(parts.slice(1).join(mapUrl)));
+    }
+  }else{
+    d.textContent=text;
+  }
+
+  messages.appendChild(d);
+  messages.scrollTop=messages.scrollHeight;
+}
  function norm(x){return String(x||'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  function currentDoctors(){return Array.isArray(window.doctors)?window.doctors:(typeof doctors!=='undefined'?doctors:[])}
 console.log("HIBA DOCTORS COUNT:", currentDoctors().length);
@@ -5697,7 +5723,8 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
  function fmtSessions(d){const arr=(typeof getActiveSessions==='function'?getActiveSessions(d):d.sessions)||[];return arr.map(x=>{const f=v=>{let [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?'PM':'AM')};return f(x[0])+' – '+f(x[1])}).join(' / ')||'Not listed'}
  function reply(q){const t=tr(),n=norm(q),ds=currentDoctors();
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
-  if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))return t.clinic;
+  if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))
+  return t.clinic+'\nhttps://maps.app.goo.gl/zPagr5yBAAugVfAc7';
   if(/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n))return t.unknown;
  if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|آج|ڈیوٹی|کون|आज|ड्यूटी/.test(n)){
   let today=new Intl.DateTimeFormat('en-US',{
