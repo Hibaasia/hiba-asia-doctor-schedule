@@ -4102,9 +4102,26 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
         <input type="text" id="docOff" required="">
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Duty Start Time</label><input type="time" id="s1Start" required=""></div>
-        <div class="form-group"><label>Duty End Time</label><input type="time" id="s1End" required=""></div>
-      </div>
+  <div class="form-group">
+    <label>Shift 1 – Start Time</label>
+    <input type="time" id="s1Start" required>
+  </div>
+  <div class="form-group">
+    <label>Shift 1 – End Time</label>
+    <input type="time" id="s1End" required>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label>Shift 2 – Start Time (Optional)</label>
+    <input type="time" id="s2Start">
+  </div>
+  <div class="form-group">
+    <label>Shift 2 – End Time (Optional)</label>
+    <input type="time" id="s2End">
+  </div>
+</div>
       <div class="form-group">
         <label>Consultation Closing Time (Optional · സ്ഥിരമായി രോഗികളെ പരിശോധിക്കുന്നത് അവസാനിപ്പിക്കുന്ന സമയം)</label>
         <input type="time" id="consultEnd" aria-describedby="consultEndHelp">
@@ -4778,10 +4795,17 @@ function openModal(index = -1) {
     document.getElementById("docOpd").value = d.opd || "";
     document.getElementById("docDept").value = d.dept || "";
     document.getElementById("docOff").value = d.off || "";
-    if (d.sessions && d.sessions[0]) {
-      document.getElementById("s1Start").value = d.sessions[0][0];
-      document.getElementById("s1End").value = d.sessions[0][1];
-    }
+    document.getElementById("s1Start").value =
+  d.sessions && d.sessions[0] ? d.sessions[0][0] : "";
+
+document.getElementById("s1End").value =
+  d.sessions && d.sessions[0] ? d.sessions[0][1] : "";
+
+document.getElementById("s2Start").value =
+  d.sessions && d.sessions[1] ? d.sessions[1][0] : "";
+
+document.getElementById("s2End").value =
+  d.sessions && d.sessions[1] ? d.sessions[1][1] : "";
     document.getElementById("consultEnd").value = d.consultEnd || "";
     document.getElementById("docPhotoData").value = d.photo || "";
   } else {
@@ -4867,11 +4891,39 @@ function handlePhotoUpload(e) {
   reader.readAsDataURL(file);
 }
 
+
 function saveDoctor(e) {
   e.preventDefault();
   if (!isEditMode) return;
+
   let idx = parseInt(document.getElementById("editIndex").value, 10);
-  let existingThu = (idx >= 0 && doctors[idx] && doctors[idx].thursdaySessions) ? doctors[idx].thursdaySessions : null;
+
+  let existingThu =
+    (idx >= 0 && doctors[idx] && doctors[idx].thursdaySessions)
+      ? doctors[idx].thursdaySessions
+      : null;
+
+  let s1Start = document.getElementById("s1Start").value;
+  let s1End = document.getElementById("s1End").value;
+  let s2Start = document.getElementById("s2Start").value;
+  let s2End = document.getElementById("s2End").value;
+
+  if (!s1Start || !s1End) {
+    alert("Please enter Shift 1 start and end time.");
+    return;
+  }
+
+  if ((s2Start && !s2End) || (!s2Start && s2End)) {
+    alert("Please enter both Shift 2 start and end time.");
+    return;
+  }
+
+  let sessions = [[s1Start, s1End]];
+
+  if (s2Start && s2End) {
+    sessions.push([s2Start, s2End]);
+  }
+
   let doc = {
     nameAr: document.getElementById("docNameAr").value.trim(),
     name: document.getElementById("docName").value.trim().toUpperCase(),
@@ -4879,16 +4931,21 @@ function saveDoctor(e) {
     opd: document.getElementById("docOpd").value.trim(),
     dept: document.getElementById("docDept").value.trim(),
     off: document.getElementById("docOff").value.trim().toUpperCase(),
-    sessions: [[document.getElementById("s1Start").value, document.getElementById("s1End").value]],
+    sessions: sessions,
     consultEnd: document.getElementById("consultEnd").value || "",
     photo: document.getElementById("docPhotoData").value
   };
+
   if (existingThu) doc.thursdaySessions = existingThu;
-  if (idx >= 0) doctors[idx] = doc; else doctors.push(doc);
+
+  if (idx >= 0) doctors[idx] = doc;
+  else doctors.push(doc);
+
   saveToStorage();
   closeModal();
   render();
 }
+
 
 function deleteDoctor(index) {
   if (!isEditMode) return;
