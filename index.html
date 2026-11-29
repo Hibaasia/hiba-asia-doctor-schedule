@@ -5347,7 +5347,7 @@ async function send(q){
   const isDepartmentQuestion=/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/i.test(norm(q));
       console.log("HIBA GEMINI ROUTE:", q, isDepartmentQuestion);
 
-const localReply=isDepartmentQuestion ? tr().unknown : reply(q);
+const localReply=reply(q);
 
 if(localReply !== tr().unknown){
     add(localReply,'bot');
