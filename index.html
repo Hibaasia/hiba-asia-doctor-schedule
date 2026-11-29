@@ -5285,6 +5285,7 @@ setInterval(refreshCloudSchedule, 20000);
 <section id="hiba-ai-panel" aria-label="Hiba Asia multilingual clinic assistant">
  <div class="hiba-ai-head"><div><strong>🧑‍⚕️ Hiba Asia Assistant</strong><small>Doctor & clinic information · 24/7 search</small></div><button id="hiba-ai-close" type="button" aria-label="Close">×</button></div>
  <div class="hiba-ai-tools"><select id="hiba-ai-lang" aria-label="Choose language"><option value="en">English</option><option value="ar">العربية</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option></select></div>
+      <option value="ur">اردو</option>
  <div class="hiba-ai-hint" id="hiba-ai-hint">Ask about doctors, specialties, OPD numbers, duty times or weekly off days.</div>
  <div id="hiba-ai-messages" aria-live="polite"></div>
  <div class="hiba-ai-chips" id="hiba-ai-chips"></div>
@@ -5299,7 +5300,29 @@ setInterval(refreshCloudSchedule, 20000);
   ar:{welcome:'مرحباً! يمكنني مساعدتك في البحث عن الأطباء والتخصصات وأرقام العيادات ومواعيد الدوام وأيام الإجازة في مجموعة هبة آسيا للرعاية الصحية، الوزيرية، جدة. كيف يمكنني مساعدتك؟',hint:'اسأل عن الأطباء أو التخصصات أو أرقام العيادات أو أوقات الدوام والإجازات.',placeholder:'اكتب سؤالك هنا…',send:'إرسال',unknown:'لم أجد معلومات مؤكدة عن هذا السؤال في جدول المناوبات. يرجى التواصل مع استقبال المركز للتأكد.',all:'الأطباء المسجلون حالياً:',doctor:'بيانات الطبيب',off:'الإجازة الأسبوعية',time:'وقت الدوام',opd:'رقم العيادة',dept:'التخصص',country:'الدولة',today:'معلومات دوام اليوم حسب الجدول المباشر المعروض في هذه الصفحة.',clinic:'مجموعة هبة آسيا للرعاية الصحية، الوزيرية، جدة، المملكة العربية السعودية. جميع الأوقات بتوقيت السعودية.',chips:['أطباء القلب','مواعيد طبيب الأسنان','من المناوب اليوم؟','موقع المركز']},
   ml:{welcome:'നമസ്കാരം! Hiba Asia Healthcare Group, Wazeeriyah, Jeddah-യിലെ ഡോക്ടർമാർ, വിഭാഗങ്ങൾ, OPD നമ്പറുകൾ, ഡ്യൂട്ടി സമയം, ആഴ്ചയിലെ അവധി എന്നിവ കണ്ടെത്താൻ ഞാൻ സഹായിക്കാം. എന്താണ് അറിയേണ്ടത്?',hint:'ഡോക്ടർ, സ്പെഷ്യാലിറ്റി, OPD നമ്പർ, ഡ്യൂട്ടി സമയം, അവധി എന്നിവ ചോദിക്കാം.',placeholder:'നിങ്ങളുടെ ചോദ്യം എഴുതുക…',send:'അയക്കുക',unknown:'ഈ ഷെഡ്യൂളിൽ ആ ചോദ്യത്തിന് സ്ഥിരീകരിച്ച വിവരം ലഭ്യമല്ല. കൂടുതൽ വിവരങ്ങൾക്ക് ക്ലിനിക് റിസപ്ഷനുമായി ബന്ധപ്പെടുക.',all:'നിലവിൽ ലിസ്റ്റ് ചെയ്തിരിക്കുന്ന ഡോക്ടർമാർ:',doctor:'ഡോക്ടറുടെ വിവരങ്ങൾ',off:'ആഴ്ചയിലെ അവധി',time:'ഡ്യൂട്ടി സമയം',opd:'OPD നമ്പർ',dept:'വിഭാഗം',country:'രാജ്യം',today:'ഈ പേജിലെ ലൈവ് ഷെഡ്യൂൾ അനുസരിച്ചുള്ളതാണ് ഇന്നത്തെ ഡ്യൂട്ടി വിവരം.',clinic:'Hiba Asia Healthcare Group, Wazeeriyah, Jeddah, Saudi Arabia. സമയങ്ങൾ Saudi Arabia സമയമാണ്.',chips:['ഹൃദ്രോഗ വിദഗ്ധൻ','ദന്തഡോക്ടറുടെ സമയം','ഇന്ന് ആരാണ് ഡ്യൂട്ടിയിൽ?','ക്ലിനിക് സ്ഥലം']},
   hi:{welcome:'नमस्ते! मैं Hiba Asia Healthcare Group, Wazeeriyah, Jeddah के डॉक्टरों, विशेषज्ञताओं, OPD नंबर, ड्यूटी समय और साप्ताहिक छुट्टी की जानकारी खोजने में मदद कर सकता हूँ। आप क्या जानना चाहते हैं?',hint:'डॉक्टर, विशेषज्ञता, OPD नंबर, ड्यूटी समय या छुट्टी के बारे में पूछें।',placeholder:'अपना सवाल लिखें…',send:'भेजें',unknown:'इस शेड्यूल में इस सवाल की सत्यापित जानकारी नहीं मिली। पुष्टि के लिए क्लिनिक रिसेप्शन से संपर्क करें।',all:'वर्तमान में सूचीबद्ध डॉक्टर:',doctor:'डॉक्टर की जानकारी',off:'साप्ताहिक छुट्टी',time:'ड्यूटी का समय',opd:'OPD नंबर',dept:'विशेषज्ञता',country:'देश',today:'आज की ड्यूटी जानकारी इस पेज पर दिख रहे लाइव शेड्यूल पर आधारित है।',clinic:'Hiba Asia Healthcare Group, Wazeeriyah, Jeddah, Saudi Arabia में सूचीबद्ध है। समय सऊदी अरब के अनुसार है।',chips:['हृदय रोग विशेषज्ञ','डेंटिस्ट का समय','आज ड्यूटी पर कौन है?','क्लिनिक का स्थान']}
+   ur:{
+    welcome:'السلام علیکم! میں Hiba Asia Healthcare Group، الوزیریہ، جدہ کے ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات اور ہفتہ وار چھٹیوں کے بارے میں معلومات فراہم کر سکتا ہوں۔ آپ کیا جاننا چاہتے ہیں؟',
+    hint:'ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات یا چھٹیوں کے بارے میں پوچھیں۔',
+    placeholder:'اپنا سوال یہاں لکھیں…',
+    send:'بھیجیں',
+    unknown:'اس شیڈول میں آپ کے سوال کے بارے میں تصدیق شدہ معلومات نہیں مل سکیں۔ براہ کرم تصدیق کے لیے کلینک کے استقبالیہ سے رابطہ کریں۔',
+    all:'اس وقت درج ڈاکٹرز:',
+    doctor:'ڈاکٹر کی معلومات',
+    off:'ہفتہ وار چھٹی',
+    time:'ڈیوٹی کا وقت',
+    opd:'OPD نمبر',
+    dept:'شعبہ',
+    country:'ملک',
+    today:'آج کی ڈیوٹی کی معلومات اس صفحے پر موجود لائیو شیڈول کے مطابق ہیں۔',
+    clinic:'Hiba Asia Healthcare Group، الوزیریہ، جدہ، سعودی عرب۔ تمام اوقات سعودی عرب کے مقامی وقت کے مطابق ہیں۔',
+    chips:['ماہر امراض قلب','دندان ساز کے ڈیوٹی اوقات','آج ڈیوٹی پر کون ہے؟','کلینک کا مقام']
+  },
  };
+ function setLanguageDirection(){
+  const isRTL = lang.value === 'ar' || lang.value === 'ur';
+  messages.dir = isRTL ? 'rtl' : 'ltr';
+  input.dir = isRTL ? 'rtl' : 'ltr';
+}     
  function tr(){return words[lang.value]||words.en}
  function add(text,who){const d=document.createElement('div');d.className='hiba-ai-msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
  function norm(x){return String(x||'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
@@ -5429,7 +5452,12 @@ if(localReply !== tr().unknown){
   recognition.onend=()=>stopVoice();
   try{recognition.start()}catch(e){stopVoice()}
  });
- launch.addEventListener('click',()=>{panel.classList.add('open');if(!messages.dataset.started){add(tr().welcome,'bot');messages.dataset.started='1'}input.focus()});close.addEventListener('click',()=>{stopVoice();panel.classList.remove('open')});lang.addEventListener('change',()=>{stopVoice();setLang()});document.getElementById('hiba-ai-form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});setLang();
+ launch.addEventListener('click',()=>{panel.classList.add('open');if(!messages.dataset.started){add(tr().welcome,'bot');messages.dataset.started='1'}input.focus()});close.addEventListener('click',()=>{stopVoice();panel.classList.remove('open')});lang.addEventListener('change',()=>{
+  stopVoice();
+  setLang();
+  setLanguageDirection();
+});document.getElementById('hiba-ai-form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});setLang();
+setLanguageDirection();
 })();
 </script>
 
