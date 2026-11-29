@@ -5318,11 +5318,13 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
     weekday:'long'
   }).format(new Date()).toUpperCase();
 
-  let on=ds.filter(d=>{
-    let off=String(d.off||'').toUpperCase();
-    return !off.includes('LEAVE') &&
-      !off.split(/[,;|/]+/).map(x=>x.trim()).includes(today);
-  });
+  let p = parts();
+let cur = p.h * 60 + p.m;
+
+let on = ds.filter(d => {
+  let status = getStatus(d, cur, p.s);
+  return status.live === true;
+});
 
   if(on.length){
     return t.today+'\n'+on.map(d=>
