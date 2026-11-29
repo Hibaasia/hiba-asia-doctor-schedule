@@ -5340,6 +5340,7 @@ async function send(q){
 
   // First use the live doctor schedule information
   const isDepartmentQuestion=/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/i.test(norm(q));
+      console.log("HIBA GEMINI ROUTE:", q, isDepartmentQuestion);
 
 const localReply=isDepartmentQuestion ? tr().unknown : reply(q);
 
