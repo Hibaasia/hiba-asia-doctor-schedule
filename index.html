@@ -5343,7 +5343,7 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
   if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))return t.clinic;
   if(/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n))return t.unknown;
- if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|आज|ड्यूटी/.test(n)){
+ if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|آج|ڈیوٹی|کون|आज|ड्यूटी/.test(n)){
   let today=new Intl.DateTimeFormat('en-US',{
     timeZone:'Asia/Riyadh',
     weekday:'long'
