@@ -5310,7 +5310,27 @@ setInterval(refreshCloudSchedule, 20000);
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
   if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))return t.clinic;
   if(/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n))return t.unknown;
-  if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|आज|ड्यूटी/.test(n)){let today=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',weekday:'long'}).format(new Date()).toUpperCase();let on=ds.filter(d=>{let off=String(d.off||'').toUpperCase();return !off.includes('LEAVE')&&!off.split(/[,;|/]+/).map(x=>x.trim()).includes(today)&&typeof getStatus==='function'&&getStatus(d,parts().h*60+parts().m,parts().s).live});if(on.length)return t.today+'\n'+on.map(d=>d.name+' — '+d.dept+' — OPD '+d.opd+' — '+fmtSessions(d)).join('\n');return t.today+'\n'+t.unknown}
+ if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|आज|ड्यूटी/.test(n)){
+  let today=new Intl.DateTimeFormat('en-US',{
+    timeZone:'Asia/Riyadh',
+    weekday:'long'
+  }).format(new Date()).toUpperCase();
+
+  let on=ds.filter(d=>{
+    let off=String(d.off||'').toUpperCase();
+    return !off.includes('LEAVE') &&
+      !off.split(/[,;|/]+/).map(x=>x.trim()).includes(today);
+  });
+
+  if(on.length){
+    return t.today+'\n'+on.map(d=>
+      d.name+' — '+d.dept+' — OPD '+d.opd+
+      ' — '+fmtSessions(d)
+    ).join('\n');
+  }
+
+  return t.today+'\n'+t.unknown;
+}
   let matches=[];
 if(!/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n)){
   matches=ds.filter(d=>{
