@@ -5371,6 +5371,11 @@ async function send(q){
 
 const localReply=reply(q);
 
+console.log("HIBA LOCAL REPLY:", localReply);
+console.log("HIBA TODAY MATCH:", /today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|आज|ड्यूटी/.test(norm(q)));
+console.log("HIBA NORMALIZED QUESTION:", norm(q));
+console.log("HIBA DOCTORS IN REPLY:", currentDoctors().length);
+
 if(localReply !== tr().unknown){
     add(localReply,'bot');
     return;
