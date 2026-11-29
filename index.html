@@ -5356,13 +5356,30 @@ let on = ds.filter(d => {
   let status = getStatus(d, cur, p.s);
   return status.live === true;
 });
-
+function deptUrdu(value){
+  const x=String(value||'').toLowerCase();
+  if(/\bgp\b|طبيب عام|طبيبة عامة/.test(x)) return 'عمومی معالج';
+  if(/internist|باطني/.test(x)) return 'ماہر امراضِ باطنہ';
+  if(/paediatrician|pediatrician|أطفال/.test(x)) return 'ماہرِ اطفال';
+  if(/gynecologist|نساء|ولادة/.test(x)) return 'ماہرِ امراضِ نسواں';
+  if(/orthopedic|عظام/.test(x)) return 'ماہرِ ہڈی و جوڑ';
+  if(/dentist|أسنان/.test(x)) return 'دندان ساز';
+  if(/cardiologist|قلب/.test(x)) return 'ماہر امراضِ قلب';
+  if(/ophthalmologist|عيون/.test(x)) return 'ماہر امراضِ چشم';
+  if(/urologist|مسالك/.test(x)) return 'ماہرِ امراضِ بول';
+  if(/dermatologist|جلدية/.test(x)) return 'ماہرِ امراضِ جلد';
+  if(/ent|أنف|أذن/.test(x)) return 'ماہرِ ناک، کان اور گلا';
+  return value;
+}
   if(on.length){
-    return t.today+'\n'+on.map(d=>
-      d.name+' — '+d.dept+' — OPD '+d.opd+
-      ' — '+fmtSessions(d)
-    ).join('\n');
-  }
+  return t.today+'\n'+on.map(d=>
+    d.name+' — '+(lang.value==='ur'?deptUrdu(d.dept):d.dept)+
+' — '+(lang.value==='ur'?'او پی ڈی ':'OPD ')+d.opd+
+' — '+(lang.value==='ur'
+  ?fmtSessions(d).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
+  :fmtSessions(d))
+  ).join('\n');
+}
 
   return t.today+'\n'+t.unknown;
 }
