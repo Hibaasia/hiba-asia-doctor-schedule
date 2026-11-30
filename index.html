@@ -6164,6 +6164,35 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
   if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))
   return t.clinic+'\nhttps://maps.app.goo.gl/zPagr5yBAAugVfAc7';
+// KERALA DOCTORS
+if (/kerala|malayali|mallu|കേരള|മലയാളി|केरल|मलयाली|کیرالا|كيرالا|مالايالي/i.test(n)) {
+
+  const keralaNames = [
+    'shukoor',
+    'samad moideen',
+    'fathima',
+    'lintu mol'
+  ];
+
+  const keralaDocs = ds.filter(d =>
+    keralaNames.some(name =>
+      norm(d.name).includes(norm(name))
+    )
+  );
+
+  if (keralaDocs.length) {
+    return 'Kerala Doctors:\n' +
+      keralaDocs.map(d =>
+        d.name +
+        ' — ' + d.dept +
+        ' — OPD ' + d.opd +
+        ' — ' + t.time + ': ' + fmtSessions(d) +
+        ' — ' + t.off + ': ' + d.off
+      ).join('\n');
+  }
+
+  return t.unknown;
+}
   if(/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n))return t.unknown;
  if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|آج|ڈیوٹی|کون|आज|ड्यूटी/.test(n)){
   let today=new Intl.DateTimeFormat('en-US',{
