@@ -6183,10 +6183,6 @@ const todayQuestion = !nowQuestion &&
 
 console.log("KERALA TODAY QUESTION:", todayQuestion);
 console.log("KERALA NOW QUESTION:", nowQuestion);
-      console.log("KERALA NOW TEST:", keralaDocs.map(d => ({
-  name: d.name,
-  live: getStatus(d, parts().h * 60 + parts().m, parts().s).live
-})));
 console.log("KERALA NORMALIZED:", n);
 
 const keralaDocs = ds.filter(d => {
