@@ -6185,11 +6185,15 @@ console.log("KERALA NORMALIZED:", n);
 
     if (!isKerala) return false;
 
-    if (todayQuestion) {
-      const p = parts();
-      const cur = p.h * 60 + p.m;
-      return getStatus(d, cur, p.s).live === true;
-    }
+   if (todayQuestion) {
+  const p = parts();
+  const cur = p.h * 60 + p.m;
+  const status = getStatus(d, cur, p.s);
+
+  return !status.leave &&
+         !status.dayOff &&
+         getActiveSessions(d).length > 0;
+}
 
     return true;
   });
