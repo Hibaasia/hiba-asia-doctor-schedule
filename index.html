@@ -6236,6 +6236,26 @@ async function send(q){
 
   add(q,'user');
   input.value='';
+      
+  // CLINIC WORKING HOURS - 24/7
+  if (/working hours|opening hours|clinic hours|open 24|is the clinic open|when.*clinic.*open|ساعات العمل|مواعيد العمل|متى تفتح|പ്രവർത്തന സമയം|എത്ര മണി.*തുറ|തുറന്നിരിക്കു|काम के घंटे|क्लिनिक.*खुला|کھلنے کے اوقات|اوقات کار|کلینک.*کھلا/i.test(q)) {
+
+    let hoursReply = "Hiba Asia Medical Center is open 24 hours a day, 7 days a week (24/7).";
+
+    if (/[അ-ൿ]/.test(q)) {
+      hoursReply = "Hiba Asia Medical Center 24 മണിക്കൂറും ആഴ്ചയിൽ 7 ദിവസവും പ്രവർത്തിക്കുന്നു (24/7).";
+    } else if (/[ऀ-ॿ]/.test(q)) {
+      hoursReply = "Hiba Asia Medical Center दिन में 24 घंटे, सप्ताह के 7 दिन खुला रहता है (24/7)।";
+    } else if (/[ٹڈڑںھہے]/.test(q)) {
+      hoursReply = "Hiba Asia Medical Center ہفتے کے ساتوں دن، 24 گھنٹے کھلا رہتا ہے (24/7)۔";
+    } else if (/[ء-ي]/.test(q)) {
+      hoursReply = "يعمل مركز Hiba Asia الطبي على مدار 24 ساعة يومياً، طوال أيام الأسبوع (24/7).";
+    }
+
+    add(hoursReply, 'bot');
+    return;
+  }
+
 
   // First use the live doctor schedule information
   const isDepartmentQuestion=/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/i.test(norm(q));
