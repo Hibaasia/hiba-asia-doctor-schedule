@@ -5679,26 +5679,36 @@ setInterval(refreshCloudSchedule, 20000);
   font-weight:800!important;
 }
 
+
 .shift-time{
-  display:flex;
+  display:inline-flex;
+  box-sizing:border-box;
+  width:49%;
+  vertical-align:top;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  padding:7px 10px;
+  gap:4px;
+  padding:7px 6px;
   margin-top:6px;
+  margin-right:1%;
   background:#f0fdfa;
   border:1px solid #cceee5;
   border-radius:8px;
 }
+
 .shift-time span{
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
   color:#087b60;
+  white-space:nowrap;
 }
+
 .shift-time b{
-  font-size:14px;
+  font-size:12px;
   color:#173b59;
+  white-space:nowrap;
 }
+
 
 </style>
 <button id="hiba-ai-launch" type="button" aria-label="Open clinic assistant"><span class="assistant-icon" aria-hidden="true">
