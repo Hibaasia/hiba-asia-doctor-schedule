@@ -6184,6 +6184,7 @@ const todayQuestion = !nowQuestion &&
 console.log("KERALA TODAY QUESTION:", todayQuestion);
 console.log("KERALA NOW QUESTION:", nowQuestion);
 console.log("KERALA NORMALIZED:", n);
+console.log("URDU NOW MATCH:", /اس وقت/.test(n));
 
 const keralaDocs = ds.filter(d => {
   const isKerala = keralaNames.some(name =>
