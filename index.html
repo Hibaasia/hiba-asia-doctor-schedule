@@ -6233,11 +6233,12 @@ stopVoice();
   }
 });
 const aiForm = document.getElementById('hiba-ai-form');
-if(aiForm){
-  aiForm.addEventListener('submit',e=>{
-    e.preventDefault();
-    send(input.value);
-  });
+
+if (aiForm) {
+    aiForm.addEventListener('submit', e => {
+        e.preventDefault();
+        send(input.value);
+    });
 }
 
 setLang();
