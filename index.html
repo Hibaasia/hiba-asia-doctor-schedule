@@ -6219,7 +6219,11 @@ const keralaDocs = ds.filter(d => {
       ).join('\n');
   }
 
-  return t.unknown;
+  if (nowQuestion && !keralaDocs.length) {
+  return 'ഇപ്പോൾ മലയാളി ഡോക്ടർമാരിൽ ആരും active duty-യിൽ ഇല്ല. അടുത്ത ഡ്യൂട്ടി സമയം അറിയാൻ ഇന്നത്തെ ഷെഡ്യൂൾ പരിശോധിക്കുക.';
+}
+
+return t.unknown;
 }
   if(/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n))return t.unknown;
  if(/today|on duty|available.{0,20}doctor|doctor.{0,20}available|ഇന്ന്|ഡ്യൂട്ടി|مناوب|اليوم|آج|ڈیوٹی|کون|आज|ड्यूटी/.test(n)){
