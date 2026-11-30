@@ -6132,16 +6132,67 @@ if(localReply !== tr().unknown){
  let recognition=null, listening=false;
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  function stopVoice(){if(recognition){try{recognition.stop()}catch(e){}}listening=false;voiceBtn.classList.remove('listening');voiceBtn.textContent='🎙️'}
- voiceBtn.addEventListener('click',()=>{
-  if(!SpeechRecognition){add(lang.value==='ml'?'ഈ ബ്രൗസറിൽ Voice Search ലഭ്യമല്ല. Chrome ഉപയോഗിക്കുക.':lang.value==='ar'?'البحث الصوتي غير مدعوم في هذا المتصفح. يرجى استخدام Chrome.':lang.value==='hi'?'इस ब्राउज़र में वॉइस सर्च उपलब्ध नहीं है। Chrome इस्तेमाल करें।':'Voice search is not supported in this browser. Please use Chrome.','bot');return}
-  if(listening){stopVoice();return}
-  recognition=new SpeechRecognition();recognition.lang=({en:'en-US',ar:'ar-SA',ml:'ml-IN',hi:'hi-IN'})[lang.value]||'en-US';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;
-  recognition.onstart=()=>{listening=true;voiceBtn.classList.add('listening');voiceBtn.textContent='⏹️'};
-  recognition.onresult=e=>{const spoken=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';if(spoken){input.value=spoken;send(spoken)}};
-  recognition.onerror=e=>{const msg=lang.value==='ml'?'ശബ്ദം തിരിച്ചറിയാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.':lang.value==='ar'?'تعذر التعرف على الصوت. حاول مرة أخرى.':lang.value==='hi'?'आवाज़ समझ नहीं आई। फिर कोशिश करें।':'Could not recognize speech. Please try again.';if(e.error!=='no-speech'&&e.error!=='aborted')add(msg,'bot');stopVoice()};
-  recognition.onend=()=>stopVoice();
-  try{recognition.start()}catch(e){stopVoice()}
- });
+if (voiceBtn) {
+  voiceBtn.addEventListener('click', () => {
+    if (!SpeechRecognition) {
+      add(
+        lang.value === 'ml' ? 'ഈ ബ്രൗസറിൽ Voice Search ലഭ്യമല്ല. Chrome ഉപയോഗിക്കുക.' :
+        lang.value === 'ar' ? 'البحث الصوتي غير مدعوم في هذا المتصفح. يرجى استخدام Chrome.' :
+        lang.value === 'hi' ? 'इस ब्राउज़र में वॉइस सर्च उपलब्ध नहीं है। Chrome इस्तेमाल करें।' :
+        'Voice search is not supported in this browser. Please use Chrome.',
+        'bot'
+      );
+      return;
+    }
+
+    if (listening) {
+      stopVoice();
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = ({en:'en-US',ar:'ar-SA',ml:'ml-IN',hi:'hi-IN'})[lang.value] || 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      listening = true;
+      voiceBtn.classList.add('listening');
+      voiceBtn.textContent = '⏹️';
+    };
+
+    recognition.onresult = e => {
+      const spoken = e.results && e.results[0] && e.results[0][0]
+        ? e.results[0][0].transcript : '';
+
+      if (spoken) {
+        input.value = spoken;
+        send(spoken);
+      }
+    };
+
+    recognition.onerror = e => {
+      const msg = lang.value === 'ml' ? 'ശബ്ദം തിരിച്ചറിയാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.' :
+        lang.value === 'ar' ? 'تعذر التعرف على الصوت. حاول مرة أخرى.' :
+        lang.value === 'hi' ? 'आवाज़ समझ नहीं आई। फिर कोशिश करें।' :
+        'Could not recognize speech. Please try again.';
+
+      if (e.error !== 'no-speech' && e.error !== 'aborted') {
+        add(msg, 'bot');
+      }
+      stopVoice();
+    };
+
+    recognition.onend = () => stopVoice();
+
+    try {
+      recognition.start();
+    } catch(e) {
+      stopVoice();
+    }
+  });
+}
  launch.addEventListener('click',()=>{panel.classList.add('open');if(!messages.dataset.started){add(tr().welcome,'bot');messages.dataset.started='1'}input.focus()});close.addEventListener('click',()=>{stopVoice();panel.classList.remove('open')});lang.addEventListener('change',()=>{
   stopVoice();
   setLang();
