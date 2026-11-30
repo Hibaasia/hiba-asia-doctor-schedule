@@ -6203,7 +6203,15 @@ if (voiceBtn) {
     if(welcome) welcome.textContent = tr().welcome;
   }
 });
-document.getElementById('hiba-ai-form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});setLang();
+const aiForm = document.getElementById('hiba-ai-form');
+if(aiForm){
+  aiForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    send(input.value);
+  });
+}
+
+setLang();
 setLanguageDirection();
 })();
 </script>
