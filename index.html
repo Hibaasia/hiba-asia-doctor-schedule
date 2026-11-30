@@ -3407,6 +3407,37 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
 .top-bar{
   margin-top:0 !important;
 }
+      
+/* FORCE BOTH SHIFTS IN ONE ROW */
+.times .shifts-row{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:5px !important;
+  width:100% !important;
+}
+
+.times .shifts-row .shift-time{
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:7px 3px !important;
+  box-sizing:border-box !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+
+.times .shifts-row .shift-time b{
+  display:block !important;
+  font-size:11px !important;
+  white-space:nowrap !important;
+  margin:0 !important;
+}
+
 </style>
 </head>
 <body class="">
