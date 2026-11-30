@@ -4154,31 +4154,52 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   </div>
 </div>
             
+
 <div style="margin:15px 0 8px;padding:10px;background:#eaf7f3;border-radius:8px;border-left:4px solid #087b60">
-  <strong style="color:#087b60">THURSDAY SPECIAL SHIFTS · دوام يوم الخميس</strong>
+  <strong style="color:#087b60">SPECIAL DUTY DAYS · دوام خاص لأيام الأسبوع</strong>
+</div>
+
+<div class="form-group">
+  <label>Select Special Duty Day</label>
+  <select id="specialDaySelect">
+    <option value="SUNDAY">Sunday</option>
+    <option value="MONDAY">Monday</option>
+    <option value="TUESDAY">Tuesday</option>
+    <option value="WEDNESDAY">Wednesday</option>
+    <option value="THURSDAY">Thursday</option>
+    <option value="FRIDAY">Friday</option>
+    <option value="SATURDAY">Saturday</option>
+  </select>
 </div>
 
 <div class="form-row">
   <div class="form-group">
-    <label>Thursday Shift 1 – Start</label>
-    <input type="time" id="thu1Start">
+    <label>Shift 1 – Start</label>
+    <input type="time" id="special1Start">
   </div>
   <div class="form-group">
-    <label>Thursday Shift 1 – End</label>
-    <input type="time" id="thu1End">
+    <label>Shift 1 – End</label>
+    <input type="time" id="special1End">
   </div>
 </div>
 
 <div class="form-row">
   <div class="form-group">
-    <label>Thursday Shift 2 – Start (Optional)</label>
-    <input type="time" id="thu2Start">
+    <label>Shift 2 – Start (Optional)</label>
+    <input type="time" id="special2Start">
   </div>
   <div class="form-group">
-    <label>Thursday Shift 2 – End (Optional)</label>
-    <input type="time" id="thu2End">
+    <label>Shift 2 – End (Optional)</label>
+    <input type="time" id="special2End">
   </div>
 </div>
+
+<button type="button" id="addSpecialDayBtn" onclick="addSpecialDay()" style="background:#087b60;color:white;padding:10px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer">
+  + Add / Update Special Day
+</button>
+
+<div id="specialDaysList" style="margin-top:12px"></div>
+
 
 <div class="form-group">
   <label>Consultation Closing Time (Optional · സ്ഥിരമായി രോഗികളെ പരിശോധിക്കുന്നത് അവസാനിപ്പിക്കുന്ന സമയം)</label>
@@ -4830,13 +4851,88 @@ function resetToDefault() {
   }
 }
 
+let specialDaysWorking = {};
+
+function renderSpecialDaysList() {
+  const box = document.getElementById("specialDaysList");
+  if (!box) return;
+
+  const days = Object.keys(specialDaysWorking);
+
+  if (!days.length) {
+    box.innerHTML = '<small style="color:#64748b">No special duty days added.</small>';
+    return;
+  }
+
+  box.innerHTML = days.map(day => {
+    const sessions = specialDaysWorking[day] || [];
+    const times = sessions.map((s, i) =>
+      `Shift ${i + 1}: ${formatDutyTime(s[0])} – ${formatDutyTime(s[1])}`
+    ).join(" | ");
+
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin:6px 0;background:#f0fdf4;border-radius:8px">
+        <div>
+          <strong>${day}</strong>
+          <div style="font-size:12px;color:#475569">${times}</div>
+        </div>
+        <button type="button" onclick="removeSpecialDay('${day}')" style="background:#dc2626;color:white;border:0;border-radius:6px;padding:6px 10px">Remove</button>
+      </div>`;
+  }).join("");
+}
+
+function addSpecialDay() {
+  const day = document.getElementById("specialDaySelect").value;
+  const s1 = document.getElementById("special1Start").value;
+  const e1 = document.getElementById("special1End").value;
+  const s2 = document.getElementById("special2Start").value;
+  const e2 = document.getElementById("special2End").value;
+
+  if (!s1 || !e1) {
+    alert("Please enter Special Shift 1 start and end time.");
+    return;
+  }
+
+  if ((s2 && !e2) || (!s2 && e2)) {
+    alert("Please enter both Special Shift 2 start and end time.");
+    return;
+  }
+
+  const sessions = [[s1, e1]];
+
+  if (s2 && e2) {
+    sessions.push([s2, e2]);
+  }
+
+  specialDaysWorking[day] = sessions;
+
+  renderSpecialDaysList();
+
+  document.getElementById("special1Start").value = "";
+  document.getElementById("special1End").value = "";
+  document.getElementById("special2Start").value = "";
+  document.getElementById("special2End").value = "";
+}
+
+function removeSpecialDay(day) {
+  delete specialDaysWorking[day];
+  renderSpecialDaysList();
+}
+
+
 function openModal(index = -1) {
   if (!isEditMode) return;
+
   const form = document.getElementById("doctorForm");
   form.reset();
+
   document.getElementById("editIndex").value = index;
+
+  specialDaysWorking = {};
+
   if (index >= 0) {
     let d = doctors[index];
+
     document.getElementById("modalTitle").textContent = "Edit Doctor";
     document.getElementById("docNameAr").value = d.nameAr || "";
     document.getElementById("docName").value = d.name || "";
@@ -4844,36 +4940,44 @@ function openModal(index = -1) {
     document.getElementById("docOpd").value = d.opd || "";
     document.getElementById("docDept").value = d.dept || "";
     document.getElementById("docOff").value = d.off || "";
+
     document.getElementById("s1Start").value =
-  d.sessions && d.sessions[0] ? d.sessions[0][0] : "";
+      d.sessions && d.sessions[0] ? d.sessions[0][0] : "";
 
-document.getElementById("s1End").value =
-  d.sessions && d.sessions[0] ? d.sessions[0][1] : "";
+    document.getElementById("s1End").value =
+      d.sessions && d.sessions[0] ? d.sessions[0][1] : "";
 
-document.getElementById("s2Start").value =
-  d.sessions && d.sessions[1] ? d.sessions[1][0] : "";
+    document.getElementById("s2Start").value =
+      d.sessions && d.sessions[1] ? d.sessions[1][0] : "";
 
-document.getElementById("s2End").value =
-  d.sessions && d.sessions[1] ? d.sessions[1][1] : "";
-        let thu = d.thursdaySessions || [];
+    document.getElementById("s2End").value =
+      d.sessions && d.sessions[1] ? d.sessions[1][1] : "";
 
-document.getElementById("thu1Start").value =
-  thu[0] ? thu[0][0] : "";
+    // Load new special duty days
+    if (d.specialDays && typeof d.specialDays === "object") {
+      specialDaysWorking = JSON.parse(JSON.stringify(d.specialDays));
+    }
 
-document.getElementById("thu1End").value =
-  thu[0] ? thu[0][1] : "";
+    // Keep old Thursday special shifts if not already migrated
+    if (
+      !specialDaysWorking.THURSDAY &&
+      Array.isArray(d.thursdaySessions) &&
+      d.thursdaySessions.length
+    ) {
+      specialDaysWorking.THURSDAY =
+        JSON.parse(JSON.stringify(d.thursdaySessions));
+    }
 
-document.getElementById("thu2Start").value =
-  thu[1] ? thu[1][0] : "";
-
-document.getElementById("thu2End").value =
-  thu[1] ? thu[1][1] : "";
     document.getElementById("consultEnd").value = d.consultEnd || "";
     document.getElementById("docPhotoData").value = d.photo || "";
+
   } else {
     document.getElementById("modalTitle").textContent = "Add Doctor";
     document.getElementById("docCountry").value = "الهند · INDIA";
   }
+
+  renderSpecialDaysList();
+
   document.getElementById("doctorModal").classList.add("open");
 }
 
@@ -4908,10 +5012,10 @@ function openMonthlySchedule(index, event) {
     let dayName = dateObj.toLocaleString('en-US', { weekday: 'long' }).toUpperCase();
     let isOff = d.off.toUpperCase().includes(dayName) || d.off.toUpperCase().includes("LEAVE");
     
-    let daySessions = (dayName === "THURSDAY" && Array.isArray(d.thursdaySessions) && d.thursdaySessions.length)
-      ? d.thursdaySessions
-      : d.sessions;
-    let timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+    
+let daySessions = getActiveSessions(d, dateObj);
+let timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+
     if(d.off.toUpperCase().includes("LEAVE")) {
       timeStr = "ON LEAVE";
       isOff = true;
@@ -4953,6 +5057,7 @@ function handlePhotoUpload(e) {
   reader.readAsDataURL(file);
 }
 
+
 function saveDoctor(e) {
   e.preventDefault();
   if (!isEditMode) return;
@@ -4964,15 +5069,43 @@ function saveDoctor(e) {
   let s2Start = document.getElementById("s2Start").value;
   let s2End = document.getElementById("s2End").value;
 
-  let thu1Start = document.getElementById("thu1Start").value;
-  let thu1End = document.getElementById("thu1End").value;
-  let thu2Start = document.getElementById("thu2Start").value;
-  let thu2End = document.getElementById("thu2End").value;
-
   if (!s1Start || !s1End) {
     alert("Please enter Shift 1 start and end time.");
     return;
   }
+
+  if ((s2Start && !s2End) || (!s2Start && s2End)) {
+    alert("Please enter both Shift 2 start and end time.");
+    return;
+  }
+
+  let sessions = [[s1Start, s1End]];
+
+  if (s2Start && s2End) {
+    sessions.push([s2Start, s2End]);
+  }
+
+  let doc = {
+    nameAr: document.getElementById("docNameAr").value.trim(),
+    name: document.getElementById("docName").value.trim().toUpperCase(),
+    country: document.getElementById("docCountry").value.trim(),
+    opd: document.getElementById("docOpd").value.trim(),
+    dept: document.getElementById("docDept").value.trim(),
+    off: document.getElementById("docOff").value.trim().toUpperCase(),
+    sessions: sessions,
+    specialDays: JSON.parse(JSON.stringify(specialDaysWorking)),
+    consultEnd: document.getElementById("consultEnd").value || "",
+    photo: document.getElementById("docPhotoData").value
+  };
+
+  if (idx >= 0) doctors[idx] = doc;
+  else doctors.push(doc);
+
+  saveToStorage();
+  closeModal();
+  render();
+}
+
 
   if ((s2Start && !s2End) || (!s2Start && s2End)) {
     alert("Please enter both Shift 2 start and end time.");
@@ -5071,13 +5204,34 @@ function formatSession(s){return formatDutyTime(s[0])+" – "+formatDutyTime(s[1
 const fmt=n=>{n=Math.max(0,n);let h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":")};
 const initials=n=>n.replace(/^DR\.?\s*/i,"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("");
 
+
 function getActiveSessions(d, dateObj = new Date()) {
- const weekday = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long" }).format(dateObj).toUpperCase();
- if (weekday === "THURSDAY" && Array.isArray(d.thursdaySessions) && d.thursdaySessions.length) {
-   return d.thursdaySessions;
- }
- return d.sessions;
+  const weekday = new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ,
+    weekday: "long"
+  }).format(dateObj).toUpperCase();
+
+  // New any-day special duty schedule
+  if (
+    d.specialDays &&
+    Array.isArray(d.specialDays[weekday]) &&
+    d.specialDays[weekday].length
+  ) {
+    return d.specialDays[weekday];
+  }
+
+  // Backward compatibility for old Thursday schedules
+  if (
+    weekday === "THURSDAY" &&
+    Array.isArray(d.thursdaySessions) &&
+    d.thursdaySessions.length
+  ) {
+    return d.thursdaySessions;
+  }
+
+  return d.sessions || [];
 }
+
 
 function getStatus(d,cur,sec){
  const offText = String(d.off || "").toUpperCase().trim();
