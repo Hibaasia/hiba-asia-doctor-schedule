@@ -6178,25 +6178,21 @@ if (/kerala|malayali|mallu|കേരള|മലയാളി|केरल|मल�
       console.log("KERALA TODAY QUESTION:", todayQuestion);
 console.log("KERALA NORMALIZED:", n);
 
-const keralaDocs = ds.filter(d => {
-  const isKerala = keralaNames.some(name =>
-    norm(d.name).includes(norm(name))
-  );
-
-  if (!isKerala) return false;
-
-  if (todayQuestion) {
-    const p = parts();
-    const cur = p.h * 60 + p.m;
-    return getStatus(d, cur, p.s).live === true;
-  }
-
-  return true;
-});
-    keralaNames.some(name =>
+  const keralaDocs = ds.filter(d => {
+    const isKerala = keralaNames.some(name =>
       norm(d.name).includes(norm(name))
-    )
-  );
+    );
+
+    if (!isKerala) return false;
+
+    if (todayQuestion) {
+      const p = parts();
+      const cur = p.h * 60 + p.m;
+      return getStatus(d, cur, p.s).live === true;
+    }
+
+    return true;
+  });
 
   if (keralaDocs.length) {
     return 'Kerala Doctors:\n' +
