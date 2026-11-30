@@ -5106,27 +5106,6 @@ function saveDoctor(e) {
   render();
 }
 
-  if ((thu1Start && !thu1End) || (!thu1Start && thu1End)) {
-    alert("Please enter both Thursday Shift 1 start and end time.");
-    return;
-  }
-
-  if ((thu2Start && !thu2End) || (!thu2Start && thu2End)) {
-    alert("Please enter both Thursday Shift 2 start and end time.");
-    return;
-  }
-
-  if (thu2Start && !thu1Start) {
-    alert("Please enter Thursday Shift 1 before Shift 2.");
-    return;
-  }
-
-  let sessions = [[s1Start, s1End]];
-
-  if (s2Start && s2End) {
-    sessions.push([s2Start, s2End]);
-  }
-
 function deleteDoctor(index) {
   if (!isEditMode) return;
   if (confirm("Delete this doctor?")) {
