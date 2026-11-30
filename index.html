@@ -3438,6 +3438,106 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   margin:0 !important;
 }
 
+/* TODAY OFF DEPARTMENTS */
+.today-off-section {
+  margin: 22px 0;
+  padding: 20px;
+  background: #fff7f7;
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+}
+
+.today-off-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.today-off-heading h2 {
+  margin: 0;
+  color: #991b1b;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.today-off-heading p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+#todayOffCount {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.today-off-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.today-off-dept {
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 11px;
+  padding: 13px;
+}
+
+.today-off-dept h3 {
+  margin: 0 0 10px;
+  color: #991b1b;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.today-off-doctor {
+  padding: 8px 0;
+  border-top: 1px solid #fee2e2;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.today-off-doctor small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.today-off-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 18px;
+  color: #64748b;
+  background: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+@media(max-width:600px) {
+  .today-off-section {
+    padding: 13px;
+  }
+
+  .today-off-heading h2 {
+    font-size: 15px;
+  }
+
+  .today-off-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body class="">
@@ -3484,6 +3584,31 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
     <h2>DOCTORS' DUTY SCHEDULE</h2>
     <div class="ar">جدول مناوبات الأطباء</div>
   </div>
+      
+<section id="todayOffSection" class="today-off-section">
+  <div class="today-off-heading">
+    <div>
+      <h2>TODAY OFF DEPARTMENTS</h2>
+      <p>Today's Weekly Off Doctors · الأطباء في إجازة اليوم</p>
+    </div>
+    <span id="todayOffCount">0 OFF</span>
+  </div>
+
+  <div id="todayOffDepartments" class="today-off-grid"></div>
+</section>
+      
+<section id="todayOffSection" class="today-off-section">
+  <div class="today-off-heading">
+    <div>
+      <h2>TODAY OFF DEPARTMENTS</h2>
+      <p>Today's Weekly Off Doctors · الأطباء في إجازة اليوم</p>
+    </div>
+    <span id="todayOffCount">0 OFF</span>
+  </div>
+
+  <div id="todayOffDepartments" class="today-off-grid"></div>
+</section>
+
   <div class="grid" id="doctors"><article class="doctor soon" onclick="openMonthlySchedule(0, event)">
      <div class="status-wrap"><span class="status soon">UPCOMING · القادم</span></div>
      <div class="profile-block">
@@ -4879,6 +5004,49 @@ function renderSpecialDaysList() {
         <button type="button" onclick="removeSpecialDay('${day}')" style="background:#dc2626;color:white;border:0;border-radius:6px;padding:6px 10px">Remove</button>
       </div>`;
   }).join("");
+      
+// TODAY OFF DEPARTMENTS
+const offDoctors = doctors
+  .map(d => ({...d, ...getStatus(d, cur, p.s)}))
+  .filter(d => d.dayOff && !d.leave);
+const offGroups = {};
+
+offDoctors.forEach(d => {
+  const department = d.dept || "Other Departments";
+
+  if (!offGroups[department]) {
+    offGroups[department] = [];
+  }
+
+  offGroups[department].push(d);
+});
+
+const offGrid = document.getElementById("todayOffDepartments");
+const offCount = document.getElementById("todayOffCount");
+const offSection = document.getElementById("todayOffSection");
+
+if (offGrid && offCount && offSection) {
+  offCount.textContent = offDoctors.length + " OFF";
+
+  const departments = Object.keys(offGroups).sort();
+
+  offGrid.innerHTML = departments.length
+    ? departments.map(dept => `
+        <div class="today-off-dept">
+          <h3>${dept}</h3>
+          ${offGroups[dept].map(d => `
+            <div class="today-off-doctor">
+              ${d.nameAr ? d.nameAr + " · " : ""}${d.name}
+              <small>OFF TODAY · إجازة اليوم</small>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")
+    : `<div class="today-off-empty">
+         No Departments Off Today · لا توجد أقسام في إجازة اليوم
+       </div>`;
+}
+
 }
 
 function addSpecialDay() {
