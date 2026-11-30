@@ -5106,12 +5106,6 @@ function saveDoctor(e) {
   render();
 }
 
-
-  if ((s2Start && !s2End) || (!s2Start && s2End)) {
-    alert("Please enter both Shift 2 start and end time.");
-    return;
-  }
-
   if ((thu1Start && !thu1End) || (!thu1Start && thu1End)) {
     alert("Please enter both Thursday Shift 1 start and end time.");
     return;
@@ -5132,40 +5126,6 @@ function saveDoctor(e) {
   if (s2Start && s2End) {
     sessions.push([s2Start, s2End]);
   }
-
-  let thursdaySessions = [];
-
-  if (thu1Start && thu1End) {
-    thursdaySessions.push([thu1Start, thu1End]);
-  }
-
-  if (thu2Start && thu2End) {
-    thursdaySessions.push([thu2Start, thu2End]);
-  }
-
-  let doc = {
-    nameAr: document.getElementById("docNameAr").value.trim(),
-    name: document.getElementById("docName").value.trim().toUpperCase(),
-    country: document.getElementById("docCountry").value.trim(),
-    opd: document.getElementById("docOpd").value.trim(),
-    dept: document.getElementById("docDept").value.trim(),
-    off: document.getElementById("docOff").value.trim().toUpperCase(),
-    sessions: sessions,
-    consultEnd: document.getElementById("consultEnd").value || "",
-    photo: document.getElementById("docPhotoData").value
-  };
-
-  if (thursdaySessions.length) {
-    doc.thursdaySessions = thursdaySessions;
-  }
-
-  if (idx >= 0) doctors[idx] = doc;
-  else doctors.push(doc);
-
-  saveToStorage();
-  closeModal();
-  render();
-}
 
 function deleteDoctor(index) {
   if (!isEditMode) return;
