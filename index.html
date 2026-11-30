@@ -6223,22 +6223,14 @@ if (lang) {
     }
   });
 }
-stopVoice();
-  setLang();
-  setLanguageDirection();
 
-  if(messages.children.length === 1 && messages.dataset.started){
-    const welcome = messages.querySelector('.hiba-ai-msg.bot');
-    if(welcome) welcome.textContent = tr().welcome;
-  }
-});
 const aiForm = document.getElementById('hiba-ai-form');
 
 if (aiForm) {
-    aiForm.addEventListener('submit', e => {
-        e.preventDefault();
-        send(input.value);
-    });
+  aiForm.addEventListener('submit', e => {
+    e.preventDefault();
+    send(input.value);
+  });
 }
 
 setLang();
