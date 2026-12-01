@@ -6336,6 +6336,13 @@ let on = ds.filter(d => {
   let status = getStatus(d, cur, p.s);
   return status.live === true;
 });
+       console.log("RIYADH CURRENT TIME:", p);
+console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
+  name: d.name,
+  sessions: getActiveSessions(d),
+  status: getStatus(d, cur, p.s)
+})));
+       
 function deptUrdu(value){
   const x=String(value||'').toLowerCase();
   if(/\bgp\b|طبيب عام|طبيبة عامة/.test(x)) return 'عمومی معالج';
