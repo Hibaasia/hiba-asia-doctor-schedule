@@ -6611,4 +6611,126 @@ setLanguageDirection();
 })();
 </script>
 
+<style>
+#insurancePopup{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:rgba(10,25,40,.65);
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+#insurancePopup.show{display:flex}
+.insurance-box{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:20px;
+  padding:28px 22px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 15px 50px rgba(0,0,0,.25);
+  animation:insurancePop .35s ease;
+}
+@keyframes insurancePop{
+  from{opacity:0;transform:scale(.88)}
+  to{opacity:1;transform:scale(1)}
+}
+.insurance-icon{
+  width:68px;height:68px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  background:#e8f7ef;
+  color:#159b65;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+}
+.insurance-box h2{
+  color:#128456;
+  font-size:21px;
+  line-height:1.4;
+  margin:10px 0;
+}
+.insurance-box .arabic{
+  color:#173b55;
+  font-size:22px;
+  font-weight:800;
+  direction:rtl;
+  margin:12px 0;
+}
+.insurance-box p{
+  color:#64748b;
+  font-size:13px;
+  line-height:1.7;
+}
+.insurance-close{
+  position:absolute;
+  top:10px;right:13px;
+  border:0;background:none;
+  font-size:27px;color:#64748b;
+  cursor:pointer;
+}
+.insurance-ok{
+  width:100%;
+  border:0;border-radius:10px;
+  padding:13px;
+  background:#159b65;
+  color:#fff;font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:12px;
+}
+</style>
+
+<div id="insurancePopup">
+  <div class="insurance-box">
+    <button class="insurance-close" onclick="closeInsurancePopup()">×</button>
+
+    <div class="insurance-icon">
+      <i class="fa-solid fa-shield-heart"></i>
+    </div>
+
+    <h2>WE ACCEPT INSURANCE CARDS</h2>
+
+    <div class="arabic">
+      نقبل بطاقات التأمين الصحي
+    </div>
+
+    <p>
+      Insurance services available at<br>
+      Hiba Asia Medical Center – Al Wazeeriyah, Jeddah
+    </p>
+
+    <p dir="rtl">
+      خدمات التأمين الصحي متوفرة<br>
+      مركز هبا آسيا الطبي – الوزيرية، جدة
+    </p>
+
+    <button class="insurance-ok" onclick="closeInsurancePopup()">
+      GOT IT · حسناً
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const popup = document.getElementById('insurancePopup');
+
+  window.closeInsurancePopup = function(){
+    popup.classList.remove('show');
+    sessionStorage.setItem('insurancePopupClosed','yes');
+  };
+
+  if(!sessionStorage.getItem('insurancePopupClosed')){
+    setTimeout(function(){
+      popup.classList.add('show');
+    },2000);
+  }
+})();
+</script>
+
 </body></html>
