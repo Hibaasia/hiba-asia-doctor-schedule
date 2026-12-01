@@ -5466,9 +5466,6 @@ let sessions = activeSess.map((s,i) =>
 let avatarHtml = d.photo ? `<img class="avatar" src="${d.photo}" alt="${d.name}">` : `<div class="avatar">${initials(d.name)}</div>`;
 let countryLabel = d.country || "الهند · INDIA";
 let offLabel = formatOffAr(d.off);
-   let avatarHtml = d.photo ? `<img class="avatar" src="${d.photo}" alt="${d.name}">` : `<div class="avatar">${initials(d.name)}</div>`;
-   let countryLabel = d.country || "الهند · INDIA";
-   let offLabel = formatOffAr(d.off);
    
    return `<article class="doctor ${cls}" onclick="openMonthlySchedule(${d.origIndex}, event)">
      <div class="status-wrap"><span class="status ${d.leave?"leave":(d.dayOff?"off":(d.live?"live":"soon"))}">${statusText}</span></div>
