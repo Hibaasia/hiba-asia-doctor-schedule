@@ -5001,57 +5001,6 @@ function renderSpecialDaysList() {
         <button type="button" onclick="removeSpecialDay('${day}')" style="background:#dc2626;color:white;border:0;border-radius:6px;padding:6px 10px">Remove</button>
       </div>`;
   }).join("");
-      
-// TODAY OFF DEPARTMENTS
-const offDoctors = doctors
-  .map(d => ({...d, ...getStatus(d, cur, p.s)}))
-  .filter(d => d.dayOff && !d.leave);
-
-console.log("TODAY OFF DEBUG:", offDoctors.map(d => ({
-  name: d.name,
-  off: d.off,
-  dayOff: d.dayOff,
-  leave: d.leave
-})));
-
-const offGroups = {};
-
-offDoctors.forEach(d => {
-  const department = d.dept || "Other Departments";
-
-  if (!offGroups[department]) {
-    offGroups[department] = [];
-  }
-
-  offGroups[department].push(d);
-});
-
-const offGrid = document.getElementById("todayOffDepartments");
-const offCount = document.getElementById("todayOffCount");
-const offSection = document.getElementById("todayOffSection");
-
-if (offGrid && offCount && offSection) {
-  offCount.textContent = offDoctors.length + " OFF";
-
-  const departments = Object.keys(offGroups).sort();
-
-  offGrid.innerHTML = departments.length
-    ? departments.map(dept => `
-        <div class="today-off-dept">
-          <h3>${dept}</h3>
-          ${offGroups[dept].map(d => `
-            <div class="today-off-doctor">
-              ${d.nameAr ? d.nameAr + " · " : ""}${d.name}
-              <small>OFF TODAY · إجازة اليوم</small>
-            </div>
-          `).join("")}
-        </div>
-      `).join("")
-    : `<div class="today-off-empty">
-         No Departments Off Today · لا توجد أقسام في إجازة اليوم
-       </div>`;
-}
-
 }
 
 function addSpecialDay() {
