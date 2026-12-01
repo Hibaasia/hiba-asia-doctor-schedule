@@ -6918,6 +6918,177 @@ setLanguageDirection();
 
 })();
 </script>
+      
+<script>
+(function(){
+
+  // HIBA ASIA GREETING MANAGER
+  const settings = {
+    enabled: true,
+
+    // Manual control:
+    // "" = Automatic calendar
+    // "ramadan", "eidFitri", "eidAdha",
+    // "saudiNational", "cancer", "diabetes",
+    // "heart", "breastCancer", "aids"
+    manualGreetingId: ""
+  };
+
+  const greetings = [
+    {
+      id: "ramadan",
+      start: "2027-02-08",
+      end: "2027-03-09",
+      title: "RAMADAN KAREEM",
+      ar: "رمضان كريم",
+      message: "May this holy month bring peace, blessings and good health.",
+      arMessage: "نسأل الله أن يجعل هذا الشهر شهر خير وبركة وصحة"
+    },
+    {
+      id: "eidFitri",
+      start: "2027-03-10",
+      end: "2027-03-11",
+      title: "EID AL-FITR MUBARAK",
+      ar: "عيد فطر مبارك",
+      message: "Wishing you and your family a joyful and blessed Eid.",
+      arMessage: "نتمنى لكم ولعائلاتكم عيداً سعيداً ومباركاً"
+    },
+    {
+      id: "eidAdha",
+      start: "2027-05-17",
+      end: "2027-05-19",
+      title: "EID AL-ADHA MUBARAK",
+      ar: "عيد أضحى مبارك",
+      message: "May this Eid bring happiness, peace and good health.",
+      arMessage: "نسأل الله لكم السعادة والسلامة والصحة"
+    },
+    {
+      id: "saudiNational",
+      start: "2027-09-23",
+      end: "2027-09-23",
+      title: "HAPPY SAUDI NATIONAL DAY",
+      ar: "دام عزك يا وطن",
+      message: "Celebrating the pride, unity and prosperity of Saudi Arabia.",
+      arMessage: "نحتفل بفخر ووحدة وازدهار المملكة العربية السعودية"
+    },
+    {
+      id: "cancer",
+      start: "2027-02-04",
+      end: "2027-02-04",
+      title: "WORLD CANCER DAY",
+      ar: "اليوم العالمي للسرطان",
+      message: "Early detection and awareness can make a difference.",
+      arMessage: "الكشف المبكر والتوعية يصنعان فرقاً"
+    },
+    {
+      id: "diabetes",
+      start: "2027-11-14",
+      end: "2027-11-14",
+      title: "WORLD DIABETES DAY",
+      ar: "اليوم العالمي للسكري",
+      message: "Know your risk. Check your blood sugar. Take care of your health.",
+      arMessage: "اعرف عوامل الخطورة وافحص مستوى السكر واعتنِ بصحتك"
+    },
+    {
+      id: "heart",
+      start: "2027-09-29",
+      end: "2027-09-29",
+      title: "WORLD HEART DAY",
+      ar: "اليوم العالمي للقلب",
+      message: "Love your heart. Choose a healthy lifestyle.",
+      arMessage: "اعتنِ بقلبك واختر نمط حياة صحياً"
+    },
+    {
+      id: "breastCancer",
+      start: "2027-10-01",
+      end: "2027-10-31",
+      title: "BREAST CANCER AWARENESS MONTH",
+      ar: "شهر التوعية بسرطان الثدي",
+      message: "Awareness and appropriate screening are important for early detection.",
+      arMessage: "التوعية والفحوصات المناسبة مهمّة للكشف المبكر"
+    },
+    {
+      id: "aids",
+      start: "2026-12-01",
+      end: "2026-12-01",
+      title: "WORLD AIDS DAY",
+      ar: "اليوم العالمي للإيدز",
+      message: "Promoting awareness, prevention and support without stigma.",
+      arMessage: "نعزز الوعي والوقاية والدعم بعيداً عن الوصمة"
+    }
+  ];
+
+  const popup = document.getElementById("hibaGreetingPopup");
+  if(!popup) return;
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Riyadh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const part = type => parts.find(p => p.type === type).value;
+  const today = part("year") + "-" + part("month") + "-" + part("day");
+
+  let activeGreeting = null;
+
+  if(settings.enabled){
+
+    if(settings.manualGreetingId){
+      activeGreeting = greetings.find(
+        g => g.id === settings.manualGreetingId
+      );
+    } else {
+      activeGreeting = greetings.find(
+        g => today >= g.start && today <= g.end
+      );
+    }
+  }
+
+  if(!activeGreeting){
+    window.showHibaGreetingPopup = function(){};
+    return;
+  }
+
+  document.getElementById("hibaGreetingTitle").textContent =
+    activeGreeting.title;
+
+  document.getElementById("hibaGreetingArabic").textContent =
+    activeGreeting.ar;
+
+  document.getElementById("hibaGreetingMessage").textContent =
+    activeGreeting.message;
+
+  document.getElementById("hibaGreetingMessageArabic").textContent =
+    activeGreeting.arMessage;
+
+  const imageArea = document.getElementById("hibaGreetingImage");
+  imageArea.innerHTML = "";
+
+  function closeGreeting(){
+    popup.classList.remove("show");
+    sessionStorage.setItem("hibaGreetingClosed", "yes");
+  }
+
+  document.getElementById("hibaGreetingClose")
+    .addEventListener("click", closeGreeting);
+
+  document.getElementById("hibaGreetingOk")
+    .addEventListener("click", closeGreeting);
+
+  window.showHibaGreetingPopup = function(){
+    if(sessionStorage.getItem("hibaGreetingClosed") === "yes") return;
+    popup.classList.add("show");
+  };
+
+  if(sessionStorage.getItem("insurancePopupClosed") === "yes"){
+    setTimeout(window.showHibaGreetingPopup, 2000);
+  }
+
+})();
+</script>
+
 </body>
 </html>
 
