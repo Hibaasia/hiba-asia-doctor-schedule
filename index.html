@@ -6802,9 +6802,13 @@ setLanguageDirection();
   const popup = document.getElementById('insurancePopup');
 
   window.closeInsurancePopup = function(){
-    popup.classList.remove('show');
-    sessionStorage.setItem('insurancePopupClosed','yes');
-  };
+  popup.classList.remove('show');
+  sessionStorage.setItem('insurancePopupClosed','yes');
+
+  if(window.showHibaGreetingPopup){
+    setTimeout(window.showHibaGreetingPopup, 400);
+  }
+};
 
   if(!sessionStorage.getItem('insurancePopupClosed')){
     setTimeout(function(){
@@ -6815,7 +6819,7 @@ setLanguageDirection();
 </script>
 
 <!-- HIBA ASIA SEASONAL GREETINGS SYSTEM -->
-<div id="hibaGreetingPopup" style="display:none;">
+<div id="hibaGreetingPopup">
   <div class="hiba-greeting-box">
     <button type="button" id="hibaGreetingClose" aria-label="Close">×</button>
     <div id="hibaGreetingImage"></div>
@@ -6894,8 +6898,9 @@ setLanguageDirection();
   }
 
   function closeGreeting(){
-    popup.classList.remove("show");
-  }
+  popup.classList.remove("show");
+  sessionStorage.setItem('hibaGreetingClosed','yes');
+}
 
   document.getElementById("hibaGreetingClose")
     .addEventListener("click", closeGreeting);
@@ -6903,9 +6908,13 @@ setLanguageDirection();
   document.getElementById("hibaGreetingOk")
     .addEventListener("click", closeGreeting);
 
-  setTimeout(function(){
-    popup.classList.add("show");
-  }, 2000);
+  window.showHibaGreetingPopup = function(){
+  if(sessionStorage.getItem('hibaGreetingClosed') === 'yes') return;
+  popup.classList.add("show");
+};
+  if(sessionStorage.getItem('insurancePopupClosed') === 'yes'){
+  setTimeout(window.showHibaGreetingPopup, 2000);
+}
 
 })();
 </script>
