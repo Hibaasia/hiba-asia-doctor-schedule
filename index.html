@@ -6184,8 +6184,46 @@ setInterval(refreshCloudSchedule, 20000);
   d.style.whiteSpace='pre-line';
 
   const mapUrl='https://maps.app.goo.gl/zPagr5yBAAugVfAc7';
-       
-  if(String(text).includes(mapUrl)){
+
+  if(who==='bot' && String(text).includes('━━━━━━━━━━━━━━━━━━━━')){
+    const sections=String(text).split('━━━━━━━━━━━━━━━━━━━━');
+    const first=sections.shift();
+    const match=first.search(/DR\./i);
+
+    if(match>=0){
+      const intro=first.slice(0,match).trim();
+      if(intro){
+        const heading=document.createElement('div');
+        heading.textContent=intro;
+        d.appendChild(heading);
+      }
+      sections.unshift(first.slice(match));
+    }else{
+      sections.unshift(first);
+    }
+
+    sections.forEach(section=>{
+      const content=section.trim();
+      if(!content)return;
+
+      const card=document.createElement('div');
+      card.className='hiba-doctor-card';
+
+      const lines=content.split('\n');
+      const name=document.createElement('div');
+      name.className='hiba-doctor-name';
+      name.textContent=lines.shift();
+
+      const details=document.createElement('div');
+      details.className='hiba-doctor-details';
+      details.textContent=lines.join('\n');
+
+      card.appendChild(name);
+      card.appendChild(details);
+      d.appendChild(card);
+    });
+
+  }else if(String(text).includes(mapUrl)){
     const parts=String(text).split(mapUrl);
     d.appendChild(document.createTextNode(parts[0]));
 
