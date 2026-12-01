@@ -5015,6 +5015,12 @@ console.log("IRAM STATUS:", doctors.find(d =>
 ), cur, p.s) : "NOT FOUND");
   .map(d => ({...d, ...getStatus(d, cur, p.s)}))
   .filter(d => d.dayOff && !d.leave);
+      console.log("TODAY OFF DEBUG:", offDoctors.map(d => ({
+  name: d.name,
+  off: d.off,
+  dayOff: d.dayOff,
+  leave: d.leave
+})));
 const offGroups = {};
 
 offDoctors.forEach(d => {
