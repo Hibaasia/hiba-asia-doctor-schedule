@@ -7094,6 +7094,13 @@ setLanguageDirection();
 
   const imageArea = document.getElementById("hibaGreetingImage");
   imageArea.innerHTML = "";
+  if(activeGreeting.image){
+    const img = document.createElement("img");
+    img.src = activeGreeting.image;
+    img.alt = activeGreeting.title;
+    img.loading = "lazy";
+    imageArea.appendChild(img);
+  }
 
   function closeGreeting(){
     popup.classList.remove("show");
