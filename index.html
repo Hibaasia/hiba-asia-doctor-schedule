@@ -6155,8 +6155,10 @@ setInterval(refreshCloudSchedule, 20000);
  function add(text,who){
   const d=document.createElement('div');
   d.className='hiba-ai-msg '+who;
-  const mapUrl='https://maps.app.goo.gl/zPagr5yBAAugVfAc7';
+  d.style.whiteSpace='pre-line';
 
+  const mapUrl='https://maps.app.goo.gl/zPagr5yBAAugVfAc7';
+       
   if(String(text).includes(mapUrl)){
     const parts=String(text).split(mapUrl);
     d.appendChild(document.createTextNode(parts[0]));
