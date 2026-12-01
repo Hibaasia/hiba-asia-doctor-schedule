@@ -6828,4 +6828,87 @@ setLanguageDirection();
 </div>
 <!-- END HIBA ASIA SEASONAL GREETINGS SYSTEM -->
 
-</body></html>
+
+<script>
+(function(){
+
+  // HIBA ASIA GREETING SETTINGS
+  const greetingSettings = {
+    enabled: true,
+    manualShow: false,
+    autoSchedule: true,
+
+    startDate: "2026-12-01",
+    endDate: "2026-12-01",
+
+    title: "WELCOME TO HIBA ASIA MEDICAL CENTER",
+    arabicTitle: "أهلاً بكم في مركز هبا آسيا الطبي",
+
+    message: "Your health and wellbeing are our priority.",
+    arabicMessage: "صحتكم وراحتكم أولويتنا",
+
+    image: ""
+  };
+
+  const popup = document.getElementById("hibaGreetingPopup");
+
+  if(!popup) return;
+
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Riyadh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
+  const autoActive =
+    greetingSettings.autoSchedule &&
+    today >= greetingSettings.startDate &&
+    today <= greetingSettings.endDate;
+
+  const shouldShow =
+    greetingSettings.enabled &&
+    (greetingSettings.manualShow || autoActive);
+
+  if(!shouldShow) return;
+
+  document.getElementById("hibaGreetingTitle").textContent =
+    greetingSettings.title;
+
+  document.getElementById("hibaGreetingArabic").textContent =
+    greetingSettings.arabicTitle;
+
+  document.getElementById("hibaGreetingMessage").textContent =
+    greetingSettings.message;
+
+  document.getElementById("hibaGreetingMessageArabic").textContent =
+    greetingSettings.arabicMessage;
+
+  const imageArea = document.getElementById("hibaGreetingImage");
+
+  if(greetingSettings.image){
+    const img = document.createElement("img");
+    img.src = greetingSettings.image;
+    img.alt = "Hiba Asia greeting";
+    imageArea.appendChild(img);
+  }
+
+  function closeGreeting(){
+    popup.classList.remove("show");
+  }
+
+  document.getElementById("hibaGreetingClose")
+    .addEventListener("click", closeGreeting);
+
+  document.getElementById("hibaGreetingOk")
+    .addEventListener("click", closeGreeting);
+
+  setTimeout(function(){
+    popup.classList.add("show");
+  }, 2000);
+
+})();
+</script>
+</body>
+</html>
+
