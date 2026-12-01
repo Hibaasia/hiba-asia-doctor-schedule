@@ -5418,7 +5418,7 @@ function render(){
  let rows = doctors.map((d, origIndex) => ({...d, origIndex, ...getStatus(d,cur,p.s)}));
  
  document.getElementById("activeCount").textContent = rows.filter(x=>x.live).length;
- document.getElementById("upcomingCount").textContent = rows.filter(x=>!x.live && !x.leave && !x.dayOff && !x.consultationClosed).length;
+ document.getElementById("upcomingCount").textContent = rows.filter(x=>x.upcomingToday).length;
  document.getElementById("totalCount").textContent = doctors.length;
 
  if(q) rows = rows.filter(d =>
@@ -5436,14 +5436,36 @@ let sessions = activeSess.map((s,i) =>
   `<div class="shift-time"><span>SHIFT ${i+1}</span><b>${formatSession(s)}</b></div>`
 ).join("");
    let cls = d.leave ? "leave" : (d.dayOff ? "off" : (d.live ? "live" : "soon"));
-   let statusText = d.leave ? "ON LEAVE · VACATION (أجازة)" : (d.dayOff ? "OFF TODAY · إجازة اليوم" : (d.consultationClosed ? "CONSULTING CLOSED · انتهى الكشف" : (d.live ? "ON DUTY · مناوب الآن" : "UPCOMING · القادم")));
+   let statusText = d.leave
+ ? "ON LEAVE · VACATION (أجازة)"
+ : d.dayOff
+ ? "WEEKLY OFF · يوم الإجازة"
+ : d.consultationClosed
+ ? "CONSULTING CLOSED · انتهى الكشف"
+ : d.live
+ ? "ON DUTY · مناوب الآن"
+ : d.upcomingToday
+ ? "UPCOMING TODAY · القادم اليوم"
+ : d.nextDay
+ ? "NEXT DUTY: TOMORROW · المناوبة القادمة غداً"
+ : "DUTY COMPLETED · انتهى دوام اليوم";
    let countHtml = d.leave
-     ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">LONG LEAVE · في إجازة طويلة</div>`
-      : d.dayOff
-       ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">WEEKLY OFF · يوم الإجازة</div>`
-       : d.consultationClosed
-        ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#b45309">CONSULTING CLOSED · CONSULTATION HAS ENDED</div>`
-        : `<div class="countdown-box"><div class="countdown">${fmt(d.seconds)} <small>${d.live?"TIME LEFT · الوقت المتبقي":"STARTS IN · يبدأ خلال"}</small></div></div>`;
+ ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">LONG LEAVE · في إجازة طويلة</div>`
+ : d.dayOff
+ ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">WEEKLY OFF · يوم الإجازة</div>`
+ : d.consultationClosed
+ ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#b45309">CONSULTING CLOSED · CONSULTATION HAS ENDED</div>`
+ : d.live
+ ? `<div class="countdown-box"><div class="countdown">${fmt(d.seconds)} <small>TIME LEFT · الوقت المتبقي</small></div></div>`
+ : d.upcomingToday
+ ? `<div class="countdown-box"><div class="countdown">${fmt(d.seconds)} <small>STARTS TODAY · يبدأ اليوم</small></div></div>`
+ : d.nextDay
+ ? `<div class="countdown-box"><div class="countdown">${fmt(d.seconds)} <small>NEXT DUTY TOMORROW · المناوبة غداً</small></div></div>`
+ : `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">DUTY COMPLETED · انتهى دوام اليوم</div>`;
+
+let avatarHtml = d.photo ? `<img class="avatar" src="${d.photo}" alt="${d.name}">` : `<div class="avatar">${initials(d.name)}</div>`;
+let countryLabel = d.country || "الهند · INDIA";
+let offLabel = formatOffAr(d.off);
    let avatarHtml = d.photo ? `<img class="avatar" src="${d.photo}" alt="${d.name}">` : `<div class="avatar">${initials(d.name)}</div>`;
    let countryLabel = d.country || "الهند · INDIA";
    let offLabel = formatOffAr(d.off);
