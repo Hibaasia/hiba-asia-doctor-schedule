@@ -3224,8 +3224,34 @@ h2{font-size:21px;margin:0}
 .countdown{font-size:17px;font-weight:900;color:#087b5c;font-variant-numeric:tabular-nums;text-align:center}
 .countdown small{font-size:9px;color:#718395;font-weight:600;display:block;margin-top:1px}
 
-.enquire{display:block;text-align:center;text-decoration:none;background:#16a34a;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px;padding:10px 9px;border-radius:8px;margin-top:auto;transition:background .2s}
-.enquire:hover{background:#12813c}
+.enquire{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+  text-decoration:none;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.5px;
+  padding:11px 9px;
+  border-radius:10px;
+  margin-top:auto;
+  transition:all .25s ease;
+  box-shadow:0 3px 9px rgba(37,211,102,.22);
+}
+
+.enquire:hover{
+  background:linear-gradient(135deg,#20bd5a,#075e54);
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(37,211,102,.3);
+}
+
+.enquire i{
+  font-size:19px;
+}
 
 .modal-backdrop{
   position:fixed;inset:0;background:rgba(16,59,101,0.6);backdrop-filter:blur(4px);
