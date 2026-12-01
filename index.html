@@ -6211,13 +6211,16 @@ setInterval(refreshCloudSchedule, 20000);
       card.className='hiba-doctor-card';
 
       const lines=content.split('\n');
-      const name=document.createElement('div');
-      name.className='hiba-doctor-name';
-      name.textContent=lines.shift();
+const firstLine=lines.shift() || '';
+const doctorParts=firstLine.split(' — ');
 
-      const details=document.createElement('div');
-      details.className='hiba-doctor-details';
-      details.textContent=lines.join('\n');
+const name=document.createElement('div');
+name.className='hiba-doctor-name';
+name.textContent=doctorParts.shift();
+
+const details=document.createElement('div');
+details.className='hiba-doctor-details';
+details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\n');
 
       card.appendChild(name);
       card.appendChild(details);
