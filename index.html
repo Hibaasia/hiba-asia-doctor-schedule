@@ -5004,6 +5004,15 @@ function renderSpecialDaysList() {
       
 // TODAY OFF DEPARTMENTS
 const offDoctors = doctors
+      console.log("IRAM DATA:", doctors.find(d =>
+  d.name.toUpperCase().includes("IRAM")
+));
+
+console.log("IRAM STATUS:", doctors.find(d =>
+  d.name.toUpperCase().includes("IRAM")
+) ? getStatus(doctors.find(d =>
+  d.name.toUpperCase().includes("IRAM")
+), cur, p.s) : "NOT FOUND");
   .map(d => ({...d, ...getStatus(d, cur, p.s)}))
   .filter(d => d.dayOff && !d.leave);
 const offGroups = {};
