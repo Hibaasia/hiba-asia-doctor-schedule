@@ -5411,6 +5411,14 @@ function getStatus(d,cur,sec){
 
 function render(){
  const now=new Date(),p=parts(),cur=p.h*60+p.m;
+      console.log("TODAY:", new Intl.DateTimeFormat("en-US", {
+  timeZone:TZ,
+  weekday:"long"
+}).format(new Date()));
+
+console.log("IRAM:", doctors.find(d =>
+  d.name.toUpperCase().includes("IRAM")
+));
  document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
  document.getElementById("date").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
  
