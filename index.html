@@ -3568,7 +3568,88 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
 
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+#hibaGreetingPopup{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999998;
+  background:rgba(8,25,40,.72);
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+#hibaGreetingPopup.show{
+  display:flex;
+}
+.hiba-greeting-box{
+  width:100%;
+  max-width:440px;
+  background:#fff;
+  border-radius:22px;
+  padding:28px 23px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+  animation:hibaGreetingIn .4s ease;
+}
+@keyframes hibaGreetingIn{
+  from{opacity:0;transform:translateY(18px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#hibaGreetingClose{
+  position:absolute;
+  top:9px;
+  right:14px;
+  border:0;
+  background:none;
+  color:#64748b;
+  font-size:29px;
+  cursor:pointer;
+}
+#hibaGreetingImage img{
+  width:100%;
+  max-height:190px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:15px;
+}
+.hiba-greeting-box h2{
+  color:#128456;
+  font-size:23px;
+  line-height:1.4;
+  margin:10px 0;
+}
+.hiba-greeting-box h3{
+  color:#173b55;
+  font-size:22px;
+  margin:12px 0;
+}
+.hiba-greeting-box p{
+  color:#64748b;
+  font-size:14px;
+  line-height:1.7;
+}
+#hibaGreetingOk{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:13px;
+  margin-top:12px;
+  background:#159b65;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+@media(max-width:480px){
+  .hiba-greeting-box{padding:25px 18px}
+  .hiba-greeting-box h2{font-size:20px}
+}
+</style>
 </head>
+      
 <body class="">
 <main class="wrap">
 <header class="clinic-header">
