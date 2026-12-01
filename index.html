@@ -5470,7 +5470,7 @@ let offLabel = formatOffAr(d.off);
 </div>
      ${d.consultEnd && !d.dayOff && !d.leave ? `<div class="times"><b>CONSULTATION CLOSES · ينتهي الكشف</b>${formatDutyTime(d.consultEnd)}</div>` : ""}
      ${countHtml}
-     <a class="enquire" href="https://wa.me/966545961777?text=${encodeURIComponent("Hello, I would like to enquire about " + d.name)}">ENQUIRE ON WHATSAPP</a>
+     <a class="enquire" href="https://wa.me/966545961777?text=${encodeURIComponent("Hello, I would like to enquire about " + d.name)}"><i class="fa-brands fa-whatsapp"></i> ENQUIRE</a>
      <div class="card-actions"><button class="btn btn-sm btn-card-edit" onclick="openModal(${d.origIndex})">✏️ Edit</button><button class="btn btn-sm btn-card-del" onclick="deleteDoctor(${d.origIndex})">🗑️</button></div>
    </article>`;
  }).join("");
