@@ -5337,27 +5337,77 @@ function getActiveSessions(d, dateObj = new Date()) {
 }
 
 
+
 function getStatus(d,cur,sec){
  const offText = String(d.off || "").toUpperCase().trim();
- if(offText.includes("LEAVE")) return {leave:true,dayOff:true,seconds:0};
- const todayName = new Intl.DateTimeFormat("en-US", {timeZone:TZ, weekday:"long"}).format(new Date()).toUpperCase();
- // A doctor must never be shown as on duty or upcoming on their configured weekly off day.
+
+ if(offText.includes("LEAVE"))
+   return {leave:true,dayOff:true,seconds:0};
+
+ const todayName = new Intl.DateTimeFormat("en-US", {
+   timeZone:TZ,
+   weekday:"long"
+ }).format(new Date()).toUpperCase();
+
  const offDays = offText.split(/[,;|/]+/).map(x=>x.trim());
- if(offDays.includes(todayName) || offText === todayName) return {dayOff:true,seconds:0};
- let active=[],future=[];
+
+ if(offDays.includes(todayName) || offText === todayName)
+   return {dayOff:true,seconds:0};
+
+ let active=[];
+ let futureToday=[];
+ let futureTomorrow=[];
+
  getActiveSessions(d).forEach(([st,en])=>{
-  let a=mins(st),b=mins(en),end=b;
-  if(b<=a)end+=1440;
-  let curAdj=cur;
-  if(b<=a&&cur<a)curAdj+=1440;
-  if(curAdj>=a&&curAdj<end)active.push((end-curAdj)*60-sec);
-  else { let wait=(a-cur+1440)%1440; if(wait===0)wait=1440; future.push(wait*60-sec); }
+   let a=mins(st),b=mins(en),end=b;
+
+   if(b<=a)end+=1440;
+
+   let curAdj=cur;
+
+   if(b<=a && cur<a)curAdj+=1440;
+
+   if(curAdj>=a && curAdj<end){
+     active.push((end-curAdj)*60-sec);
+   } else {
+     if(a>cur){
+       futureToday.push((a-cur)*60-sec);
+     } else {
+       futureTomorrow.push((a-cur+1440)*60-sec);
+     }
+   }
  });
- const consultationClosed = !!(d.consultEnd && cur >= mins(d.consultEnd));
- if(consultationClosed) return {live:false,consultationClosed:true,seconds:0};
- if(active.length)return {live:true,seconds:Math.min(...active)};
- return {live:false,seconds:Math.min(...future)};
+
+ const consultationClosed =
+   !!(d.consultEnd && cur >= mins(d.consultEnd));
+
+ if(consultationClosed)
+   return {live:false,consultationClosed:true,seconds:0};
+
+ if(active.length)
+   return {live:true,seconds:Math.min(...active)};
+
+ if(futureToday.length)
+   return {
+     live:false,
+     upcomingToday:true,
+     seconds:Math.min(...futureToday)
+   };
+
+ if(futureTomorrow.length)
+   return {
+     live:false,
+     nextDay:true,
+     seconds:Math.min(...futureTomorrow)
+   };
+
+ return {
+   live:false,
+   completed:true,
+   seconds:0
+ };
 }
+
 
 function render(){
  const now=new Date(),p=parts(),cur=p.h*60+p.m;
