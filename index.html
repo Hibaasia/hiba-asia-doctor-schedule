@@ -7056,6 +7056,25 @@ setLanguageDirection();
     }
   }
 
+  // EVERY FRIDAY - JUMA MUBARAK
+  if(settings.enabled && !settings.manualGreetingId && !activeGreeting){
+
+    const weekday = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Riyadh",
+      weekday: "long"
+    }).format(new Date());
+
+    if(weekday === "Friday"){
+      activeGreeting = {
+        id: "juma",
+        title: "JUMA MUBARAK",
+        ar: "جمعة مبارك",
+        message: "Wishing you and your family a blessed Friday filled with peace and blessings.",
+        arMessage: "جمعة مباركة، نسأل الله لكم ولعائلاتكم الخير والبركة والسلام"
+      };
+    }
+  }
+
   if(!activeGreeting){
     window.showHibaGreetingPopup = function(){};
     return;
