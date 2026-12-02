@@ -6953,6 +6953,17 @@ setLanguageDirection();
   function closeGreeting(){
   popup.classList.remove("show");
   sessionStorage.setItem('hibaGreetingClosed','yes');
+
+  const insurancePopup = document.getElementById("insurancePopup");
+
+  if(
+    insurancePopup &&
+    sessionStorage.getItem('insurancePopupClosed') !== 'yes'
+  ){
+    setTimeout(function(){
+      insurancePopup.classList.add("show");
+    }, 400);
+  }
 }
 
   document.getElementById("hibaGreetingClose")
