@@ -7141,9 +7141,8 @@ setLanguageDirection();
   }
 
   if(!activeGreeting){
-    window.showHibaGreetingPopup = function(){};
-    return;
-  }
+  return;
+}
 
   document.getElementById("hibaGreetingTitle").textContent =
     activeGreeting.title;
