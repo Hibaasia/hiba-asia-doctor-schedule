@@ -7206,113 +7206,39 @@ setLanguageDirection();
     // "heart", "breastCancer", "aids"
     manualGreetingId: ""
   };
+      let greetings = [];
 
-  const greetings = [
-    {
-      id: "ramadan",
-      image: "",
-      start: "2027-02-08",
-      end: "2027-03-09",
-      title: "RAMADAN KAREEM",
-      ar: "رمضان كريم",
-      message: "May this holy month bring peace, blessings and good health.",
-      arMessage: "نسأل الله أن يجعل هذا الشهر شهر خير وبركة وصحة"
-    },
-    {
-      id: "eidFitri",
-      image: "",
-      start: "2027-03-10",
-      end: "2027-03-11",
-      title: "EID AL-FITR MUBARAK",
-      ar: "عيد فطر مبارك",
-      message: "Wishing you and your family a joyful and blessed Eid.",
-      arMessage: "نتمنى لكم ولعائلاتكم عيداً سعيداً ومباركاً"
-    },
-    {
-      id: "eidAdha",
-      image: "",
-      start: "2027-05-17",
-      end: "2027-05-19",
-      title: "EID AL-ADHA MUBARAK",
-      ar: "عيد أضحى مبارك",
-      message: "May this Eid bring happiness, peace and good health.",
-      arMessage: "نسأل الله لكم السعادة والسلامة والصحة"
-    },
-    {
-      id: "saudiNational",
-      image: "",
-      start: "2027-09-23",
-      end: "2027-09-23",
-      title: "HAPPY SAUDI NATIONAL DAY",
-      ar: "دام عزك يا وطن",
-      message: "Celebrating the pride, unity and prosperity of Saudi Arabia.",
-      arMessage: "نحتفل بفخر ووحدة وازدهار المملكة العربية السعودية"
-    },
-    {
-      id: "cancer",
-      image: "",
-      start: "2027-02-04",
-      end: "2027-02-04",
-      title: "WORLD CANCER DAY",
-      ar: "اليوم العالمي للسرطان",
-      message: "Early detection and awareness can make a difference.",
-      arMessage: "الكشف المبكر والتوعية يصنعان فرقاً"
-    },
-    {
-      id: "diabetes",
-      image: "",
-      start: "2027-11-14",
-      end: "2027-11-14",
-      title: "WORLD DIABETES DAY",
-      ar: "اليوم العالمي للسكري",
-      message: "Know your risk. Check your blood sugar. Take care of your health.",
-      arMessage: "اعرف عوامل الخطورة وافحص مستوى السكر واعتنِ بصحتك"
-    },
-    {
-      id: "heart",
-      image: "",
-      start: "2027-09-29",
-      end: "2027-09-29",
-      title: "WORLD HEART DAY",
-      ar: "اليوم العالمي للقلب",
-      message: "Love your heart. Choose a healthy lifestyle.",
-      arMessage: "اعتنِ بقلبك واختر نمط حياة صحياً"
-    },
-    {
-      id: "breastCancer",
-      image: "",
-      start: "2027-10-01",
-      end: "2027-10-31",
-      title: "BREAST CANCER AWARENESS MONTH",
-      ar: "شهر التوعية بسرطان الثدي",
-      message: "Awareness and appropriate screening are important for early detection.",
-      arMessage: "التوعية والفحوصات المناسبة مهمّة للكشف المبكر"
-    },
-    {
-      id: "aids",
-      image: "",
-      start: "2026-12-01",
-      end: "2026-12-01",
-      title: "WORLD AIDS DAY",
-      ar: "اليوم العالمي للإيدز",
-      message: "Promoting awareness, prevention and support without stigma.",
-      arMessage: "نعزز الوعي والوقاية والدعم بعيداً عن الوصمة"
-    },
-        
-    {
-      id: "newYear",
-      image: "",
-      start: "2027-01-01",
-      end: "2027-01-01",
-      title: "HAPPY NEW YEAR 2027",
-      ar: "عام جديد سعيد",
-      message: "Wishing you and your family a happy, healthy and prosperous New Year.",
-      arMessage: "نتمنى لكم ولعائلاتكم عاماً جديداً سعيداً مليئاً بالصحة والسعادة والازدهار"
-    }
-  ];
+async function loadGreetingsFromDatabase() {
+  const { data, error } = await supabaseClient
+    .from("greeting_data")
+    .select("*")
+    .order("start_date", { ascending: true });
+
+  if (error) {
+    console.error("Greeting loading failed:", error);
+    return;
+  }
+
+  greetings = (data || []).map(g => ({
+    id: g.id,
+    image: g.image_path || "",
+    start: g.start_date,
+    end: g.end_date,
+    title: g.title,
+    ar: g.ar || "",
+    message: g.message || "",
+    arMessage: g.ar_message || ""
+  }));
+}
 
   const popup = document.getElementById("hibaGreetingPopup");
   if(!popup) return;
+
+  let activeGreeting = null;
+
+async function initializeGreetingManager() {
+
+  await loadGreetingsFromDatabase();
 
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Riyadh",
@@ -7323,8 +7249,6 @@ setLanguageDirection();
 
   const part = type => parts.find(p => p.type === type).value;
   const today = part("year") + "-" + part("month") + "-" + part("day");
-
-  let activeGreeting = null;
 
   if(settings.enabled){
 
@@ -7358,6 +7282,13 @@ setLanguageDirection();
       };
     }
   }
+
+  if(activeGreeting){
+    displayGreeting(activeGreeting);
+  }
+}
+
+initializeGreetingManager();
 
   function displayGreeting(greeting){
 
@@ -7406,9 +7337,6 @@ window.previewGreeting = function(id){
   popup.classList.add("show");
 };
 
-if(activeGreeting){
-  displayGreeting(activeGreeting);
-}
 
   function closeGreeting(){
     popup.classList.remove("show");
