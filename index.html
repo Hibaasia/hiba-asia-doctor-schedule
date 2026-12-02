@@ -6200,7 +6200,7 @@ setInterval(refreshCloudSchedule, 20000);
   50%{box-shadow:0 12px 38px #079b6180}
 }
 
-/* CHAT WINDOW */
+/* PREMIUM CHAT WINDOW */
 
 #hiba-ai-panel{
   position:fixed;
@@ -6208,12 +6208,12 @@ setInterval(refreshCloudSchedule, 20000);
   top:50%;
   transform:translateY(-50%);
   z-index:99991;
-  width:min(410px,calc(100vw - 145px));
-  height:min(640px,calc(100vh - 30px));
-  background:#fff;
-  border:1px solid #d5e7e7;
-  border-radius:23px;
-  box-shadow:0 22px 65px #103b6540;
+  width:min(420px,calc(100vw - 145px));
+  height:min(660px,calc(100vh - 30px));
+  background:linear-gradient(180deg,#f5fbf9 0%,#ffffff 100%);
+  border:1px solid #d5e9e2;
+  border-radius:24px;
+  box-shadow:0 24px 70px #103b6530;
   display:none;
   overflow:hidden;
   font-family:Arial,"Noto Sans Arabic",sans-serif;
@@ -6443,62 +6443,76 @@ setInterval(refreshCloudSchedule, 20000);
   box-shadow:0 5px 12px #087b6030;
 }
 
-/* INPUT AREA */
+/* PREMIUM INPUT AREA */
 
 .hiba-ai-compose{
   display:flex;
-  gap:8px;
-  padding:12px;
+  align-items:center;
+  gap:9px;
+  padding:13px;
   background:#fff;
-  border-top:1px solid #e5edf0;
+  border-top:1px solid #e2eeea;
+  box-shadow:0 -4px 14px #164e3b08;
 }
 
 #hiba-ai-input{
   flex:1;
   min-width:0;
-  border:1px solid #cbdfe3;
-  border-radius:13px;
-  padding:12px;
+  height:44px;
+  border:1px solid #c9e2da;
+  border-radius:14px;
+  padding:0 14px;
   font-size:13px;
   outline:none;
-  background:#f9fcfc;
+  background:#f6fbf9;
+  color:#16443e;
+  transition:all .2s ease;
 }
 
 #hiba-ai-input:focus{
   border-color:#078b70;
-  box-shadow:0 0 0 3px #087b6015;
+  background:#fff;
+  box-shadow:0 0 0 3px #087b6018;
 }
 
 #hiba-ai-send{
+  min-width:48px;
+  height:44px;
   border:0;
-  border-radius:12px;
+  border-radius:13px;
   background:linear-gradient(135deg,#078b58,#087b9e);
   color:#fff;
   font-weight:800;
   padding:0 16px;
   cursor:pointer;
+  box-shadow:0 3px 9px #087b6030;
+  transition:all .2s ease;
 }
 
+#hiba-ai-send:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 13px #087b6040;
+}
 
 #hiba-ai-voice{
   width:44px;
   min-width:44px;
   height:44px;
   border:none;
-  border-radius:50%;
+  border-radius:14px;
   background:#25D366;
   color:#fff;
   font-size:22px;
   cursor:pointer;
   display:grid;
   place-items:center;
-  box-shadow:0 2px 5px #0002;
-  transition:background .2s, transform .2s;
+  box-shadow:0 3px 9px #25d36635;
+  transition:all .2s ease;
 }
 
 #hiba-ai-voice:hover{
   background:#1da851;
-  transform:scale(1.05);
+  transform:translateY(-2px);
 }
 
 #hiba-ai-voice.listening{
