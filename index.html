@@ -7378,23 +7378,25 @@ setLanguageDirection();
   const imageArea = document.getElementById("hibaGreetingImage");
 imageArea.innerHTML = "";
 
-if(activeGreeting.image){
-  const img = document.createElement("img");
-  img.src = activeGreeting.image;
-  img.alt = activeGreeting.title;
-  img.loading = "lazy";
+const greetingImageUrl = activeGreeting.image ||
+  supabaseClient.storage
+    .from("hiba-insurance-images")
+    .getPublicUrl("greetings/" + activeGreeting.id).data.publicUrl;
 
-  img.onerror = function(){
-    imageArea.style.display = "none";
-  };
+const img = document.createElement("img");
+img.src = greetingImageUrl + "?t=" + Date.now();
+img.alt = activeGreeting.title;
+img.loading = "lazy";
 
-  img.onload = function(){
-    imageArea.style.display = "block";
-  };
-
-  imageArea.appendChild(img);
-} else {
+img.onerror = function(){
   imageArea.style.display = "none";
+};
+
+img.onload = function(){
+  imageArea.style.display = "block";
+};
+
+imageArea.appendChild(img);
 }
 
   function closeGreeting(){
