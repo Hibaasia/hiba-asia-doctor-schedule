@@ -6417,29 +6417,38 @@ setInterval(refreshCloudSchedule, 20000);
   cursor:pointer;
 }
 
+
 #hiba-ai-voice{
-  width:43px;
-  min-width:43px;
-  border:1px solid #c9dce1;
-  border-radius:12px;
-  background:#edf8f5;
-  color:#087b60;
-  font-size:19px;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  border:none;
+  border-radius:50%;
+  background:#25D366;
+  color:#fff;
+  font-size:22px;
   cursor:pointer;
   display:grid;
   place-items:center;
+  box-shadow:0 2px 5px #0002;
+  transition:background .2s, transform .2s;
+}
+
+#hiba-ai-voice:hover{
+  background:#1da851;
+  transform:scale(1.05);
 }
 
 #hiba-ai-voice.listening{
-  background:#d93025;
+  background:#dc2626;
   color:#fff;
-  border-color:#d93025;
   animation:hibaMicPulse 1.2s infinite;
 }
 
 @keyframes hibaMicPulse{
-  50%{box-shadow:0 0 0 7px #d9302525}
+  50%{box-shadow:0 0 0 7px #dc262525}
 }
+
 
 /* MOBILE */
 
@@ -6555,7 +6564,9 @@ setInterval(refreshCloudSchedule, 20000);
 <div id="hiba-ai-messages" aria-live="polite"></div>
 <div class="hiba-ai-chips" id="hiba-ai-chips"></div>
 
- <form class="hiba-ai-compose" id="hiba-ai-form"><input id="hiba-ai-input" autocomplete="off" placeholder="Type your question…"><button id="hiba-ai-voice" type="button" aria-label="Voice search" title="Voice search">🎙️</button><button id="hiba-ai-send" type="submit">Send</button></form>
+ <form class="hiba-ai-compose" id="hiba-ai-form"><input id="hiba-ai-input" autocomplete="off" placeholder="Type your question…"><button id="hiba-ai-voice" type="button" aria-label="Voice search" title="Voice search">
+  <i class="fa-solid fa-microphone"></i>
+</button><button id="hiba-ai-send" type="submit">Send</button></form>
 </section>
 <script>
 (function(){
