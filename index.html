@@ -6681,27 +6681,57 @@ setInterval(refreshCloudSchedule, 20000);
  const panel=document.getElementById('hiba-ai-panel'),launch=document.getElementById('hiba-ai-launch'),close=document.getElementById('hiba-ai-close'),messages=document.getElementById('hiba-ai-messages'),input=document.getElementById('hiba-ai-input'),lang=document.getElementById('hiba-ai-lang'),voiceBtn=document.getElementById('hiba-ai-voice');
  if(!panel||!launch)return;
  const words={
-  en:{welcome:'Hello! I can help you find doctors, specialties, OPD numbers, duty hours and weekly off days at Hiba Asia Healthcare Group, Wazeeriyah, Jeddah. What would you like to know?',hint:'Ask about doctors, specialties, OPD numbers, duty times or weekly off days.',placeholder:'Type your question…',send:'Send',unknown:'I could not find verified information for that question in this schedule. Please contact the clinic reception to confirm.',all:'Doctors currently listed:',doctor:'Doctor details',off:'Weekly off',time:'Duty time',opd:'OPD',dept:'Specialty',country:'Country',today:'Today’s duty information is based on the live schedule shown on this page.',clinic:'Hiba Asia Healthcare Group is listed in Wazeeriyah, Jeddah, Saudi Arabia. The schedule uses Saudi Arabia time (Asia/Riyadh).',chips:['Find a cardiologist','Dentist duty time','Who is on duty today?','Clinic location']},
-  welcome:'നമസ്കാരം! 👋 Hiba Asia Medical Center-ലേക്ക് സ്വാഗതം. ജിദ്ദയിലെ അൽ വസീരിയയിലുള്ള ഞങ്ങളുടെ സെന്ററിലെ ഡോക്ടർമാർ, സ്പെഷ്യാലിറ്റികൾ, OPD നമ്പറുകൾ, ഡ്യൂട്ടി സമയം, ആഴ്ചയിലെ അവധി എന്നിവ അറിയാൻ ഞാൻ സഹായിക്കാം. ഇന്ന് എന്താണ് അറിയേണ്ടത്?',  
-  welcome:'नमस्ते! 👋 Hiba Asia Medical Center, Wazeeriyah, Jeddah में आपका स्वागत है। मैं आपको डॉक्टरों, विशेषज्ञताओं, OPD नंबर, ड्यूटी समय और साप्ताहिक छुट्टियों की जानकारी देने में मदद कर सकता हूँ। आज मैं आपकी कैसे सहायता करूँ?',
-   ur:{
-    welcome:'السلام علیکم! 👋 Hiba Asia Medical Center، الوزیریہ، جدہ میں آپ کو خوش آمدید۔ میں آپ کو ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات اور ہفتہ وار چھٹیوں کے بارے میں معلومات فراہم کرنے میں مدد کر سکتا ہوں۔ آج میں آپ کی کیا مدد کر سکتا ہوں؟',',
-    hint:'ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات یا چھٹیوں کے بارے میں پوچھیں۔',
-    placeholder:'اپنا سوال یہاں لکھیں…',
-    send:'بھیجیں',
-    unknown:'اس شیڈول میں آپ کے سوال کے بارے میں تصدیق شدہ معلومات نہیں مل سکیں۔ براہ کرم تصدیق کے لیے کلینک کے استقبالیہ سے رابطہ کریں۔',
-    all:'اس وقت درج ڈاکٹرز:',
-    doctor:'ڈاکٹر کی معلومات',
-    off:'ہفتہ وار چھٹی',
-    time:'ڈیوٹی کا وقت',
-    opd:'OPD نمبر',
-    dept:'شعبہ',
-    country:'ملک',
-    today:'آج کی ڈیوٹی کی معلومات اس صفحے پر موجود لائیو شیڈول کے مطابق ہیں۔',
-    clinic:'Hiba Asia Healthcare Group، الوزیریہ، جدہ، سعودی عرب۔ تمام اوقات سعودی عرب کے مقامی وقت کے مطابق ہیں۔',
-    chips:['ماہر امراض قلب','دندان ساز کے ڈیوٹی اوقات','آج ڈیوٹی پر کون ہے؟','کلینک کا مقام']
+  en:{
+    welcome:'Hello! 👋 Welcome to Hiba Asia Medical Center, Wazeeriyah, Jeddah. I\'m here to help you find doctors, specialties, OPD numbers, duty hours and weekly off days. How can I assist you today?',
+    hint:'Ask about doctors, specialties, OPD numbers, duty times or weekly off days.',
+    placeholder:'Type your question…',send:'Send',
+    unknown:'I could not find verified information for that question in this schedule. Please contact the clinic reception to confirm.',
+    all:'Doctors currently listed:',doctor:'Doctor details',off:'Weekly off',time:'Duty time',opd:'OPD',dept:'Specialty',country:'Country',
+    today:'Today’s duty information is based on the live schedule shown on this page.',
+    clinic:'Hiba Asia Medical Center is located in Wazeeriyah, Jeddah, Saudi Arabia. The schedule uses Saudi Arabia time (Asia/Riyadh).',
+    chips:['Find a cardiologist','Dentist duty time','Who is on duty today?','Clinic location']
   },
- };
+  ar:{
+    welcome:'مرحباً! 👋 أهلاً بكم في مركز هبة آسيا الطبي، الوزيرية، جدة. يمكنني مساعدتكم في العثور على الأطباء والتخصصات وأرقام العيادات ومواعيد الدوام وأيام الإجازة الأسبوعية. كيف يمكنني مساعدتكم اليوم؟',
+    hint:'اسأل عن الأطباء أو التخصصات أو أرقام العيادات أو أوقات الدوام والإجازات.',
+    placeholder:'اكتب سؤالك هنا…',send:'إرسال',
+    unknown:'لم أجد معلومات مؤكدة عن هذا السؤال في جدول المناوبات. يرجى التواصل مع استقبال المركز للتأكد.',
+    all:'الأطباء المسجلون حالياً:',doctor:'بيانات الطبيب',off:'الإجازة الأسبوعية',time:'وقت الدوام',opd:'رقم العيادة',dept:'التخصص',country:'الدولة',
+    today:'معلومات دوام اليوم حسب الجدول المباشر المعروض في هذه الصفحة.',
+    clinic:'مركز هبة آسيا الطبي، الوزيرية، جدة، المملكة العربية السعودية. جميع الأوقات بتوقيت السعودية.',
+    chips:['أطباء القلب','مواعيد طبيب الأسنان','من المناوب اليوم؟','موقع المركز']
+  },
+  ml:{
+    welcome:'നമസ്കാരം! 👋 Hiba Asia Medical Center-ലേക്ക് സ്വാഗതം. ജിദ്ദയിലെ അൽ വസീരിയയിലുള്ള ഞങ്ങളുടെ സെന്ററിലെ ഡോക്ടർമാർ, സ്പെഷ്യാലിറ്റികൾ, OPD നമ്പറുകൾ, ഡ്യൂട്ടി സമയം, ആഴ്ചയിലെ അവധി എന്നിവ അറിയാൻ ഞാൻ സഹായിക്കാം. ഇന്ന് എന്താണ് അറിയേണ്ടത്?',
+    hint:'ഡോക്ടർ, സ്പെഷ്യാലിറ്റി, OPD നമ്പർ, ഡ്യൂട്ടി സമയം, അവധി എന്നിവ ചോദിക്കാം.',
+    placeholder:'നിങ്ങളുടെ ചോദ്യം എഴുതുക…',send:'അയക്കുക',
+    unknown:'ഈ ഷെഡ്യൂളിൽ ആ ചോദ്യത്തിന് സ്ഥിരീകരിച്ച വിവരം ലഭ്യമല്ല. കൂടുതൽ വിവരങ്ങൾക്ക് ക്ലിനിക് റിസപ്ഷനുമായി ബന്ധപ്പെടുക.',
+    all:'നിലവിൽ ലിസ്റ്റ് ചെയ്തിരിക്കുന്ന ഡോക്ടർമാർ:',doctor:'ഡോക്ടറുടെ വിവരങ്ങൾ',off:'ആഴ്ചയിലെ അവധി',time:'ഡ്യൂട്ടി സമയം',opd:'OPD നമ്പർ',dept:'വിഭാഗം',country:'രാജ്യം',
+    today:'ഈ പേജിലെ ലൈവ് ഷെഡ്യൂൾ അനുസരിച്ചുള്ളതാണ് ഇന്നത്തെ ഡ്യൂട്ടി വിവരം.',
+    clinic:'Hiba Asia Medical Center, Wazeeriyah, Jeddah, Saudi Arabia. സമയങ്ങൾ Saudi Arabia സമയമാണ്.',
+    chips:['ഹൃദ്രോഗ വിദഗ്ധൻ','ദന്തഡോക്ടറുടെ സമയം','ഇന്ന് ആരാണ് ഡ്യൂട്ടിയിൽ?','ക്ലിനിക് സ്ഥലം']
+  },
+  hi:{
+    welcome:'नमस्ते! 👋 Hiba Asia Medical Center, Wazeeriyah, Jeddah में आपका स्वागत है। मैं आपको डॉक्टरों, विशेषज्ञताओं, OPD नंबर, ड्यूटी समय और साप्ताहिक छुट्टियों की जानकारी देने में मदद कर सकता हूँ। आज मैं आपकी कैसे सहायता करूँ?',
+    hint:'डॉक्टर, विशेषज्ञता, OPD नंबर, ड्यूटी समय या छुट्टी के बारे में पूछें।',
+    placeholder:'अपना सवाल लिखें…',send:'भेजें',
+    unknown:'इस शेड्यूल में इस सवाल की सत्यापित जानकारी नहीं मिली। पुष्टि के लिए क्लिनिक रिसेप्शन से संपर्क करें।',
+    all:'वर्तमान में सूचीबद्ध डॉक्टर:',doctor:'डॉक्टर की जानकारी',off:'साप्ताहिक छुट्टी',time:'ड्यूटी का समय',opd:'OPD नंबर',dept:'विशेषज्ञता',country:'देश',
+    today:'आज की ड्यूटी जानकारी इस पेज पर दिख रहे लाइव शेड्यूल पर आधारित है।',
+    clinic:'Hiba Asia Medical Center, Wazeeriyah, Jeddah, Saudi Arabia में स्थित है। समय सऊदी अरब के अनुसार है।',
+    chips:['हृदय रोग विशेषज्ञ','डेंटिस्ट का समय','आज ड्यूटी पर कौन है?','क्लिनिक का स्थान']
+  },
+  ur:{
+    welcome:'السلام علیکم! 👋 Hiba Asia Medical Center، الوزیریہ، جدہ میں آپ کو خوش آمدید۔ میں آپ کو ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات اور ہفتہ وار چھٹیوں کے بارے میں معلومات فراہم کرنے میں مدد کر سکتا ہوں۔ آج میں آپ کی کیا مدد کر سکتا ہوں؟',
+    hint:'ڈاکٹروں، شعبہ جات، OPD نمبرز، ڈیوٹی کے اوقات یا چھٹیوں کے بارے میں پوچھیں۔',
+    placeholder:'اپنا سوال یہاں لکھیں…',send:'بھیجیں',
+    unknown:'اس شیڈول میں آپ کے سوال کے بارے میں تصدیق شدہ معلومات نہیں مل سکیں۔ براہ کرم تصدیق کے لیے کلینک کے استقبالیہ سے رابطہ کریں۔',
+    all:'اس وقت درج ڈاکٹرز:',doctor:'ڈاکٹر کی معلومات',off:'ہفتہ وار چھٹی',time:'ڈیوٹی کا وقت',opd:'OPD نمبر',dept:'شعبہ',country:'ملک',
+    today:'آج کی ڈیوٹی کی معلومات اس صفحے پر موجود لائیو شیڈول کے مطابق ہیں۔',
+    clinic:'Hiba Asia Medical Center، الوزیریہ، جدہ، سعودی عرب۔ تمام اوقات سعودی عرب کے مقامی وقت کے مطابق ہیں۔',
+    chips:['ماہر امراض قلب','دندان ساز کے ڈیوٹی اوقات','آج ڈیوٹی پر کون ہے؟','کلینک کا مقام']
+  }
+};
  function setLanguageDirection(){
   const isRTL = lang.value === 'ar' || lang.value === 'ur';
   messages.dir = isRTL ? 'rtl' : 'ltr';
