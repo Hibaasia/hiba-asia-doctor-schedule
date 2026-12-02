@@ -3716,8 +3716,16 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
 
 <div class="admin-panel" id="adminPanel">
   <button class="btn btn-add" id="addDocBtn" onclick="openModal()">➕ Add Doctor</button>
+
   <button class="btn btn-export" id="exportBtn" onclick="exportHTML()">⬇️ Download Backup HTML</button>
+
   <button class="btn btn-reset" id="resetBtn" onclick="resetToDefault()">↺ Reset Changes</button>
+
+  <button class="btn" type="button" onclick="document.getElementById('insuranceImageFile').click()" style="background:#159b65;color:white;">
+    🖼️ Upload Insurance Popup Image
+  </button>
+
+  <input type="file" id="insuranceImageFile" accept="image/*" style="display:none" onchange="uploadInsuranceImage(this.files[0])">
 </div>
 
 <div class="summary">
