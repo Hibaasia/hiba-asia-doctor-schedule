@@ -6860,11 +6860,14 @@ setLanguageDirection();
   }
 };
 
-  if(!sessionStorage.getItem('insurancePopupClosed')){
-    setTimeout(function(){
-      popup.classList.add('show');
-    },2000);
-  }
+  if(
+  sessionStorage.getItem('insurancePopupClosed') !== 'yes' &&
+  sessionStorage.getItem('hibaGreetingClosed') === 'yes'
+){
+  setTimeout(function(){
+    popup.classList.add('show');
+  }, 2000);
+}
 })();
 </script>
 
