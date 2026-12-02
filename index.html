@@ -4969,14 +4969,6 @@ async function loadInsuranceImage() {
     .getPublicUrl("insurance-popup/current");
 
   showInsuranceImage(data.publicUrl + "?t=" + Date.now());
-  img.onerror = function() {
-  area.style.display = "none";
-  icon.style.display = "flex";
-};
-img.onload = function() {
-  area.style.display = "block";
-  icon.style.display = "none";
-};    
 }
 
 window.uploadInsuranceImage = async function(file) {
