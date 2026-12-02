@@ -5207,10 +5207,16 @@ function openModal(index = -1) {
 
     document.getElementById("consultEnd").value = d.consultEnd || "";
     document.getElementById("docPhotoData").value = d.photo || "";
+    const preview = document.getElementById("docPhotoPreview");
+preview.innerHTML = d.photo
+  ? `<img src="${d.photo}" style="width:100px;height:100px;object-fit:cover;border-radius:10px;border:2px solid #ddd">`
+  : "<small>No photo uploaded</small>";
 
   } else {
     document.getElementById("modalTitle").textContent = "Add Doctor";
     document.getElementById("docCountry").value = "الهند · INDIA";
+    document.getElementById("docPhotoData").value = "";
+    document.getElementById("docPhotoPreview").innerHTML = "<small>No photo uploaded</small>";
   }
 
   renderSpecialDaysList();
