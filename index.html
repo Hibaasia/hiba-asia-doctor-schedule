@@ -7286,6 +7286,7 @@ async function initializeGreetingManager() {
   if(activeGreeting){
     displayGreeting(activeGreeting);
   }
+      setTimeout(window.showHibaGreetingPopup, 2000);
 }
 
 initializeGreetingManager();
@@ -7307,8 +7308,15 @@ initializeGreetingManager();
   const imageArea = document.getElementById("hibaGreetingImage");
   imageArea.innerHTML = "";
 
-  const imageUrl = greeting.image ||
-    supabaseClient.storage
+  cconst imageUrl = greeting.image
+  ? (
+      greeting.image.startsWith("http")
+        ? greeting.image
+        : supabaseClient.storage
+            .from("hiba-insurance-images")
+            .getPublicUrl(greeting.image).data.publicUrl
+    )
+  : supabaseClient.storage
       .from("hiba-insurance-images")
       .getPublicUrl("greetings/" + greeting.id).data.publicUrl;
 
@@ -7355,7 +7363,6 @@ window.previewGreeting = function(id){
     popup.classList.add("show");
 };
 
-  setTimeout(window.showHibaGreetingPopup, 2000);
 
 })();
 </script>
