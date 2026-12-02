@@ -5223,7 +5223,29 @@ preview.innerHTML = d.photo
 
   document.getElementById("doctorModal").classList.add("open");
 }
+document.getElementById("docPhotoFile").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
 
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const photoData = e.target.result;
+
+    document.getElementById("docPhotoData").value = photoData;
+
+    document.getElementById("docPhotoPreview").innerHTML =
+      `<img src="${photoData}" style="width:100px;height:100px;object-fit:cover;border-radius:10px;border:2px solid #ddd">`;
+  };
+
+  reader.readAsDataURL(file);
+});
 function closeModal() { document.getElementById("doctorModal").classList.remove("open"); }
 
 function openMonthlySchedule(index, event) {
