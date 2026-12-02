@@ -7422,9 +7422,10 @@ if(activeGreeting){
     .addEventListener("click", closeGreeting);
 
   window.showHibaGreetingPopup = function(){
+    if(!activeGreeting) return;
     if(sessionStorage.getItem("hibaGreetingClosed") === "yes") return;
     popup.classList.add("show");
-  };
+};
 
   setTimeout(window.showHibaGreetingPopup, 2000);
 
