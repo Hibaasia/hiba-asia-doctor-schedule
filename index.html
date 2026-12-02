@@ -7549,6 +7549,7 @@ window.saveGreetingFromForm = async function(){
 };
 
 
+
 // DELETE SELECTED GREETING
 window.deleteSelectedGreeting = async function(){
 
@@ -7561,10 +7562,25 @@ window.deleteSelectedGreeting = async function(){
 
   const g = greetings.find(item => item.id === id);
 
-  if(!confirm("Delete this greeting: " + g.title + "?")) return;
+  if(!g) return;
+
+  if(!confirm("Delete this greeting and its image: " + g.title + "?")) return;
 
   try {
 
+    // DELETE IMAGE FROM SUPABASE STORAGE
+    const imagePath = g.image || ("greetings/" + id);
+
+    if(!imagePath.startsWith("http")){
+      const { error: imageError } = await supabaseClient
+        .storage
+        .from("hiba-insurance-images")
+        .remove([imagePath]);
+
+      if(imageError) throw imageError;
+    }
+
+    // DELETE GREETING FROM DATABASE
     const { error } = await supabaseClient
       .from("greeting_data")
       .delete()
@@ -7576,12 +7592,13 @@ window.deleteSelectedGreeting = async function(){
 
     document.getElementById("greetingImageSelect").value = "";
 
-    alert("Greeting deleted successfully!");
+    alert("Greeting and image deleted successfully!");
 
   } catch(error) {
     alert("Delete failed: " + error.message);
   }
 };
+
 
 
 // CLOSE FORM
