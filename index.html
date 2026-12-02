@@ -4943,6 +4943,91 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     }, 0);
   }
 });
+      function showInsuranceImage(url) {
+  const area = document.getElementById("insuranceImageArea");
+  const img = document.getElementById("insurancePopupImage");
+  const icon = document.getElementById("insuranceDefaultIcon");
+
+  if (!area || !img || !icon) return;
+
+  img.onerror = function() {
+    area.style.display = "none";
+    icon.style.display = "flex";
+  };
+
+  img.onload = function() {
+    area.style.display = "block";
+    icon.style.display = "none";
+  };
+
+  img.src = url;
+}
+
+async function loadInsuranceImage() {
+  const { data } = supabaseClient.storage
+    .from("hiba-insurance-images")
+    .getPublicUrl("insurance-popup/current");
+
+  showInsuranceImage(data.publicUrl + "?t=" + Date.now());
+  img.onerror = function() {
+  area.style.display = "none";
+  icon.style.display = "flex";
+};
+img.onload = function() {
+  area.style.display = "block";
+  icon.style.display = "none";
+};    
+}
+
+window.uploadInsuranceImage = async function(file) {
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    return;
+  }
+
+  try {
+    const { data: userData } = await supabaseClient.auth.getUser();
+
+    if (!userData.user) {
+      throw new Error("Please login as Admin first.");
+    }
+
+    const { data: admin } = await supabaseClient
+      .from("schedule_admins")
+      .select("user_id")
+      .eq("user_id", userData.user.id)
+      .maybeSingle();
+
+    if (!admin) {
+      throw new Error("Admin permission required.");
+    }
+
+    const { error } = await supabaseClient.storage
+      .from("hiba-insurance-images")
+      .upload("insurance-popup/current", file, {
+        upsert: true,
+        contentType: file.type
+      });
+
+    if (error) throw error;
+
+    await loadInsuranceImage();
+
+    alert("Insurance popup image uploaded successfully!");
+  } catch (err) {
+    alert("Upload failed: " + err.message);
+  }
+
+  document.getElementById("insuranceImageFile").value = "";
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadInsuranceImage);
+} else {
+  loadInsuranceImage();
+}
 let cloudReady = false;
 let cloudSyncTimer = null;
 let lastCloudUpdated = null;
