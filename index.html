@@ -6540,14 +6540,14 @@ if(!/department|departments|specialty|specialties|service|services|قسم|أقس
   });
 }
   const intentOff=/off|leave|holiday|അവധി|ഒഫ്|إجازة|عطلة|छुट्टी/.test(n), intentTime=/time|timing|duty|schedule|സമയം|ഡ്യൂട്ടി|മണിക്കൂർ|وقت|دوام|समय|ड्यूटी/.test(n), intentList=/all doctor|list doctor|എല്ലാ ഡോക്ട|सभी डॉक्टर|كل الاطباء/.test(n);
-  if(intentList)return t.all+'\n'+ds.map(d=>d.name+' — '+d.dept+' — OPD '+d.opd).join('\n');
+  if(intentList)return t.all+'\n'+ds.map(d=>d.name+' — '+d.dept+(d.deptAr?' / '+d.deptAr:'')+' — OPD '+d.opd).join('\n');
                    // Recognize dental questions in multiple languages
 if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പല്ല്|दांत|डेंटल/i.test(n)){
   matches=ds.filter(d=>
     /dent|orthodont|أسنان|اسنان|طب الاسنان/i.test(norm(d.dept))
   );
 }
-  if(matches.length){let subset=matches.slice(0,6);return subset.map(d=>t.doctor+': '+d.name+(d.nameAr?' / '+d.nameAr:'')+'\n'+t.dept+': '+d.dept+'\n'+t.opd+': '+d.opd+'\n'+t.country+': '+d.country+'\n'+t.off+': '+d.off+'\n'+t.time+': '+fmtSessions(d)).join('\n\n')}
+  if(matches.length){let subset=matches.slice(0,6);return subset.map(d=>t.doctor+': '+d.name+(d.nameAr?' / '+d.nameAr:'')+'\n'+t.dept+': '+d.dept+(d.deptAr?' / '+d.deptAr:'')+'\n'+t.opd+': '+d.opd+'\n'+t.country+': '+d.country+'\n'+t.off+': '+d.off+'\n'+t.time+': '+fmtSessions(d)).join('\n\n')}
   if(/cardio|heart|قلب|ഹൃദയ|हृदय/.test(n))matches=ds.filter(d=>/cardio|قلب/i.test(norm(d.dept)));
   else if(/child|paediatric|pediatric|طفل|കുട്ടി|बच्चे/.test(n))matches=ds.filter(d=>/paediatric|pediatric/i.test(norm(d.dept)));
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/.test(n))matches=ds.filter(d=>/dermat/i.test(norm(d.dept)));
