@@ -7359,44 +7359,55 @@ setLanguageDirection();
     }
   }
 
-  if(!activeGreeting){
-  return;
-}
+  function displayGreeting(greeting){
 
   document.getElementById("hibaGreetingTitle").textContent =
-    activeGreeting.title;
+    greeting.title;
 
   document.getElementById("hibaGreetingArabic").textContent =
-    activeGreeting.ar;
+    greeting.ar;
 
   document.getElementById("hibaGreetingMessage").textContent =
-    activeGreeting.message;
+    greeting.message;
 
   document.getElementById("hibaGreetingMessageArabic").textContent =
-    activeGreeting.arMessage;
+    greeting.arMessage;
 
   const imageArea = document.getElementById("hibaGreetingImage");
-imageArea.innerHTML = "";
+  imageArea.innerHTML = "";
 
-const greetingImageUrl = activeGreeting.image ||
-  supabaseClient.storage
-    .from("hiba-insurance-images")
-    .getPublicUrl("greetings/" + activeGreeting.id).data.publicUrl;
+  const imageUrl = greeting.image ||
+    supabaseClient.storage
+      .from("hiba-insurance-images")
+      .getPublicUrl("greetings/" + greeting.id).data.publicUrl;
 
-const img = document.createElement("img");
-img.src = greetingImageUrl + "?t=" + Date.now();
-img.alt = activeGreeting.title;
-img.loading = "lazy";
+  const img = document.createElement("img");
+  img.src = imageUrl + "?t=" + Date.now();
+  img.alt = greeting.title;
+  img.loading = "lazy";
 
-img.onerror = function(){
-  imageArea.style.display = "none";
+  img.onload = function(){
+    imageArea.style.display = "block";
+  };
+
+  img.onerror = function(){
+    imageArea.style.display = "none";
+  };
+
+  imageArea.appendChild(img);
+}
+
+window.previewGreeting = function(id){
+  const selectedGreeting = greetings.find(g => g.id === id);
+
+  if(!selectedGreeting) return;
+
+  displayGreeting(selectedGreeting);
+  popup.classList.add("show");
 };
 
-img.onload = function(){
-  imageArea.style.display = "block";
-};
-
-imageArea.appendChild(img);
+if(activeGreeting){
+  displayGreeting(activeGreeting);
 }
 
   function closeGreeting(){
