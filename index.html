@@ -5580,7 +5580,12 @@ console.log("IRAM:", doctors.find(d =>
    d.dept.toLowerCase().includes(q) ||
    d.opd.toLowerCase().includes(q)
  );
- if(!isEditMode) rows.sort((a,b)=>a.leave===b.leave?(a.live===b.live?a.seconds-b.seconds:(a.live?-1:1)):(a.leave?1:-1));
+ if(!isEditMode) rows.sort((a,b)=>
+  (a.dayOff?1:0)-(b.dayOff?1:0) ||
+  (a.leave===b.leave
+    ? (a.live===b.live?a.seconds-b.seconds:(a.live?-1:1))
+    : (a.leave?1:-1))
+);
 
  document.getElementById("doctors").innerHTML = rows.map(d => {
    let activeSess = getActiveSessions(d);
