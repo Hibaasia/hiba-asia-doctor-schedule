@@ -5590,7 +5590,10 @@ let offLabel = formatOffAr(d.off);
        <div class="name-en">${d.name}</div>
        <div class="country">${countryLabel}</div>
      </div>
-     <div class="dept">${d.dept}</div>
+     <div class="dept">
+  ${d.dept}
+  ${d.deptAr ? `<div class="dept-ar" dir="rtl">${d.deptAr}</div>` : ""}
+</div>
      <div class="details">
        <div class="detail"><small>OPD · العيادة</small><b>${d.opd}</b></div>
        <div class="detail"><small>OFF / LEAVE · الإجازة</small><b>${offLabel}</b></div>
