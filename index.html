@@ -6344,11 +6344,27 @@ setInterval(refreshCloudSchedule, 20000);
 
 /* MESSAGES */
 
+/* PREMIUM MESSAGE AREA */
+
 #hiba-ai-messages{
-  padding:14px;
-  overflow:auto;
+  padding:16px;
+  overflow-y:auto;
+  overflow-x:hidden;
   flex:1;
-  background:linear-gradient(180deg,#f4faf9,#edf5f8);
+  background:linear-gradient(180deg,#f2faf7 0%,#edf5f8 100%);
+  scroll-behavior:smooth;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b7d8cc transparent;
+}
+
+#hiba-ai-messages::-webkit-scrollbar{
+  width:5px;
+}
+
+#hiba-ai-messages::-webkit-scrollbar-thumb{
+  background:#b7d8cc;
+  border-radius:10px;
 }
 
 .hiba-ai-msg{
