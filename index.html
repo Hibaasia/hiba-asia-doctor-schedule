@@ -3726,19 +3726,33 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   </button>
 
   <input type="file" id="insuranceImageFile" accept="image/*" style="display:none" onchange="uploadInsuranceImage(this.files[0])">
-  <select id="greetingImageSelect" onchange="previewGreeting(this.value)" style="width:100%;padding:12px;margin-top:10px;border-radius:8px;">
+  <h3 style="margin-top:20px;">🎉 Greeting Manager</h3>
+
+<select id="greetingImageSelect"
+  onchange="previewGreeting(this.value)"
+  style="width:100%;padding:12px;margin-top:10px;border-radius:8px;">
   <option value="">Select Greeting</option>
-  <option value="ramadan">Ramadan Kareem</option>
-  <option value="eidFitri">Eid Al-Fitr</option>
-  <option value="eidAdha">Eid Al-Adha</option>
-  <option value="saudiNational">Saudi National Day</option>
-  <option value="cancer">World Cancer Day</option>
-  <option value="diabetes">World Diabetes Day</option>
-  <option value="heart">World Heart Day</option>
-  <option value="breastCancer">Breast Cancer Awareness</option>
-  <option value="aids">World AIDS Day</option>
-  <option value="newYear">New Year 2027</option>
 </select>
+
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+  <button class="btn" type="button"
+    onclick="openNewGreetingForm()"
+    style="background:#159b65;color:white;">
+    ➕ Add New
+  </button>
+
+  <button class="btn" type="button"
+    onclick="editSelectedGreeting()"
+    style="background:#2563eb;color:white;">
+    ✏️ Edit
+  </button>
+
+  <button class="btn" type="button"
+    onclick="deleteSelectedGreeting()"
+    style="background:#dc3545;color:white;">
+    🗑️ Delete
+  </button>
+</div>
 
 <button class="btn" type="button"
   onclick="document.getElementById('greetingImageFile').click()"
@@ -3749,6 +3763,37 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
 <input type="file" id="greetingImageFile" accept="image/*"
   style="display:none"
   onchange="uploadGreetingImage(this.files[0])">
+  <div id="greetingForm" style="display:none;background:#f4f6f8;padding:15px;margin-top:15px;border-radius:12px;">
+
+  <h3 id="greetingFormTitle">Add New Greeting</h3>
+
+  <label>Start Date</label>
+  <input type="date" id="greetingStartDate" style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>End Date</label>
+  <input type="date" id="greetingEndDate" style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>English Title</label>
+  <input type="text" id="greetingTitle" placeholder="English Title" style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>Arabic Title</label>
+  <input type="text" id="greetingArabicTitle" placeholder="العنوان بالعربية" dir="rtl" style="width:100%;padding:10px;margin:6px 0 12px;">
+
+  <label>English Message</label>
+  <textarea id="greetingMessage" placeholder="English Message" style="width:100%;padding:10px;margin:6px 0 12px;"></textarea>
+
+  <label>Arabic Message</label>
+  <textarea id="greetingArabicMessage" placeholder="الرسالة بالعربية" dir="rtl" style="width:100%;padding:10px;margin:6px 0 12px;"></textarea>
+
+  <button class="btn" type="button" onclick="saveGreetingFromForm()" style="background:#159b65;color:white;">
+    💾 Save Greeting
+  </button>
+
+  <button class="btn" type="button" onclick="closeGreetingForm()" style="background:#777;color:white;">
+    Cancel
+  </button>
+
+</div>
 </div>
 
 <div class="summary">
@@ -7229,6 +7274,7 @@ async function loadGreetingsFromDatabase() {
     message: g.message || "",
     arMessage: g.ar_message || ""
   }));
+      populateGreetingSelect();
 }
 
   const popup = document.getElementById("hibaGreetingPopup");
@@ -7308,7 +7354,7 @@ initializeGreetingManager();
   const imageArea = document.getElementById("hibaGreetingImage");
   imageArea.innerHTML = "";
 
-  cconst imageUrl = greeting.image
+  const imageUrl = greeting.image
   ? (
       greeting.image.startsWith("http")
         ? greeting.image
@@ -7362,7 +7408,187 @@ window.previewGreeting = function(id){
     if(sessionStorage.getItem("hibaGreetingClosed") === "yes") return;
     popup.classList.add("show");
 };
+// =================================
+// HIBA GREETING ADMIN CRUD
+// =================================
 
+let editingGreetingId = null;
+
+function populateGreetingSelect(){
+
+  const select = document.getElementById("greetingImageSelect");
+  if(!select) return;
+
+  const selectedValue = select.value;
+
+  select.innerHTML = '<option value="">Select Greeting</option>';
+
+  greetings.forEach(g => {
+    const option = document.createElement("option");
+    option.value = g.id;
+    option.textContent = g.title;
+    select.appendChild(option);
+  });
+
+  if(greetings.some(g => g.id === selectedValue)){
+    select.value = selectedValue;
+  }
+}
+
+
+// ADD NEW GREETING
+window.openNewGreetingForm = function(){
+
+  editingGreetingId = null;
+
+  document.getElementById("greetingFormTitle").textContent =
+    "Add New Greeting";
+
+  document.getElementById("greetingStartDate").value = "";
+  document.getElementById("greetingEndDate").value = "";
+  document.getElementById("greetingTitle").value = "";
+  document.getElementById("greetingArabicTitle").value = "";
+  document.getElementById("greetingMessage").value = "";
+  document.getElementById("greetingArabicMessage").value = "";
+
+  document.getElementById("greetingForm").style.display = "block";
+};
+
+
+// EDIT SELECTED GREETING
+window.editSelectedGreeting = function(){
+
+  const id = document.getElementById("greetingImageSelect").value;
+
+  if(!id){
+    alert("Please select a greeting first.");
+    return;
+  }
+
+  const g = greetings.find(item => item.id === id);
+  if(!g) return;
+
+  editingGreetingId = id;
+
+  document.getElementById("greetingFormTitle").textContent =
+    "Edit Greeting";
+
+  document.getElementById("greetingStartDate").value = g.start;
+  document.getElementById("greetingEndDate").value = g.end;
+  document.getElementById("greetingTitle").value = g.title;
+  document.getElementById("greetingArabicTitle").value = g.ar;
+  document.getElementById("greetingMessage").value = g.message;
+  document.getElementById("greetingArabicMessage").value = g.arMessage;
+
+  document.getElementById("greetingForm").style.display = "block";
+};
+
+
+// SAVE GREETING
+window.saveGreetingFromForm = async function(){
+
+  const start = document.getElementById("greetingStartDate").value;
+  const end = document.getElementById("greetingEndDate").value;
+  const title = document.getElementById("greetingTitle").value.trim();
+
+  if(!start || !end || !title){
+    alert("Please enter Start Date, End Date and English Title.");
+    return;
+  }
+
+  if(end < start){
+    alert("End Date cannot be earlier than Start Date.");
+    return;
+  }
+
+  const greetingData = {
+    start_date: start,
+    end_date: end,
+    title: title,
+    ar: document.getElementById("greetingArabicTitle").value.trim(),
+    message: document.getElementById("greetingMessage").value.trim(),
+    ar_message: document.getElementById("greetingArabicMessage").value.trim()
+  };
+
+  try {
+
+    let result;
+
+    if(editingGreetingId){
+
+      result = await supabaseClient
+        .from("greeting_data")
+        .update(greetingData)
+        .eq("id", editingGreetingId);
+
+    } else {
+
+      greetingData.id = "greeting_" + Date.now();
+
+      result = await supabaseClient
+        .from("greeting_data")
+        .insert(greetingData);
+    }
+
+    if(result.error) throw result.error;
+
+    await loadGreetingsFromDatabase();
+
+    document.getElementById("greetingForm").style.display = "none";
+
+    if(!editingGreetingId){
+      const newId = greetingData.id;
+      document.getElementById("greetingImageSelect").value = newId;
+    }
+
+    alert("Greeting saved successfully!");
+
+  } catch(error) {
+    alert("Save failed: " + error.message);
+  }
+};
+
+
+// DELETE SELECTED GREETING
+window.deleteSelectedGreeting = async function(){
+
+  const id = document.getElementById("greetingImageSelect").value;
+
+  if(!id){
+    alert("Please select a greeting first.");
+    return;
+  }
+
+  const g = greetings.find(item => item.id === id);
+
+  if(!confirm("Delete this greeting: " + g.title + "?")) return;
+
+  try {
+
+    const { error } = await supabaseClient
+      .from("greeting_data")
+      .delete()
+      .eq("id", id);
+
+    if(error) throw error;
+
+    await loadGreetingsFromDatabase();
+
+    document.getElementById("greetingImageSelect").value = "";
+
+    alert("Greeting deleted successfully!");
+
+  } catch(error) {
+    alert("Delete failed: " + error.message);
+  }
+};
+
+
+// CLOSE FORM
+window.closeGreetingForm = function(){
+  document.getElementById("greetingForm").style.display = "none";
+  editingGreetingId = null;
+};
 
 })();
 </script>
