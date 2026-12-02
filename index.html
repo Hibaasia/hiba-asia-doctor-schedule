@@ -6895,7 +6895,14 @@ if(localReply !== tr().unknown){
  function setLang(){let t=tr();document.getElementById('hiba-ai-hint').textContent=t.hint;input.placeholder=t.placeholder;document.getElementById('hiba-ai-send').textContent=t.send;voiceBtn.title=lang.value==='ar'?'بحث صوتي':lang.value==='ml'?'വോയ്സ് സെർച്ച്':lang.value==='hi'?'वॉइस सर्च':'Voice search';voiceBtn.setAttribute('aria-label',voiceBtn.title);document.getElementById('hiba-ai-chips').innerHTML='';t.chips.forEach(c=>{let b=document.createElement('button');b.type='button';b.className='hiba-ai-chip';b.textContent=c;b.addEventListener('click',()=>send(c));document.getElementById('hiba-ai-chips').appendChild(b)})}
  let recognition=null, listening=false;
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- function stopVoice(){if(recognition){try{recognition.stop()}catch(e){}}listening=false;voiceBtn.classList.remove('listening');voiceBtn.textContent='🎙️'}
+ function stopVoice(){
+  if(recognition){
+    try{recognition.stop()}catch(e){}
+  }
+  listening=false;
+  voiceBtn.classList.remove('listening');
+  voiceBtn.innerHTML='<i class="fa-solid fa-microphone"></i>';
+}
 if (voiceBtn) {
   voiceBtn.addEventListener('click', () => {
     if (!SpeechRecognition) {
@@ -6923,7 +6930,7 @@ if (voiceBtn) {
     recognition.onstart = () => {
       listening = true;
       voiceBtn.classList.add('listening');
-      voiceBtn.textContent = '⏹️';
+      voiceBtn.innerHTML = '<i class="fa-solid fa-microphone"></i>';
     };
 
     recognition.onresult = e => {
