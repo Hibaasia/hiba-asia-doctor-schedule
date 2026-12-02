@@ -6866,9 +6866,16 @@ setLanguageDirection();
   <div class="insurance-box">
     <button class="insurance-close" onclick="closeInsurancePopup()">×</button>
 
-    <div class="insurance-icon">
-      <i class="fa-solid fa-shield-heart"></i>
-    </div>
+    <div id="insuranceImageArea" style="display:none;margin:0 auto 16px;">
+  <img id="insurancePopupImage"
+       src=""
+       alt="Hiba Asia Insurance"
+       style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;">
+</div>
+
+<div class="insurance-icon" id="insuranceDefaultIcon">
+  <i class="fa-solid fa-shield-heart"></i>
+</div>
 
     <h2>WE ACCEPT INSURANCE CARDS</h2>
 
