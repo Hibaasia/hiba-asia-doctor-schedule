@@ -6787,8 +6787,8 @@ details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\
     });
 
   
-}else if(/https:\/\/(?:maps\.app\.goo\.gl\/[A-Za-z0-9]+|wa\.me\/[0-9]+(?:\?text=[A-Za-z0-9%]+)?)|tel:\+?[0-9]+/.test(String(text))){
-    const parts=String(text).split(/(https:\/\/(?:maps\.app\.goo\.gl\/[A-Za-z0-9]+|wa\.me\/[0-9]+(?:\?text=[A-Za-z0-9%]+)?)|tel:\+?[0-9]+)/g);
+}else if(/https:\/\/(?:maps\.app\.goo\.gl\/[A-Za-z0-9]+|wa\.me\/[0-9]+(?:\?text=[^\s]+)?)|tel:\+?[0-9]+/.test(String(text))){
+    const parts=String(text).split(/(https:\/\/(?:maps\.app\.goo\.gl\/[A-Za-z0-9]+|wa\.me\/[0-9]+(?:\?text=[^\s]+)?)|tel:\+?[0-9]+)/g);
 
     parts.forEach(part=>{
       if(/^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/.test(part)){
@@ -6799,7 +6799,7 @@ details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\
         a.rel='noopener noreferrer';
         a.style.cssText='display:inline-block;margin:5px 0;color:#087b60;font-weight:700;text-decoration:underline';
         d.appendChild(a);
-      }else if(/^https:\/\/wa\.me\/[0-9]+(?:\?text=[A-Za-z0-9%]+)?$/.test(part)){
+      }else if(/^https:\/\/wa\.me\/[0-9]+(?:\?text=[^\s]+)?$/.test(part)){
         const a=document.createElement('a');
         a.href=part;
         a.textContent='📱 Open WhatsApp Chat';
