@@ -6819,6 +6819,42 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
  function fmtSessions(d){const arr=(typeof getActiveSessions==='function'?getActiveSessions(d):d.sessions)||[];return arr.map(x=>{const f=v=>{let [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?'PM':'AM')};return f(x[0])+' – '+f(x[1])}).join(' / ')||'Not listed'}
  function reply(q){const t=tr(),n=norm(q),ds=currentDoctors();
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
+                   
+  // HIBA ASIA BRANCH INFORMATION
+  const branch1 = /sanabel|sanabil|السنابل/.test(n);
+  const branch2 = /zahra|الزهراء|الزهرا/.test(n);
+  const branch3 = /bawadi|afia al khaleej|عافية الخليج|عافيه الخليج|البوادي/.test(n);
+
+  const allBranches = /all branches|show branches|list branches|our branches|branches|فروع|الفروع|ബ്രാഞ്ച്|ശാഖകൾ|शाखाएं|शाखाएँ|برانچیں|برانچ/.test(n);
+
+  if(allBranches || branch1 || branch2 || branch3){
+
+    const labels = {
+      en:'Our Branches',
+      ar:'فروعنا',
+      ml:'ഞങ്ങളുടെ ബ്രാഞ്ചുകൾ',
+      hi:'हमारी शाखाएँ',
+      ur:'ہماری برانچیں'
+    };
+
+    const items = [
+      'Al Sanabel – السنابل\nHiba Asia Medical Center\nMobile / WhatsApp: 056 233 6005\nhttps://maps.app.goo.gl/HAtgL7Q7XFTHKaKP9',
+      'Al Zahra – الزهراء\nHiba Asia Medical Center\nEmergency Services Only – 24 Hours\nMobile / WhatsApp: 054 999 3820\nhttps://maps.app.goo.gl/Phg4WF7hjwJginL59',
+      'Al Bawadi – البوادي\nAfia Al Khaleej Medical Company\nMobile / WhatsApp: 056 968 4364\nhttps://maps.app.goo.gl/kgrF29BjAV1rHj4q7'
+    ];
+
+    const selected = allBranches
+      ? items
+      : items.filter((item,i)=>
+          (i===0 && branch1) ||
+          (i===1 && branch2) ||
+          (i===2 && branch3)
+        );
+
+    return (labels[lang.value] || labels.en) +
+      '\n\n' + selected.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
+  }
+
   if(/location|address|where|സ്ഥలం|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ|कहां|लोकेशन|स्थान|پتہ|پتا|کہاں|مقام|لوکیشن/i.test(n))
   return t.clinic+'\nhttps://maps.app.goo.gl/zPagr5yBAAugVfAc7';
 // KERALA DOCTORS
