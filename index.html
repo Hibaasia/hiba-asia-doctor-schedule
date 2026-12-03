@@ -6810,7 +6810,7 @@ details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\
       }else if(/^tel:\+?[0-9]+$/.test(part)){
         const a=document.createElement('a');
         a.href=part;
-        a.textContent='📞 Call Mobile Number';
+        a.textContent='📞 ' + part.replace(/^tel:/,'').replace(/^\+966/,'0').replace(/^0(\d{2})(\d{3})(\d{4})$/,'0$1 $2 $3');
         a.style.cssText='color:#087b60;font-weight:700;text-decoration:underline';
         d.appendChild(a);
       }else{
