@@ -6816,7 +6816,7 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
  function fmtSessions(d){const arr=(typeof getActiveSessions==='function'?getActiveSessions(d):d.sessions)||[];return arr.map(x=>{const f=v=>{let [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?'PM':'AM')};return f(x[0])+' – '+f(x[1])}).join(' / ')||'Not listed'}
  function reply(q){const t=tr(),n=norm(q),ds=currentDoctors();
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
-  if(/location|address|where|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ/.test(n))
+  if(/location|address|where|സ്ഥలం|സ്ഥലം|എവിടെ|വിലാസം|عنوان|موقع|पता|कहाँ|कहां|लोकेशन|स्थान|پتہ|پتا|کہاں|مقام|لوکیشن/i.test(n))
   return t.clinic+'\nhttps://maps.app.goo.gl/zPagr5yBAAugVfAc7';
 // KERALA DOCTORS
 
