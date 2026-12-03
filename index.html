@@ -6786,24 +6786,27 @@ details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\
       d.appendChild(card);
     });
 
-  }else if(String(text).includes(mapUrl)){
-    const parts=String(text).split(mapUrl);
-    d.appendChild(document.createTextNode(parts[0]));
+  
+}else if(/https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+/.test(String(text))){
+    const parts=String(text).split(/(https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+)/g);
 
-    const a=document.createElement('a');
-    a.href=mapUrl;
-    a.textContent='📍 Open Google Maps';
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-    a.style.cssText='display:inline-block;margin-top:8px;color:#087b60;font-weight:700;text-decoration:underline';
-
-    d.appendChild(a);
-    if(parts.length>1){
-      d.appendChild(document.createTextNode(parts.slice(1).join(mapUrl)));
-    }
+    parts.forEach(part=>{
+      if(/^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/.test(part)){
+        const a=document.createElement('a');
+        a.href=part;
+        a.textContent='📍 Open Google Maps';
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.style.cssText='display:inline-block;margin:5px 0;color:#087b60;font-weight:700;text-decoration:underline';
+        d.appendChild(a);
+      }else{
+        d.appendChild(document.createTextNode(part));
+      }
+    });
   }else{
     d.textContent=text;
   }
+
 
   messages.appendChild(d);
   messages.scrollTop=messages.scrollHeight;
