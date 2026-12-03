@@ -5495,29 +5495,112 @@ document.getElementById("docPhotoFile").addEventListener("change", function(even
 });
 function closeModal() { document.getElementById("doctorModal").classList.remove("open"); }
 
+
 function openMonthlySchedule(index, event) {
   if(event.target.closest('button') || event.target.closest('a')) return;
-  
+
   let d = doctors[index];
-  document.getElementById("monthModalTitle").textContent = (d.nameAr ? d.nameAr + " · " : "") + d.name + " - Monthly Schedule";
-  
+
+  document.getElementById("monthModalTitle").textContent =
+    (d.nameAr ? d.nameAr + " · " : "") + d.name + " - Monthly Schedule";
+
   let now = new Date();
   let year = now.getFullYear();
   let month = now.getMonth();
-  let monthName = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-  
+
+  let monthName = now.toLocaleString('en-US', {
+    month: 'long',
+    year: 'numeric'
+  });
+
   let daysInMonth = new Date(year, month + 1, 0).getDate();
-  let html = `<p style="margin-top:0;font-weight:700;color:#103b65">Country: ${d.country || "الهند · INDIA"} | Department: ${d.dept} | OPD: ${d.opd}${d.consultEnd ? ` | Consultation closes: ${formatDutyTime(d.consultEnd)}` : ""}</p>`;
-  html += `<h4 style="margin:10px 0;color:#079b61">${monthName}</h4>`;
-  html += `<div class="cal-grid">`;
-  
+
+  let html = `
+    <div class="cal-doctor-info">
+      <p>
+        Country: ${d.country || "الهند · INDIA"}
+        | Department: ${d.dept}
+        | OPD: ${d.opd}
+        ${d.consultEnd ? `| Consultation closes: ${formatDutyTime(d.consultEnd)}` : ""}
+      </p>
+    </div>
+
+    <h4 class="cal-month-title">${monthName}</h4>
+
+    <div class="cal-legend">
+      <span class="legend-scheduled">● Scheduled</span>
+      <span class="legend-off">● Weekly Off</span>
+      <span class="legend-none">● Not Scheduled</span>
+      <span class="legend-leave">● On Leave</span>
+    </div>
+
+    <div class="cal-grid">
+  `;
+
   let weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  weekdays.forEach(w => html += `<div style="font-weight:800;font-size:11px;background:#e2e8f0;padding:4px;border-radius:4px;text-align:center">${w}</div>`);
-  
+
+  weekdays.forEach(w => {
+    html += `<div class="cal-weekday">${w}</div>`;
+  });
+
   let firstDayIndex = new Date(year, month, 1).getDay();
-  for(let i=0; i<firstDayIndex; i++) {
-    html += `<div></div>`;
+
+  for(let i = 0; i < firstDayIndex; i++) {
+    html += `<div class="cal-empty"></div>`;
   }
+
+  const offText = String(d.off || "").toUpperCase().trim();
+  const offDays = offText.split(/[,;|/]+/).map(x => x.trim());
+
+  for(let day = 1; day <= daysInMonth; day++) {
+
+    let dateObj = new Date(year, month, day);
+
+    let dayName = dateObj.toLocaleString('en-US', {
+      weekday: 'long'
+    }).toUpperCase();
+
+    let isToday =
+      day === now.getDate() &&
+      month === now.getMonth() &&
+      year === now.getFullYear();
+
+    let daySessions = getActiveSessions(d, dateObj);
+
+    let status = "not-scheduled";
+    let statusText = "NOT SCHEDULED";
+    let timeStr = "";
+
+    if(offText.includes("LEAVE")) {
+      status = "on-leave";
+      statusText = "ON LEAVE";
+
+    } else if(offDays.includes(dayName)) {
+      status = "weekly-off";
+      statusText = "WEEKLY OFF";
+
+    } else if(daySessions.length > 0) {
+      status = "scheduled";
+      statusText = "SCHEDULED";
+      timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+    }
+
+    html += `
+      <div class="cal-day ${status} ${isToday ? 'today' : ''}">
+        <b>${day}</b>
+        <span class="cal-day-status">${statusText}</span>
+        ${timeStr ? `<div class="cal-day-times">${timeStr}</div>` : ""}
+        ${isToday ? `<small class="cal-today-label">TODAY</small>` : ""}
+      </div>
+    `;
+  }
+
+  html += `</div>`;
+
+  document.getElementById("monthModalContent").innerHTML = html;
+  document.getElementById("monthModal").classList.add("open");
+}
+
   
   for(let day=1; day<=daysInMonth; day++) {
     let dateObj = new Date(year, month, day);
