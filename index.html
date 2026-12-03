@@ -5767,7 +5767,13 @@ function openMonthlySchedule(index, event) {
 
     } else if(daySessions.length > 0) {
       status = "scheduled";
-      statusText = "SCHEDULED";
+      statusText = "SCHEDULED";console.log("Function:", typeof openMonthlySchedule);
+console.log("Modal:", document.getElementById("monthModal"));
+console.log("Modal content:", document.getElementById("monthModalContent"));
+VM239:1 Function: undefined
+VM239:2 Modal: <div class=​"modal-backdrop" id=​"monthModal">​<div class=​"modal">​…​</div>​flex</div>​
+VM239:3 Modal content: <div id=​"monthModalContent">​<p style=​"margin-top:​0;​font-weight:​700;​color:​#103b65">​Country: سعودي · SAUDI | Department: DENTIST طبيبة أسنان | OPD: 402​</p>​<h4 style=​"margin:​10px 0;​color:​#079b61">​November 2026​</h4>​<div class=​"cal-grid">​…​</div>​grid</div>​
+undefined
       timeStr = daySessions.map(s => formatSession(s)).join("<br>");
     }
 
@@ -5787,33 +5793,6 @@ function openMonthlySchedule(index, event) {
   document.getElementById("monthModal").classList.add("open");
 }
 
-  
-  for(let day=1; day<=daysInMonth; day++) {
-    let dateObj = new Date(year, month, day);
-    let dayName = dateObj.toLocaleString('en-US', { weekday: 'long' }).toUpperCase();
-    let isOff = d.off.toUpperCase().includes(dayName) || d.off.toUpperCase().includes("LEAVE");
-    
-    
-let daySessions = getActiveSessions(d, dateObj);
-let timeStr = daySessions.map(s => formatSession(s)).join("<br>");
-
-    if(d.off.toUpperCase().includes("LEAVE")) {
-      timeStr = "ON LEAVE";
-      isOff = true;
-    } else if(isOff) {
-      timeStr = "OFF DAY";
-    }
-    
-    html += `<div class="cal-day ${isOff ? 'off' : ''}">
-      <b>${day}</b>
-      <span style="font-size:9px;display:block;margin-top:3px">${timeStr}</span>
-    </div>`;
-  }
-  
-  html += `</div>`;
-  document.getElementById("monthModalContent").innerHTML = html;
-  document.getElementById("monthModal").classList.add("open");
-}
 
 function closeMonthModal() {
   document.getElementById("monthModal").classList.remove("open");
