@@ -6745,7 +6745,7 @@ setInterval(refreshCloudSchedule, 20000);
 
   const mapUrl='https://maps.app.goo.gl/zPagr5yBAAugVfAc7';
 
-  if(who==='bot' && String(text).includes('━━━━━━━━━━━━━━━━━━━━')){
+  if(who==='bot' && String(text).includes('━━━━━━━━━━━━━━━━━━━━') && /DR\./i.test(String(text))){
     const sections=String(text).split('━━━━━━━━━━━━━━━━━━━━');
     const first=sections.shift();
     const match=first.search(/DR\./i);
