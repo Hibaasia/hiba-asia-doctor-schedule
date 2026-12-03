@@ -3682,6 +3682,191 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   .hiba-greeting-box h2{font-size:20px}
 }
 </style>
+
+<style>
+/* ===== PREMIUM MONTHLY DOCTOR CALENDAR ===== */
+
+#monthModalContent .cal-doctor-info{
+  background:#f0f7fb;
+  border:1px solid #dceaf2;
+  border-radius:12px;
+  padding:12px 15px;
+  color:#24445e;
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:16px;
+}
+
+#monthModalContent .cal-doctor-info p{
+  margin:0;
+  font-weight:600;
+}
+
+#monthModalContent .cal-month-title{
+  color:#103b65;
+  font-size:21px;
+  font-weight:800;
+  margin:18px 0 12px;
+}
+
+#monthModalContent .cal-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  padding:12px;
+  margin-bottom:12px;
+  background:#f8fafc;
+  border:1px solid #e5edf3;
+  border-radius:12px;
+  font-size:11px;
+  font-weight:800;
+}
+
+#monthModalContent .legend-scheduled{color:#087b50}
+#monthModalContent .legend-off{color:#c46a24}
+#monthModalContent .legend-none{color:#64748b}
+#monthModalContent .legend-leave{color:#c0394b}
+
+#monthModalContent .cal-grid{
+  gap:7px;
+}
+
+#monthModalContent .cal-weekday{
+  background:#103b65;
+  color:#fff;
+  padding:11px 2px;
+  text-align:center;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+}
+
+#monthModalContent .cal-empty{
+  min-height:80px;
+}
+
+#monthModalContent .cal-day{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  border:1px solid #e2e8f0;
+  border-radius:11px;
+  background:#fff;
+  padding:10px 4px;
+  min-height:110px;
+  box-shadow:0 2px 5px rgba(15,40,70,.04);
+  transition:transform .2s, box-shadow .2s;
+}
+
+#monthModalContent .cal-day b{
+  color:#183b59;
+  font-size:19px;
+}
+
+#monthModalContent .cal-day .cal-day-status{
+  display:block;
+  font-size:9px!important;
+  font-weight:900!important;
+  text-align:center;
+  line-height:1.3;
+  padding:4px 5px;
+  border-radius:20px;
+}
+
+#monthModalContent .cal-day-times{
+  font-size:10px;
+  font-weight:700;
+  color:#24513f;
+  text-align:center;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+#monthModalContent .cal-day.scheduled{
+  background:#effaf4;
+  border-color:#b8e4ca;
+}
+#monthModalContent .cal-day.scheduled .cal-day-status{
+  background:#d2f2df;
+  color:#087b50;
+}
+
+#monthModalContent .cal-day.weekly-off{
+  background:#fff7ed;
+  border-color:#f4d0a8;
+}
+#monthModalContent .cal-day.weekly-off .cal-day-status{
+  background:#ffead2;
+  color:#b45309;
+}
+
+#monthModalContent .cal-day.not-scheduled{
+  background:#f8fafc;
+  border-color:#e2e8f0;
+}
+#monthModalContent .cal-day.not-scheduled .cal-day-status{
+  background:#e9eef4;
+  color:#64748b;
+}
+
+#monthModalContent .cal-day.on-leave{
+  background:#fff1f2;
+  border-color:#fecdd3;
+}
+#monthModalContent .cal-day.on-leave .cal-day-status{
+  background:#ffe0e4;
+  color:#be123c;
+}
+
+#monthModalContent .cal-day.today{
+  border:2px solid #087bca;
+  box-shadow:0 0 0 3px rgba(8,123,202,.12);
+}
+
+#monthModalContent .cal-today-label{
+  background:#087bca;
+  color:#fff;
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:8px;
+  font-weight:900;
+}
+
+@media(max-width:560px){
+  #monthModalContent .cal-legend{
+    gap:8px 12px;
+    padding:10px;
+    font-size:10px;
+  }
+
+  #monthModalContent .cal-month-title{
+    font-size:18px;
+  }
+
+  #monthModalContent .cal-day{
+    min-height:100px;
+    padding:7px 2px;
+    gap:5px;
+  }
+
+  #monthModalContent .cal-day b{
+    font-size:16px;
+  }
+
+  #monthModalContent .cal-day .cal-day-status{
+    font-size:8px!important;
+    padding:4px 2px;
+  }
+
+  #monthModalContent .cal-day-times{
+    font-size:9px;
+  }
+}
+
+</style>
 </head>
       
 <body class="">
