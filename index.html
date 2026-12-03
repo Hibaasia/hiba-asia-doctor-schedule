@@ -5683,7 +5683,7 @@ function closeModal() { document.getElementById("doctorModal").classList.remove(
 
 
 function openMonthlySchedule(index, event) {
-  if(event.target.closest('button') || event.target.closest('a')) return;
+  if(event && event.target && (event.target.closest('button') || event.target.closest('a'))) return;
 
   let d = doctors[index];
 
