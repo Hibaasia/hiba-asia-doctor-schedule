@@ -3302,7 +3302,16 @@ h2{font-size:21px;margin:0}
 .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
 .modal.modal-sm{max-width:360px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px}
-.modal-head h3{margin:0;font-size:18px;color:#103b65}
+.modal-head h3{
+  margin:0;
+  font-size:16px;
+  color:#103b65;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  gap:10px;
+}
 .form-group{margin-bottom:12px}
 .form-group label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
 .form-group input{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-family:inherit}
@@ -5705,9 +5714,8 @@ function openMonthlySchedule(index, event) {
 
   let d = doctors[index];
 
-  document.getElementById("monthModalTitle").textContent =
-  "Monthly Schedule · الجدول الشهري";
-    (d.nameAr ? d.nameAr + " · " : "") + d.name + " - Monthly Schedule";
+  document.getElementById("monthModalTitle").innerHTML =
+  '<span>MONTHLY SCHEDULE</span><span dir="rtl">الجدول الشهري</span>';
 
   let now = new Date();
   let year = now.getFullYear();
