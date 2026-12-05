@@ -6146,7 +6146,26 @@ let sessions = activeSess.map((s,i) =>
  : d.nextDay
  ? "NEXT DUTY: TOMORROW · المناوبة القادمة غداً"
  : "DUTY COMPLETED · انتهى دوام اليوم";
-   let countHtml = d.leave
+   let leaveTodayParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).formatToParts(new Date());
+
+let leaveToday = [
+  leaveTodayParts.find(x => x.type === "year").value,
+  leaveTodayParts.find(x => x.type === "month").value,
+  leaveTodayParts.find(x => x.type === "day").value
+].join("-");
+
+let leaveDaysLeft = d.leaveEnd
+  ? Math.max(0, Math.round(
+      (Date.parse(d.leaveEnd + "T00:00:00Z") -
+       Date.parse(leaveToday + "T00:00:00Z")) / 86400000
+    ) + 1)
+  : 0;
+      let countHtml = d.leave
  ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">LONG LEAVE · في إجازة طويلة</div>`
  : d.dayOff
  ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">WEEKLY OFF · يوم الإجازة</div>`
