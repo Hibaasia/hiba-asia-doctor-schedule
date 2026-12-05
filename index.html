@@ -5726,13 +5726,20 @@ monthlyDoctorIndex = index;
   '<span>MONTHLY SCHEDULE</span><span dir="rtl">الجدول الشهري</span>';
 
   let now = new Date();
-  let year = now.getFullYear();
-  let month = now.getMonth();
 
-  let monthName = now.toLocaleString('en-US', {
-    month: 'long',
-    year: 'numeric'
-  });
+let displayDate = new Date(
+  now.getFullYear(),
+  now.getMonth() + monthlyMonthOffset,
+  1
+);
+
+let year = displayDate.getFullYear();
+let month = displayDate.getMonth();
+
+let monthName = displayDate.toLocaleString('en-US', {
+  month: 'long',
+  year: 'numeric'
+});
 
   let daysInMonth = new Date(year, month + 1, 0).getDate();
 
