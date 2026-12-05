@@ -5765,15 +5765,10 @@ function openMonthlySchedule(index, event) {
       status = "weekly-off";
       statusText = "WEEKLY OFF";
 
-    } else if(daySessions.length > 0) {
-      status = "scheduled";
-console.log("Modal:", document.getElementById("monthModal"));
-console.log("Modal content:", document.getElementById("monthModalContent"));
-VM239:1 Function: undefined
-VM239:2 Modal: <div class=​"modal-backdrop" id=​"monthModal">​<div class=​"modal">​…​</div>​flex</div>​
-VM239:3 Modal content: <div id=​"monthModalContent">​<p style=​"margin-top:​0;​font-weight:​700;​color:​#103b65">​Country: سعودي · SAUDI | Department: DENTIST طبيبة أسنان | OPD: 402​</p>​<h4 style=​"margin:​10px 0;​color:​#079b61">​November 2026​</h4>​<div class=​"cal-grid">​…​</div>​grid</div>​
-undefined
-      timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+  } else if(daySessions.length > 0) {
+  status = "scheduled";
+  timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+}
     }
 
     html += `
