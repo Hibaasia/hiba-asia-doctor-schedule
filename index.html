@@ -5715,10 +5715,12 @@ function closeModal() { document.getElementById("doctorModal").classList.remove(
 
 let monthlyDoctorIndex = null;
 let monthlyMonthOffset = 0;
-function openMonthlySchedule(index, event) {
+function openMonthlySchedule(index, event, preserveMonth = false) {
   if(event && event.target && (event.target.closest('button') || event.target.closest('a'))) return;
 
-  let d = doctors[index];
+let d = doctors[index];
+if (!preserveMonth) monthlyMonthOffset = 0;
+monthlyDoctorIndex = index;
 
   document.getElementById("monthModalTitle").innerHTML =
   '<span>MONTHLY SCHEDULE</span><span dir="rtl">الجدول الشهري</span>';
