@@ -5921,7 +5921,9 @@ function formatDutyTime(t){
  const h=hh%12||12;
  return String(h)+(mm?":"+String(mm).padStart(2,"0"):"")+suffix;
 }
-function formatSession(s){return formatDutyTime(s[0])+" – "+formatDutyTime(s[1]);}
+function formatSession(s){
+  return formatDutyTime(s[0])+"–"+formatDutyTime(s[1]);
+}
 const fmt=n=>{n=Math.max(0,n);let h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":")};
 const initials=n=>n.replace(/^DR\.?\s*/i,"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("");
 
