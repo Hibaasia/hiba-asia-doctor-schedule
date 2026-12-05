@@ -5702,13 +5702,32 @@ function openMonthlySchedule(index, event) {
   let daysInMonth = new Date(year, month + 1, 0).getDate();
 
   let html = `
-    <div class="cal-doctor-info">
-      <p>
-        Country: ${d.country || "الهند · INDIA"}
-        | Department: ${d.dept}
-        | OPD: ${d.opd}
-        ${d.consultEnd ? `| Consultation closes: ${formatDutyTime(d.consultEnd)}` : ""}
-      </p>
+        <div class="cal-doctor-info">
+      <div class="cal-info-grid">
+
+        <div class="cal-info-item">
+          <span>COUNTRY</span>
+          <strong>${d.country || "الهند · INDIA"}</strong>
+        </div>
+
+        <div class="cal-info-item">
+          <span>DEPARTMENT</span>
+          <strong>${d.dept || "—"}</strong>
+        </div>
+
+        <div class="cal-info-item">
+          <span>OPD ROOM</span>
+          <strong>${d.opd || "—"}</strong>
+        </div>
+
+        ${d.consultEnd ? `
+        <div class="cal-info-item">
+          <span>CONSULTATION CLOSES</span>
+          <strong>${formatDutyTime(d.consultEnd)}</strong>
+        </div>
+        ` : ""}
+
+      </div>
     </div>
 
     <h4 class="cal-month-title">${monthName}</h4>
@@ -8362,6 +8381,53 @@ window.closeGreetingForm = function(){
   content:"";
   display:block;
   margin-bottom:3px;
+}
+/* PREMIUM DOCTOR INFORMATION GRID */
+
+#monthModalContent .cal-info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+#monthModalContent .cal-info-item{
+  background:rgba(255,255,255,.85);
+  border:1px solid #dcece7;
+  border-radius:11px;
+  padding:10px 12px;
+  min-width:0;
+}
+
+#monthModalContent .cal-info-item span{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  color:#718797;
+  letter-spacing:.7px;
+  margin-bottom:4px;
+}
+
+#monthModalContent .cal-info-item strong{
+  display:block;
+  font-size:13px;
+  font-weight:900;
+  color:#174766;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:480px){
+  #monthModalContent .cal-info-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  #monthModalContent .cal-info-item{
+    padding:9px;
+  }
+
+  #monthModalContent .cal-info-item strong{
+    font-size:12px;
+  }
 }
             
 </style>
