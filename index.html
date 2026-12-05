@@ -5876,6 +5876,18 @@ function saveDoctor(e) {
   let s1End = document.getElementById("s1End").value;
   let s2Start = document.getElementById("s2Start").value;
   let s2End = document.getElementById("s2End").value;
+  let leaveStart = document.getElementById("leaveStart").value;
+  let leaveEnd = document.getElementById("leaveEnd").value;
+
+  if ((leaveStart && !leaveEnd) || (!leaveStart && leaveEnd)) {
+    alert("Please enter both Leave Start Date and Leave End Date.");
+    return;
+  }
+
+  if (leaveStart && leaveEnd && leaveEnd < leaveStart) {
+    alert("Leave End Date cannot be before Leave Start Date.");
+    return;
+  }
 
   if (!s1Start || !s1End) {
     alert("Please enter Shift 1 start and end time.");
