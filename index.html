@@ -6166,7 +6166,7 @@ let leaveDaysLeft = d.leaveEnd
     ) + 1)
   : 0;
       let countHtml = d.leave
- ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">LONG LEAVE · في إجازة طويلة</div>`
+ ? `<div class="countdown-box" style="font-size:13px;font-weight:900;color:#c2410c">LEAVE · ${leaveDaysLeft} ${leaveDaysLeft === 1 ? "DAY" : "DAYS"} LEFT · متبقي ${leaveDaysLeft} يوم</div>`
  : d.dayOff
  ? `<div class="countdown-box" style="font-size:13px;font-weight:800;color:#64748b">WEEKLY OFF · يوم الإجازة</div>`
  : d.consultationClosed
