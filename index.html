@@ -5765,10 +5765,11 @@ function openMonthlySchedule(index, event) {
       status = "weekly-off";
       statusText = "WEEKLY OFF";
 
-      } else if(daySessions.length > 0) {
-      status = "scheduled";
-      timeStr = daySessions.map(s => formatSession(s)).join("<br>");
-    }
+     } else if(daySessions.length > 0) {
+  status = "scheduled";
+  statusText = "SCHEDULED";
+  timeStr = daySessions.map(s => formatSession(s)).join("<br>");
+}
 
     html += `
       <div class="cal-day ${status} ${isToday ? 'today' : ''}">
