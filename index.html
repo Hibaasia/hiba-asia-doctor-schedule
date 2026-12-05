@@ -5777,7 +5777,11 @@ let monthName = displayDate.toLocaleString('en-US', {
       </div>
     </div>
 
-    <h4 class="cal-month-title">${monthName}</h4>
+    <div class="cal-month-navigation">
+  <button type="button" onclick="changeMonthlyMonth(-1)">◀</button>
+  <h4 class="cal-month-title">${monthName}</h4>
+  <button type="button" onclick="changeMonthlyMonth(1)">▶</button>
+</div>
 
     <div class="cal-legend">
       <span class="legend-scheduled">● Scheduled</span>
