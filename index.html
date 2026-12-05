@@ -3722,6 +3722,32 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   font-weight:800;
   margin:18px 0 12px;
 }
+      #monthModalContent .cal-month-navigation{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:18px 0 12px;
+}
+
+#monthModalContent .cal-month-navigation .cal-month-title{
+  flex:1;
+  text-align:center;
+  margin:0 !important;
+  font-size:19px;
+}
+
+#monthModalContent .cal-month-navigation button{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:9px;
+  background:#103b65;
+  color:#fff;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+}
 
 #monthModalContent .cal-legend{
   display:flex;
@@ -5871,7 +5897,13 @@ if (
   document.getElementById("monthModal").classList.add("open");
 }
 
+function changeMonthlyMonth(direction) {
+  if (monthlyDoctorIndex === null) return;
 
+  monthlyMonthOffset += direction;
+
+  openMonthlySchedule(monthlyDoctorIndex, null, true);
+}
 function closeMonthModal() {
   document.getElementById("monthModal").classList.remove("open");
 }
