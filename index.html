@@ -5688,6 +5688,7 @@ function openMonthlySchedule(index, event) {
   let d = doctors[index];
 
   document.getElementById("monthModalTitle").textContent =
+  "Monthly Schedule";
     (d.nameAr ? d.nameAr + " · " : "") + d.name + " - Monthly Schedule";
 
   let now = new Date();
