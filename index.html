@@ -5991,8 +5991,30 @@ function getActiveSessions(d, dateObj = new Date()) {
 function getStatus(d,cur,sec){
  const offText = String(d.off || "").toUpperCase().trim();
 
- if(offText.includes("LEAVE"))
-   return {leave:true,dayOff:true,seconds:0};
+ const todayParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).formatToParts(new Date());
+
+const todayDate = [
+  todayParts.find(x => x.type === "year").value,
+  todayParts.find(x => x.type === "month").value,
+  todayParts.find(x => x.type === "day").value
+].join("-");
+
+if (
+  d.leaveStart &&
+  d.leaveEnd &&
+  todayDate >= d.leaveStart &&
+  todayDate <= d.leaveEnd
+) {
+  return {leave:true, dayOff:false, seconds:0};
+}
+
+if(offText.includes("LEAVE"))
+  return {leave:true,dayOff:true,seconds:0};
 
  const todayName = new Intl.DateTimeFormat("en-US", {
    timeZone:TZ,
