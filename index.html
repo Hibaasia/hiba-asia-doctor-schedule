@@ -5713,7 +5713,8 @@ document.getElementById("docPhotoFile").addEventListener("change", function(even
 });
 function closeModal() { document.getElementById("doctorModal").classList.remove("open"); }
 
-
+let monthlyDoctorIndex = null;
+let monthlyMonthOffset = 0;
 function openMonthlySchedule(index, event) {
   if(event && event.target && (event.target.closest('button') || event.target.closest('a'))) return;
 
