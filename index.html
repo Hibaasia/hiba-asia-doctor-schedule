@@ -4651,10 +4651,23 @@ footer{text-align:center;color:#59768b;font-size:11px;padding:20px}
   <label>Arabic Department (التخصص بالعربي)</label>
   <input type="text" id="docDeptAr" placeholder="مثال: قسم القلب">
 </div>
+      
       <div class="form-group">
-        <label>Off Day / Leave (Type ON LEAVE for vacation)</label>
+        <label>Weekly Off Day</label>
         <input type="text" id="docOff" required="">
       </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Leave Start Date</label>
+          <input type="date" id="leaveStart">
+        </div>
+        <div class="form-group">
+          <label>Leave End Date</label>
+          <input type="date" id="leaveEnd">
+        </div>
+      </div>
+
       <div class="form-row">
   <div class="form-group">
     <label>Shift 1 – Start Time</label>
@@ -5872,6 +5885,8 @@ function saveDoctor(e) {
     dept: document.getElementById("docDept").value.trim(),
     deptAr: document.getElementById("docDeptAr").value.trim(),
     off: document.getElementById("docOff").value.trim().toUpperCase(),
+    leaveStart: document.getElementById("leaveStart").value,
+    leaveEnd: document.getElementById("leaveEnd").value,
     sessions: sessions,
     specialDays: JSON.parse(JSON.stringify(specialDaysWorking)),
     consultEnd: document.getElementById("consultEnd").value || "",
