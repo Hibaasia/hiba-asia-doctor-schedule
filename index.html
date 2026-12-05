@@ -5702,6 +5702,11 @@ function openMonthlySchedule(index, event) {
   let daysInMonth = new Date(year, month + 1, 0).getDate();
 
   let html = `
+      <div class="cal-doctor-heading">
+      ${d.nameAr ? `<div class="cal-doctor-name-ar">${d.nameAr}</div>` : ""}
+      <div class="cal-doctor-name">${d.name}</div>
+      <div class="cal-doctor-subtitle">HIBA ASIA MEDICAL CENTER</div>
+    </div>
         <div class="cal-doctor-info">
       <div class="cal-info-grid">
 
@@ -8428,6 +8433,39 @@ window.closeGreetingForm = function(){
   #monthModalContent .cal-info-item strong{
     font-size:12px;
   }
+}
+/* PREMIUM DOCTOR NAME HEADER */
+
+#monthModalContent .cal-doctor-heading{
+  background:linear-gradient(135deg,#103b65,#087dca);
+  border-radius:15px;
+  padding:17px 15px;
+  margin-bottom:12px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(16,59,101,.18);
+}
+
+#monthModalContent .cal-doctor-name-ar{
+  color:#ffffff;
+  font-size:19px;
+  font-weight:900;
+  margin-bottom:5px;
+  direction:rtl;
+}
+
+#monthModalContent .cal-doctor-name{
+  color:#ffffff;
+  font-size:19px;
+  font-weight:900;
+  line-height:1.4;
+}
+
+#monthModalContent .cal-doctor-subtitle{
+  color:#d8efff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-top:7px;
 }
             
 </style>
