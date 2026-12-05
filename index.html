@@ -5623,6 +5623,8 @@ function openModal(index = -1) {
     document.getElementById("docDept").value = d.dept || "";
     document.getElementById("docDeptAr").value = d.deptAr || "";
     document.getElementById("docOff").value = d.off || "";
+    document.getElementById("leaveStart").value = d.leaveStart || "";
+    document.getElementById("leaveEnd").value = d.leaveEnd || "";
 
     document.getElementById("s1Start").value =
       d.sessions && d.sessions[0] ? d.sessions[0][0] : "";
