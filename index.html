@@ -5800,18 +5800,24 @@ const leaveEnd = d.leaveEnd || "";
     let statusText = "NO DUTY";
     let timeStr = "";
 
-    if (
+ const checkDate = [
+  dateObj.getFullYear(),
+  String(dateObj.getMonth() + 1).padStart(2, "0"),
+  String(dateObj.getDate()).padStart(2, "0")
+].join("-");
+
+if (
   leaveStart &&
   leaveEnd &&
-  dateObj.toISOString().slice(0, 10) >= leaveStart &&
-  dateObj.toISOString().slice(0, 10) <= leaveEnd
+  checkDate >= leaveStart &&
+  checkDate <= leaveEnd
 ) {
   status = "on-leave";
   statusText = "ON LEAVE";
 
 } else if(offDays.includes(dayName)) {
-      status = "weekly-off";
-      statusText = "WEEKLY OFF";
+  status = "weekly-off";
+  statusText = "WEEKLY OFF";
 
      } else if(daySessions.length > 0) {
   status = "scheduled";
