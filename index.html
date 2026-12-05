@@ -5776,7 +5776,10 @@ function openMonthlySchedule(index, event) {
   }
 
   const offText = String(d.off || "").toUpperCase().trim();
-  const offDays = offText.split(/[,;|/]+/).map(x => x.trim());
+const offDays = offText.split(/[,;|/]+/).map(x => x.trim());
+
+const leaveStart = d.leaveStart || "";
+const leaveEnd = d.leaveEnd || "";
 
   for(let day = 1; day <= daysInMonth; day++) {
 
@@ -5797,11 +5800,16 @@ function openMonthlySchedule(index, event) {
     let statusText = "NO DUTY";
     let timeStr = "";
 
-    if(offText.includes("LEAVE")) {
-      status = "on-leave";
-      statusText = "ON LEAVE";
+    if (
+  leaveStart &&
+  leaveEnd &&
+  dateObj.toISOString().slice(0, 10) >= leaveStart &&
+  dateObj.toISOString().slice(0, 10) <= leaveEnd
+) {
+  status = "on-leave";
+  statusText = "ON LEAVE";
 
-    } else if(offDays.includes(dayName)) {
+} else if(offDays.includes(dayName)) {
       status = "weekly-off";
       statusText = "WEEKLY OFF";
 
