@@ -5537,6 +5537,7 @@ async function startAdminMFA() {
   document.getElementById("mfaModal").classList.add("open");
 }
 
+
 async function finishAdminLoginAfterMFA() {
   try {
     const { data, error } =
@@ -5547,6 +5548,28 @@ async function finishAdminLoginAfterMFA() {
     if (data.currentLevel !== "aal2") {
       throw new Error("MFA verification was not completed.");
     }
+
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Could not verify Admin account.");
+    }
+
+    const { data: adminRow, error: adminError } =
+      await supabaseClient
+        .from("schedule_admins")
+        .select("admin_role")
+        .eq("user_id", userData.user.id)
+        .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!adminRow || !["main", "staff"].includes(adminRow.admin_role)) {
+      throw new Error("Admin role not found. Please contact the administrator.");
+    }
+
+    currentAdminRole = adminRow.admin_role;
 
     document.getElementById("mfaModal").classList.remove("open");
 
@@ -5568,6 +5591,7 @@ async function finishAdminLoginAfterMFA() {
       console.error("Sign out failed:", signOutError);
     }
 
+    currentAdminRole = null;
     pendingMfaFactorId = null;
     cloudReady = false;
     isEditMode = false;
@@ -5579,6 +5603,7 @@ async function finishAdminLoginAfterMFA() {
     throw err;
   }
 }
+
 
 async function verifyMFA() {
   const code = document.getElementById("mfaOtpInput").value.trim();
