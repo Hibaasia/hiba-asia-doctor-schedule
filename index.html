@@ -8470,34 +8470,60 @@ window.saveGreetingFromForm = async function(){
 
 
 
+
 // DELETE SELECTED GREETING
-window.deleteSelectedGreeting = async function(){
+window.deleteSelectedGreeting = async function() {
+
+  if (!isEditMode || currentAdminRole !== "main") {
+    alert("Main Admin permission required.");
+    return;
+  }
 
   const id = document.getElementById("greetingImageSelect").value;
 
-  if(!id){
+  if (!id) {
     alert("Please select a greeting first.");
     return;
   }
 
   const g = greetings.find(item => item.id === id);
 
-  if(!g) return;
+  if (!g) return;
 
-  if(!confirm("Delete this greeting and its image: " + g.title + "?")) return;
+  if (!confirm("Delete this greeting and its image: " + g.title + "?")) return;
 
   try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData.user) {
+      throw new Error("Please login as Main Admin first.");
+    }
+
+    const { data: admin, error: adminError } = await supabaseClient
+      .from("schedule_admins")
+      .select("admin_role")
+      .eq("user_id", userData.user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin || admin.admin_role !== "main") {
+      throw new Error("Main Admin permission required.");
+    }
 
     // DELETE IMAGE FROM SUPABASE STORAGE
     const imagePath = g.image || ("greetings/" + id);
 
-    if(!imagePath.startsWith("http")){
+    if (!imagePath.startsWith("http")) {
       const { error: imageError } = await supabaseClient
         .storage
         .from("hiba-insurance-images")
         .remove([imagePath]);
 
-      if(imageError) throw imageError;
+      if (imageError) throw imageError;
     }
 
     // DELETE GREETING FROM DATABASE
@@ -8506,7 +8532,7 @@ window.deleteSelectedGreeting = async function(){
       .delete()
       .eq("id", id);
 
-    if(error) throw error;
+    if (error) throw error;
 
     await loadGreetingsFromDatabase();
 
@@ -8514,7 +8540,7 @@ window.deleteSelectedGreeting = async function(){
 
     alert("Greeting and image deleted successfully!");
 
-  } catch(error) {
+  } catch (error) {
     alert("Delete failed: " + error.message);
   }
 };
