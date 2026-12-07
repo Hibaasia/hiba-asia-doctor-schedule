@@ -5815,12 +5815,20 @@ async function verifyPassword(e) {
 }
 
 
+
 function setEditMode(state) {
   isEditMode = state;
+
+  if (!isEditMode) {
+    currentAdminRole = null;
+  }
+
   document.body.classList.toggle("editing", isEditMode);
+
   const btn = document.getElementById("toggleEditBtn");
   btn.textContent = isEditMode ? "🔓 Admin Logout" : "🔑 Admin Login";
   btn.classList.toggle("active", isEditMode);
+
   render();
 }
 
