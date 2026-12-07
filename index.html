@@ -7775,7 +7775,15 @@ const keralaDocs = ds.filter(d => {
   }
 
   if (nowQuestion && !keralaDocs.length) {
-  return 'ഇപ്പോൾ മലയാളി ഡോക്ടർമാരിൽ ആരും active duty-യിൽ ഇല്ല. അടുത്ത ഡ്യൂട്ടി സമയം അറിയാൻ ഇന്നത്തെ ഷെഡ്യൂൾ പരിശോധിക്കുക.';
+  const noDoctor = {
+    en: 'No Kerala doctors are currently on active duty. Please check today’s schedule for the next duty time.',
+    ml: 'ഇപ്പോൾ മലയാളി ഡോക്ടർമാരിൽ ആരും ഡ്യൂട്ടിയിലില്ല. അടുത്ത ഡ്യൂട്ടി സമയം അറിയാൻ ഇന്നത്തെ ഷെഡ്യൂൾ പരിശോധിക്കുക.',
+    ar: 'لا يوجد أطباء من ولاية كيرالا في الخدمة حالياً. يرجى مراجعة جدول اليوم لمعرفة موعد الدوام القادم.',
+    hi: 'इस समय केरल के कोई डॉक्टर ड्यूटी पर उपलब्ध नहीं हैं। अगली ड्यूटी का समय जानने के लिए आज का शेड्यूल देखें।',
+    ur: 'اس وقت کیرالہ کے کوئی ڈاکٹر ڈیوٹی پر موجود نہیں ہیں۔ اگلی ڈیوٹی کا وقت جاننے کے لیے آج کا شیڈول دیکھیں۔'
+  };
+
+  return noDoctor[lang.value] || noDoctor.en;
 }
 
 return t.unknown;
@@ -7801,21 +7809,7 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
   status: getStatus(d, cur, p.s)
 })));
        
-function deptUrdu(value){
-  const x=String(value||'').toLowerCase();
-  if(/\bgp\b|طبيب عام|طبيبة عامة/.test(x)) return 'عمومی معالج';
-  if(/internist|باطني/.test(x)) return 'ماہر امراضِ باطنہ';
-  if(/paediatrician|pediatrician|أطفال/.test(x)) return 'ماہرِ اطفال';
-  if(/gynecologist|نساء|ولادة/.test(x)) return 'ماہرِ امراضِ نسواں';
-  if(/orthopedic|عظام/.test(x)) return 'ماہرِ ہڈی و جوڑ';
-  if(/dentist|أسنان/.test(x)) return 'دندان ساز';
-  if(/cardiologist|قلب/.test(x)) return 'ماہر امراضِ قلب';
-  if(/ophthalmologist|عيون/.test(x)) return 'ماہر امراضِ چشم';
-  if(/urologist|مسالك/.test(x)) return 'ماہرِ امراضِ بول';
-  if(/dermatologist|جلدية/.test(x)) return 'ماہرِ امراضِ جلد';
-  if(/ent|أنف|أذن/.test(x)) return 'ماہرِ ناک، کان اور گلا';
-  return value;
-}
+
   if(on.length){
   return t.today+'\n'+on.map(d=>
     hibaDoctorName(d)+' — '+hibaDepartment(d)+
