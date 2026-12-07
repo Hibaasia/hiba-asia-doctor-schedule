@@ -5386,11 +5386,28 @@ if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
       throw new Error("Please login as Admin first.");
     }
 
-    const { data: admin } = await supabaseClient
-      .from("schedule_admins")
-      .select("user_id")
-      .eq("user_id", userData.user.id)
-      .maybeSingle();
+    
+const { data: admin, error: adminError } = await supabaseClient
+  .from("schedule_admins")
+  .select("user_id, admin_role")
+  .eq("user_id", userData.user.id)
+  .maybeSingle();
+
+if (adminError) throw adminError;
+
+if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
+  throw new Error("Main Admin permission required.");
+}
+
+const imagePath = "greetings/" + greetingId;
+
+const { error } = await supabaseClient.storage
+  .from("hiba-insurance-images")
+  .upload(imagePath, file, {
+    upsert: true,
+    contentType: file.type
+  });
+
 
     if (!admin) {
       throw new Error("Admin permission required.");
