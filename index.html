@@ -7465,10 +7465,11 @@ const hibaVoiceLanguages = {
 function speakHibaReply(text) {
   if (!('speechSynthesis' in window)) return;
 
-  const spokenText = String(text || '')
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+const spokenText = String(text || '')
+  .replace(/https?:\/\/\S+/g, '')
+  .replace(/[ \t]+/g, ' ')
+  .replace(/\n+/g, '. ')
+  .trim();
 
   if (!spokenText) return;
 
