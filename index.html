@@ -5379,52 +5379,42 @@ if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
     return;
   }
 
-  try {
-    const { data: userData } = await supabaseClient.auth.getUser();
+  
+try {
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
 
-    if (!userData.user) {
-      throw new Error("Please login as Admin first.");
-    }
+  if (userError) throw userError;
 
-    
-const { data: admin, error: adminError } = await supabaseClient
-  .from("schedule_admins")
-  .select("user_id, admin_role")
-  .eq("user_id", userData.user.id)
-  .maybeSingle();
+  if (!userData.user) {
+    throw new Error("Please login as Admin first.");
+  }
 
-if (adminError) throw adminError;
+  const { data: admin, error: adminError } = await supabaseClient
+    .from("schedule_admins")
+    .select("user_id, admin_role")
+    .eq("user_id", userData.user.id)
+    .maybeSingle();
 
-if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
-  throw new Error("Main Admin permission required.");
-}
+  if (adminError) throw adminError;
 
-const imagePath = "greetings/" + greetingId;
+  if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
+    throw new Error("Main Admin permission required.");
+  }
 
-const { error } = await supabaseClient.storage
-  .from("hiba-insurance-images")
-  .upload(imagePath, file, {
-    upsert: true,
-    contentType: file.type
-  });
+  const imagePath = "greetings/" + greetingId;
 
+  const { error: uploadError } = await supabaseClient.storage
+    .from("hiba-insurance-images")
+    .upload(imagePath, file, {
+      upsert: true,
+      contentType: file.type
+    });
 
-    if (!admin) {
-      throw new Error("Admin permission required.");
-    }
+  if (uploadError) throw uploadError;
 
-    const imagePath = "greetings/" + greetingId;
+  alert("Greeting image uploaded successfully!");
 
-    const { error } = await supabaseClient.storage
-      .from("hiba-insurance-images")
-      .upload(imagePath, file, {
-        upsert: true,
-        contentType: file.type
-      });
-
-    if (error) throw error;
-
-    alert("Greeting image uploaded successfully!");
   } catch (err) {
     alert("Upload failed: " + err.message);
   }
