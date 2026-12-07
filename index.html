@@ -7467,6 +7467,9 @@ function speakHibaReply(text) {
 
 const spokenText = String(text || '')
   .replace(/https?:\/\/\S+/g, '')
+  .replace(/\bOPD\s*(\d+)\b/gi, 'OPD നമ്പർ $1')
+  .replace(/\s*[–—-]\s*(\d{1,2})(AM|PM)\s*[–—-]\s*(\d{1,2})(AM|PM)\b/gi,
+    ' രാവിലെ $1 $2 മുതൽ $3 $4 വരെ')
   .replace(/[ \t]+/g, ' ')
   .replace(/\n+/g, '. ')
   .trim();
