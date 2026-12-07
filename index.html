@@ -7469,23 +7469,31 @@ const isMl = lang.value === 'ml';
 const isHi = lang.value === 'hi';
 const isUr = lang.value === 'ur';
 
+
 const spokenText = String(text || '')
   .replace(/https?:\/\/\S+/g, '')
+  .replace(/\bDr\.?\s*Murtaza Bakhsh\b/gi, () =>
+    lang.value === 'en' ? 'Doctor Murtaza Baksh' : 'Murtaza Bakhsh'
+  )
+  .replace(/\bDR\.?\s*/gi, lang.value === 'en' ? 'Doctor ' : 'Dr. ')
   .replace(/\bOPD\s*(\d+)\b/gi, (m, n) =>
     isMl ? 'OPD നമ്പർ ' + n :
     isHi ? 'OPD नंबर ' + n :
     'OPD ' + n
   )
+  .replace(/\b(OPD\s*\d+)\s*[–—-]\s*(?=\d{1,2}(?:AM|PM)\b)/gi,
+    '$1. Consultation time: ')
   .replace(/\s*[–—-]\s*(\d{1,2})(AM|PM)\s*[–—-]\s*(\d{1,2})(AM|PM)\b/gi,
-  (m, h1, ap1, h2, ap2) =>
-    isMl ? `പകൽ ${h1} ${ap1} മുതൽ ${h2} ${ap2} വരെ` :
-    isHi ? `${h1} ${ap1} से ${h2} ${ap2} तक` :
-    isUr ? `${h1} ${ap1.toUpperCase() === 'AM' ? 'صبح' : 'شام'} سے ${h2} ${ap2.toUpperCase() === 'AM' ? 'صبح' : 'شام'} تک` :
-    `${h1} ${ap1} to ${h2} ${ap2}`
-)
+    (m, h1, ap1, h2, ap2) =>
+      isMl ? `പകൽ ${h1} ${ap1} മുതൽ ${h2} ${ap2} വരെ` :
+      isHi ? `${h1} ${ap1} से ${h2} ${ap2} तक` :
+      isUr ? `${h1} ${ap1.toUpperCase() === 'AM' ? 'صبح' : 'شام'} سے ${h2} ${ap2.toUpperCase() === 'AM' ? 'صبح' : 'شام'} تک` :
+      `${h1} ${ap1} to ${h2} ${ap2}`
+  )
   .replace(/[ \t]+/g, ' ')
   .replace(/\n+/g, '. ')
   .trim();
+
 
   if (!spokenText) return;
 
