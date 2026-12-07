@@ -7465,11 +7465,22 @@ const hibaVoiceLanguages = {
 function speakHibaReply(text) {
   if (!('speechSynthesis' in window)) return;
 
+const isMl = lang.value === 'ml';
+const isHi = lang.value === 'hi';
+
 const spokenText = String(text || '')
   .replace(/https?:\/\/\S+/g, '')
-  .replace(/\bOPD\s*(\d+)\b/gi, 'OPD നമ്പർ $1')
+  .replace(/\bOPD\s*(\d+)\b/gi, (m, n) =>
+    isMl ? 'OPD നമ്പർ ' + n :
+    isHi ? 'OPD नंबर ' + n :
+    'OPD ' + n
+  )
   .replace(/\s*[–—-]\s*(\d{1,2})(AM|PM)\s*[–—-]\s*(\d{1,2})(AM|PM)\b/gi,
-    ' പകൽ $1 $2 മുതൽ $3 $4 വരെ')
+    (m, h1, ap1, h2, ap2) =>
+      isMl ? `പകൽ ${h1} ${ap1} മുതൽ ${h2} ${ap2} വരെ` :
+      isHi ? `${h1} ${ap1} से ${h2} ${ap2} तक` :
+      `${h1} ${ap1} to ${h2} ${ap2}`
+  )
   .replace(/[ \t]+/g, ' ')
   .replace(/\n+/g, '. ')
   .trim();
