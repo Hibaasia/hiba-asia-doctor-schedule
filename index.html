@@ -7439,7 +7439,41 @@ setInterval(refreshCloudSchedule, 20000);
   input.dir = isRTL ? 'rtl' : 'ltr';
 }     
  function tr(){return words[lang.value]||words.en}
- function add(text,who){
+const hibaVoiceLanguages = {
+  en: 'en-US',
+  ar: 'ar-SA',
+  ml: 'ml-IN',
+  hi: 'hi-IN',
+  ur: 'ur-PK'
+};
+
+function speakHibaReply(text) {
+  if (!('speechSynthesis' in window)) return;
+
+  const spokenText = String(text || '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!spokenText) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(spokenText);
+  utterance.lang = hibaVoiceLanguages[lang.value] || 'en-US';
+
+  const voices = window.speechSynthesis.getVoices();
+  const voice = voices.find(v =>
+    v.lang.toLowerCase() === utterance.lang.toLowerCase()
+  ) || voices.find(v =>
+    v.lang.toLowerCase().startsWith(lang.value)
+  );
+
+  if (voice) utterance.voice = voice;
+
+  window.speechSynthesis.speak(utterance);
+}
+ function add(text,who,autoSpeak=false){
   const d=document.createElement('div');
   d.className='hiba-ai-msg '+who;
   d.style.whiteSpace='pre-line';
@@ -7522,7 +7556,18 @@ details.textContent=[doctorParts.join(' — '),...lines].filter(Boolean).join('\
     d.textContent=text;
   }
 
+  if (who === 'bot') {
+  const replayBtn = document.createElement('button');
+  replayBtn.type = 'button';
+  replayBtn.className = 'hiba-ai-replay';
+  replayBtn.textContent = '🔊 Replay';
+  replayBtn.onclick = () => speakHibaReply(text);
+  d.appendChild(replayBtn);
 
+  if (autoSpeak) {
+    speakHibaReply(text);
+  }
+}
   messages.appendChild(d);
   messages.scrollTop=messages.scrollHeight;
 }
@@ -7710,7 +7755,7 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
   return t.unknown;
  }
 
-async function send(q){
+async function send(q,fromVoice=false){
   q=String(q||'').trim();
   if(!q)return;
 
@@ -7732,7 +7777,7 @@ async function send(q){
       hoursReply = "يعمل مركز Hiba Asia الطبي على مدار 24 ساعة يومياً، طوال أيام الأسبوع (24/7).";
     }
 
-    add(hoursReply, 'bot');
+    add(hoursReply, 'bot', fromVoice);
     return;
   }
 
@@ -7749,7 +7794,7 @@ console.log("HIBA NORMALIZED QUESTION:", norm(q));
 console.log("HIBA DOCTORS IN REPLY:", currentDoctors().length);
 
 if(localReply !== tr().unknown){
-    add(localReply,'bot');
+    add(localReply,'bot',fromVoice);
     return;
   }
 
@@ -7775,14 +7820,15 @@ if(localReply !== tr().unknown){
       throw new Error(data.error || 'AI service unavailable');
     }
 
-    add(data.reply,'bot');
+    add(data.reply,'bot',fromVoice);
 
   } catch(error) {
     console.error('Hiba AI Error:',error);
     add(
-      'Sorry, I could not connect right now. Please try again.',
-      'bot'
-    );
+  'Sorry, I could not connect right now. Please try again.',
+  'bot',
+  fromVoice
+);
   }
 }
  function setLang(){let t=tr();document.getElementById('hiba-ai-hint').textContent=t.hint;input.placeholder=t.placeholder;document.getElementById('hiba-ai-send').textContent=t.send;voiceBtn.title=lang.value==='ar'?'بحث صوتي':lang.value==='ml'?'വോയ്സ് സെർച്ച്':lang.value==='hi'?'वॉइस सर्च':'Voice search';voiceBtn.setAttribute('aria-label',voiceBtn.title);document.getElementById('hiba-ai-chips').innerHTML='';t.chips.forEach(c=>{let b=document.createElement('button');b.type='button';b.className='hiba-ai-chip';b.textContent=c;b.addEventListener('click',()=>send(c));document.getElementById('hiba-ai-chips').appendChild(b)})}
@@ -7815,7 +7861,7 @@ if (voiceBtn) {
     }
 
     recognition = new SpeechRecognition();
-    recognition.lang = ({en:'en-US',ar:'ar-SA',ml:'ml-IN',hi:'hi-IN'})[lang.value] || 'en-US';
+    recognition.lang = ({en:'en-US',ar:'ar-SA',ml:'ml-IN',hi:'hi-IN',ur:'ur-PK'})[lang.value] || 'en-US';
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
@@ -7832,7 +7878,7 @@ if (voiceBtn) {
 
       if (spoken) {
         input.value = spoken;
-        send(spoken);
+        send(spoken,true);
       }
     };
 
