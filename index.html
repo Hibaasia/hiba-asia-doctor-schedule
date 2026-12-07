@@ -7593,6 +7593,89 @@ console.log("HIBA TODAY:", new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyad
  function docText(d){return [d.name,d.nameAr,d.country,d.dept,d.opd].join(' ')}
  function fmtSessions(d){const arr=(typeof getActiveSessions==='function'?getActiveSessions(d):d.sessions)||[];return arr.map(x=>{const f=v=>{let [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?'PM':'AM')};return f(x[0])+' – '+f(x[1])}).join(' / ')||'Not listed'}
  function reply(q){const t=tr(),n=norm(q),ds=currentDoctors();
+
+  
+function hibaDoctorName(d) {
+  if (lang.value === 'en') return d.name;
+  if (lang.value === 'ar' && d.nameAr) return d.nameAr;
+
+  const key = String(d.name || '')
+    .toLowerCase()
+    .replace(/^dr\.?\s*/, '')
+    .trim();
+
+  const names = {
+    'murtaza bakhsh': ['ഡോ. മുർതസ ബക്ഷ്', 'डॉ. मुर्तज़ा बख्श', 'ڈاکٹر مرتضیٰ بخش'],
+    'javed iqbal': ['ഡോ. ജാവേദ് ഇഖ്ബാൽ', 'डॉ. जावेद इक़बाल', 'ڈاکٹر جاوید اقبال'],
+    'fathima zuhra': ['ഡോ. ഫാത്തിമ സുഹ്റ', 'डॉ. फ़ातिमा ज़ुहरा', 'ڈاکٹر فاطمہ زہرا'],
+    'amina khan': ['ഡോ. അമീന ഖാൻ', 'डॉ. अमीना ख़ान', 'ڈاکٹر امینہ خان'],
+    'iram kather reshi': ['ഡോ. ഇരം കാഥർ റിഷി', 'डॉ. इरम काथर रिशी', 'ڈاکٹر ارم کاتھر ریشی'],
+    'abdul razak': ['ഡോ. അബ്ദുൽ റസാഖ്', 'डॉ. अब्दुल रज़ाक़', 'ڈاکٹر عبدالرزاق'],
+    'abdullah mansoor': ['ഡോ. അബ്ദുല്ല മൻസൂർ', 'डॉ. अब्दुल्लाह मंसूर', 'ڈاکٹر عبداللہ منصور'],
+    'baha ibrahim': ['ഡോ. ബഹാ ഇബ്രാഹിം', 'डॉ. बहा इब्राहिम', 'ڈاکٹر بہاء ابراہیم'],
+    'mohamed sherif helmy': ['ഡോ. മുഹമ്മദ് ഷെരീഫ് ഹെൽമി', 'डॉ. मोहम्मद शरीफ़ हेल्मी', 'ڈاکٹر محمد شریف حلمی'],
+    'mohammed radwan alwaisi': ['ഡോ. മുഹമ്മദ് റദ്വാൻ അൽവൈസി', 'डॉ. मोहम्मद रदवान अलवैसी', 'ڈاکٹر محمد رضوان الوایسی'],
+    'zaher fuad farea': ['ഡോ. സാഹിർ ഫുആദ് ഫരീഅ', 'डॉ. ज़ाहेर फ़ुआद फ़ारेआ', 'ڈاکٹر ظاہر فؤاد فریع'],
+    'mohamed gandil': ['ഡോ. മുഹമ്മദ് ഖൻദീൽ', 'डॉ. मोहम्मद क़ंदील', 'ڈاکٹر محمد قندیل'],
+    'aya abdel kader': ['ഡോ. ആയ അബ്ദുൽ ഖാദർ', 'डॉ. आया अब्देल कादर', 'ڈاکٹر آیہ عبدالقادر'],
+    'ashwaq ahmed': ['ഡോ. അശ്വാഖ് അഹമ്മദ്', 'डॉ. अशवाक़ अहमद', 'ڈاکٹر اشواق احمد'],
+    'azza hussein ahmed': ['ഡോ. അസ്സ ഹുസൈൻ അഹമ്മദ്', 'डॉ. अज़्ज़ा हुसैन अहमद', 'ڈاکٹر عزہ حسین احمد'],
+    'taha aboulenin': ['ഡോ. താഹ അബൂലെനീൻ', 'डॉ. ताहा अबूलेनीन', 'ڈاکٹر طہ ابو العنین'],
+    'shukoor': ['ഡോ. ഷുക്കൂർ', 'डॉ. शुकूर', 'ڈاکٹر شکور'],
+    'majed mouris': ['ഡോ. മാജിദ് മൗറിസ്', 'डॉ. माजिद मौरिस', 'ڈاکٹر ماجد موریس'],
+    'mohamed ramadan': ['ഡോ. മുഹമ്മദ് റമദാൻ', 'डॉ. मोहम्मद रमज़ान', 'ڈاکٹر محمد رمضان'],
+    'mohamed wahid redwan': ['ഡോ. മുഹമ്മദ് വാഹിദ് റെദ്വാൻ', 'डॉ. मोहम्मद वाहिद रिदवान', 'ڈاکٹر محمد وحید رضوان'],
+    'elsayed elsayed': ['ഡോ. അൽസയ്യിദ് അൽസയ്യിദ്', 'डॉ. अलसैयद अलसैयद', 'ڈاکٹر السید السید'],
+    'samad moideen': ['ഡോ. സമദ് മൊയ്തീൻ', 'डॉ. समद मोईदीन', 'ڈاکٹر صمد محی الدین'],
+    'hanna hussain': ['ഡോ. ഹന്ന ഹുസൈൻ', 'डॉ. हना हुसैन', 'ڈاکٹر ہناء حسین'],
+    'shahad bin mahfouz': ['ഡോ. ഷഹദ് ബിൻ മഹ്ഫൂസ്', 'डॉ. शहद बिन महफूज़', 'ڈاکٹر شہد بن محفوظ'],
+    'nouf qasem': ['ഡോ. നൗഫ് ഖാസിം', 'डॉ. नौफ़ क़ासिम', 'ڈاکٹر نوف قاسم'],
+    'lintu mol': ['ഡോ. ലിന്റു മോൾ', 'डॉ. लिंटू मोल', 'ڈاکٹر لنتو مول'],
+    'sumaiyya haneen': ['ഡോ. സുമയ്യ ഹനീൻ', 'डॉ. सुमय्या हनीन', 'ڈاکٹر سمیہ حنین'],
+    'haya abdulaziz': ['ഡോ. ഹയ അബ്ദുൽ അസീസ്', 'डॉ. हया अब्दुल अज़ीज़', 'ڈاکٹر ہیا عبدالعزیز']
+  };
+
+  const translated = names[key];
+  if (!translated) return d.name;
+
+  const index = { ml: 0, hi: 1, ur: 2 }[lang.value];
+  return index === undefined ? d.name : translated[index];
+}
+
+
+  function hibaDepartment(d) {
+    const x = String(d.dept || '').toLowerCase();
+    const l = lang.value;
+
+    const translations = [
+      [/gp|general physician/, ['ജനറൽ ഫിസിഷ്യൻ', 'طبيب عام', 'सामान्य चिकित्सक', 'عمومی معالج']],
+      [/cardiologist/, ['ഹൃദ്രോഗ വിദഗ്ധൻ', 'طبيب قلب', 'हृदय रोग विशेषज्ञ', 'ماہر امراضِ قلب']],
+      [/internist/, ['ആന്തരിക രോഗ വിദഗ്ധൻ', 'طبيب باطني', 'आंतरिक रोग विशेषज्ञ', 'ماہر امراضِ باطنہ']],
+      [/paediatrician|pediatrician/, ['ശിശുരോഗ വിദഗ്ധൻ', 'طبيب أطفال', 'बाल रोग विशेषज्ञ', 'ماہرِ اطفال']],
+      [/gynecologist|obstetric/, ['ഗൈനക്കോളജി & പ്രസവരോഗ വിഭാഗം', 'أمراض النساء والولادة', 'स्त्री एवं प्रसूति रोग विशेषज्ञ', 'ماہرِ امراضِ نسواں و زچگی']],
+      [/ophthalmologist/, ['നേത്രരോഗ വിദഗ്ധൻ', 'طبيب عيون', 'नेत्र रोग विशेषज्ञ', 'ماہرِ امراضِ چشم']],
+      [/radiologist/, ['റേഡിയോളജി വിദഗ്ധൻ', 'طبيب أشعة', 'रेडियोलॉजी विशेषज्ञ', 'ماہرِ ریڈیالوجی']],
+      [/general surgeon/, ['ജനറൽ സർജറി വിദഗ്ധൻ', 'جراح عام', 'सामान्य शल्य चिकित्सक', 'ماہرِ جنرل سرجری']],
+      [/urologist/, ['മൂത്രരോഗ വിദഗ്ധൻ', 'طبيب مسالك بولية', 'मूत्र रोग विशेषज्ञ', 'ماہرِ امراضِ بول']],
+      [/orthopedic/, ['അസ്ഥി-സന്ധി രോഗ വിദഗ്ധൻ', 'جراح عظام', 'हड्डी एवं जोड़ रोग विशेषज्ञ', 'ماہرِ ہڈی و جوڑ']],
+      [/\bent\b/, ['ചെവി, മൂക്ക്, തൊണ്ട രോഗ വിദഗ്ധൻ', 'أنف وأذن وحنجرة', 'नाक, कान एवं गला विशेषज्ञ', 'ناک، کان اور گلے کے ماہر']],
+      [/dermatologist/, ['ത്വക്ക് രോഗ വിദഗ്ധൻ', 'طبيبة جلدية', 'त्वचा रोग विशेषज्ञ', 'ماہرِ امراضِ جلد']],
+      [/orthodontist/, ['ദന്തക്രമീകരണ വിദഗ്ധൻ', 'طبيبة تقويم الأسنان', 'दंत एवं दंत-विन्यास विशेषज्ञ', 'ماہرِ دندان سازی و دانتوں کی سیدھ']],
+      [/dentist/, ['ദന്തഡോക്ടർ', 'طبيبة أسنان', 'दंत चिकित्सक', 'دانتوں کی ڈاکٹر']]
+    ];
+
+    const languages = ['ml', 'ar', 'hi', 'ur'];
+    const index = languages.indexOf(l);
+
+    for (const [pattern, values] of translations) {
+      if (pattern.test(x)) {
+        return index >= 0 ? values[index] : d.dept;
+      }
+    }
+
+    return d.dept;
+  }
+
   if(/^(hi|hello|hey|namaste|नमस्ते|ഹായ്|നമസ്കാരം|مرحبا|السلام عليكم)/i.test(n))return t.welcome;
                    
   // HIBA ASIA BRANCH INFORMATION
@@ -7682,9 +7765,9 @@ const keralaDocs = ds.filter(d => {
 
   if (keralaDocs.length) {
     return 'Kerala Doctors:\n' +
-      keralaDocs.map(d =>
-        d.name +
-        ' — ' + d.dept +
+  keralaDocs.map(d =>
+    hibaDoctorName(d) +
+    ' — ' + hibaDepartment(d) +
         ' — OPD ' + d.opd +
         ' — ' + t.time + ': ' + fmtSessions(d) +
         ' — ' + t.off + ': ' + d.off
@@ -7735,7 +7818,7 @@ function deptUrdu(value){
 }
   if(on.length){
   return t.today+'\n'+on.map(d=>
-    d.name+' — '+(lang.value==='ur'?deptUrdu(d.dept):d.dept)+
+    hibaDoctorName(d)+' — '+hibaDepartment(d)+
 ' — '+(lang.value==='ur'?'او پی ڈی ':'OPD ')+d.opd+
 ' — '+(lang.value==='ur'
   ?fmtSessions(d).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
@@ -7753,20 +7836,30 @@ if(!/department|departments|specialty|specialties|service|services|قسم|أقس
   });
 }
   const intentOff=/off|leave|holiday|അവധി|ഒഫ്|إجازة|عطلة|छुट्टी/.test(n), intentTime=/time|timing|duty|schedule|സമയം|ഡ്യൂട്ടി|മണിക്കൂർ|وقت|دوام|समय|ड्यूटी/.test(n), intentList=/all doctor|list doctor|എല്ലാ ഡോക്ട|सभी डॉक्टर|كل الاطباء/.test(n);
-  if(intentList)return t.all+'\n'+ds.map(d=>d.name+' — '+d.dept+(d.deptAr?' / '+d.deptAr:'')+' — OPD '+d.opd).join('\n');
+  if(intentList)return t.all+'\n'+ds.map(d=>hibaDoctorName(d)+' — '+hibaDepartment(d)+' — OPD '+d.opd).join('\n');
                    // Recognize dental questions in multiple languages
 if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പല്ല്|दांत|डेंटल/i.test(n)){
   matches=ds.filter(d=>
     /dent|orthodont|أسنان|اسنان|طب الاسنان/i.test(norm(d.dept))
   );
 }
-  if(matches.length){let subset=matches.slice(0,6);return subset.map(d=>t.doctor+': '+d.name+(d.nameAr?' / '+d.nameAr:'')+'\n'+t.dept+': '+d.dept+(d.deptAr?' / '+d.deptAr:'')+'\n'+t.opd+': '+d.opd+'\n'+t.country+': '+d.country+'\n'+t.off+': '+d.off+'\n'+t.time+': '+fmtSessions(d)).join('\n\n')}
+  if(matches.length){
+  let subset=matches.slice(0,6);
+  return subset.map(d=>
+    t.doctor+': '+hibaDoctorName(d)+'\n'+
+    t.dept+': '+hibaDepartment(d)+'\n'+
+    t.opd+': '+d.opd+'\n'+
+    t.country+': '+d.country+'\n'+
+    t.off+': '+d.off+'\n'+
+    t.time+': '+fmtSessions(d)
+  ).join('\n\n')
+}
   if(/cardio|heart|قلب|ഹൃദയ|हृदय/.test(n))matches=ds.filter(d=>/cardio|قلب/i.test(norm(d.dept)));
   else if(/child|paediatric|pediatric|طفل|കുട്ടി|बच्चे/.test(n))matches=ds.filter(d=>/paediatric|pediatric/i.test(norm(d.dept)));
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/.test(n))matches=ds.filter(d=>/dermat/i.test(norm(d.dept)));
   else if(/women|gyne|obstet|نساء|ഗൈന|महिला/.test(n))matches=ds.filter(d=>/gyne|obstet/i.test(norm(d.dept)));
   else if(/eye|ophthal|عيون|കണ്ണ്|आंख/.test(n))matches=ds.filter(d=>/ophthal/i.test(norm(d.dept)));
-  if(matches.length)return matches.map(d=>d.name+' — '+d.dept+' — OPD '+d.opd+' — '+t.time+': '+fmtSessions(d)+(intentOff?' — '+t.off+': '+d.off:'')).join('\n');
+  if(matches.length)return matches.map(d=>hibaDoctorName(d)+' — '+hibaDepartment(d)+' — OPD '+d.opd+' — '+t.time+': '+fmtSessions(d)+(intentOff?' — '+t.off+': '+d.off:'')).join('\n');
   return t.unknown;
  }
 
