@@ -5333,15 +5333,17 @@ window.uploadInsuranceImage = async function(file) {
       throw new Error("Please login as Admin first.");
     }
 
-    const { data: admin } = await supabaseClient
-      .from("schedule_admins")
-      .select("user_id")
-      .eq("user_id", userData.user.id)
-      .maybeSingle();
+    const { data: admin, error: adminError } = await supabaseClient
+  .from("schedule_admins")
+  .select("user_id, admin_role")
+  .eq("user_id", userData.user.id)
+  .maybeSingle();
 
-    if (!admin) {
-      throw new Error("Admin permission required.");
-    }
+if (adminError) throw adminError;
+
+if (!admin || admin.admin_role !== "main" || currentAdminRole !== "main") {
+  throw new Error("Main Admin permission required.");
+}
 
     const { error } = await supabaseClient.storage
       .from("hiba-insurance-images")
@@ -5816,6 +5818,7 @@ async function verifyPassword(e) {
 
 
 
+
 function setEditMode(state) {
   isEditMode = state;
 
@@ -5829,8 +5832,16 @@ function setEditMode(state) {
   btn.textContent = isEditMode ? "🔓 Admin Logout" : "🔑 Admin Login";
   btn.classList.toggle("active", isEditMode);
 
+  const mainControls = document.getElementById("mainAdminControls");
+
+  if (mainControls) {
+    mainControls.style.display =
+      isEditMode && currentAdminRole === "main" ? "block" : "none";
+  }
+
   render();
 }
+
 
 function resetToDefault() {
   if (!isEditMode) return;
