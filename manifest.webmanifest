@@ -9,12 +9,18 @@
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#0b7a61",
-  "icons": [
+    "icons": [
     {
       "src": "./logo%20round.png",
-      "sizes": "any",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./logo%20round.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
