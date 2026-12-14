@@ -7927,6 +7927,11 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
       /(^|[^a-z])ent([^a-z]|$)|otorhinolaryng/i.test(norm(d.dept))
     );
   }
+  else if(/general medicine|general practitioner|(^|\s)gp(\s|$)|طب عام|ജനറൽ മെഡിസിൻ|ജനറൽ മെഡിക്കൽ|सामान्य चिकित्सा/i.test(n)) {
+    matches = ds.filter(d =>
+      /general medicine|general practitioner|(^|[^a-z])gp([^a-z]|$)/i.test(norm(d.dept))
+    );
+  }
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/i.test(n)) {
     matches = ds.filter(d => /dermat/i.test(norm(d.dept)));
   }
