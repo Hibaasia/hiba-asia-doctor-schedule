@@ -7974,6 +7974,19 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
 
     return labReply[lang.value] || labReply.en;
   }
+  // X-RAY & RADIOLOGY SERVICES
+  if(/x ray|x-ray|xray|radiology|radiography|mammography|fluoroscopy|ct scan|mri|ഡിജിറ്റൽ റേഡിയോഗ്രാഫി|എക്സ് റേ|എക്സ്-റേ|എക്സ്റേ|റേഡിയോളജി|മാമോഗ്രഫി|ഫ്ലൂറോസ്കോപ്പി/i.test(n)) {
+
+    const xrayReply = {
+      en: 'Our X-Ray and Radiology Services include:\n\n• Digital Radiography\n• Dental X-Rays\n• Chest X-Rays\n• Bone and Joint X-Rays\n• Abdominal X-Rays\n• Mammography\n• Fluoroscopy\n• CT Scans\n• MRI Scans',
+      ml: 'ഞങ്ങളുടെ X-Ray & Radiology സേവനങ്ങളിൽ ഉൾപ്പെടുന്നവ:\n\n• ഡിജിറ്റൽ റേഡിയോഗ്രാഫി\n• ഡെന്റൽ X-Ray\n• ചെസ്റ്റ് X-Ray\n• എല്ലുകളുടെയും സന്ധികളുടെയും X-Ray\n• വയറിന്റെ X-Ray\n• മാമോഗ്രഫി\n• ഫ്ലൂറോസ്കോപ്പി\n• CT Scan\n• MRI Scan',
+      ar: 'تشمل خدمات الأشعة لدينا:\n\n• التصوير الشعاعي الرقمي\n• أشعة الأسنان\n• أشعة الصدر\n• أشعة العظام والمفاصل\n• أشعة البطن\n• تصوير الثدي\n• التنظير التألقي\n• الأشعة المقطعية CT\n• التصوير بالرنين المغناطيسي MRI',
+      hi: 'हमारी एक्स-रे और रेडियोलॉजी सेवाओं में शामिल हैं:\n\n• डिजिटल रेडियोग्राफी\n• डेंटल एक्स-रे\n• छाती का एक्स-रे\n• हड्डियों और जोड़ों का एक्स-रे\n• पेट का एक्स-रे\n• मैमोग्राफी\n• फ्लोरोस्कोपी\n• CT स्कैन\n• MRI स्कैन',
+      ur: 'ہماری ایکس رے اور ریڈیالوجی خدمات میں شامل ہیں:\n\n• ڈیجیٹل ریڈیوگرافی\n• دانتوں کے ایکس رے\n• سینے کے ایکس رے\n• ہڈیوں اور جوڑوں کے ایکس رے\n• پیٹ کے ایکس رے\n• میموگرافی\n• فلوروسکوپی\n• CT اسکین\n• MRI اسکین'
+    };
+
+    return xrayReply[lang.value] || xrayReply.en;
+  }
 
   if(/cardio|cardiology|heart|قلب|ഹൃദയ|ഹൃദ്രോഗ|കാർഡിയോളജി|हृदय|दिल|امراض القلب/i.test(n)) {
     const noCardiology = {
