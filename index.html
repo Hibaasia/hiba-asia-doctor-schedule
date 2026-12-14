@@ -7961,6 +7961,19 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
       (intentOff ? ' — ' + t.off + ': ' + d.off : '')
     ).join('\n\n');
   }
+  // LABORATORY SERVICES
+  if(/laboratory|laboratories|\blab\b|blood test|urine test|stool test|hematology|biochemical|microbiology|immunology|histopathology|cytology|ലബോറട്ടറി|രക്ത പരിശോധന|രക്തപരിശോധന|മൂത്ര പരിശോധന|മൂത്രപരിശോധന|മല പരിശോധന/i.test(n)) {
+
+    const labReply = {
+      en: 'Our Laboratory Services include:\n\n• Blood Tests\n• Urine Tests\n• Stool Tests\n• Biochemical Analysis\n• Hematology\n• Microbiology\n• Immunology\n• Histopathology\n• Cytology',
+      ml: 'ഞങ്ങളുടെ ലബോറട്ടറി സേവനങ്ങളിൽ ഉൾപ്പെടുന്നവ:\n\n• രക്ത പരിശോധനകൾ (Blood Tests)\n• മൂത്ര പരിശോധനകൾ (Urine Tests)\n• മല പരിശോധനകൾ (Stool Tests)\n• ബയോകെമിക്കൽ പരിശോധനകൾ\n• ഹെമറ്റോളജി\n• മൈക്രോബയോളജി\n• ഇമ്മ്യൂണോളജി\n• ഹിസ്റ്റോപാത്തോളജി\n• സൈറ്റോളജി',
+      ar: 'تشمل خدمات المختبر لدينا:\n\n• فحوصات الدم\n• فحوصات البول\n• فحوصات البراز\n• التحليل الكيميائي الحيوي\n• أمراض الدم\n• الأحياء الدقيقة\n• المناعة\n• علم الأنسجة المرضية\n• علم الخلايا',
+      hi: 'हमारी प्रयोगशाला सेवाओं में शामिल हैं:\n\n• रक्त परीक्षण\n• मूत्र परीक्षण\n• मल परीक्षण\n• जैव रासायनिक विश्लेषण\n• हेमेटोलॉजी\n• माइक्रोबायोलॉजी\n• इम्यूनोलॉजी\n• हिस्टोपैथोलॉजी\n• साइटोलॉजी',
+      ur: 'ہماری لیبارٹری خدمات میں شامل ہیں:\n\n• خون کے ٹیسٹ\n• پیشاب کے ٹیسٹ\n• پاخانے کے ٹیسٹ\n• بائیو کیمیکل تجزیہ\n• ہیماتولوجی\n• مائیکرو بایولوجی\n• امیونولوجی\n• ہسٹوپیتھالوجی\n• سائٹولوجی'
+    };
+
+    return labReply[lang.value] || labReply.en;
+  }
 
   if(/cardio|cardiology|heart|قلب|ഹൃദയ|ഹൃദ്രോഗ|കാർഡിയോളജി|हृदय|दिल|امراض القلب/i.test(n)) {
     const noCardiology = {
