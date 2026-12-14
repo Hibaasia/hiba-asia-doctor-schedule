@@ -7946,7 +7946,7 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
   else if(/eye|ophthal|عيون|കണ്ണ്|നേത്ര|आंख|नेत्र/i.test(n)) {
     matches = ds.filter(d => /ophthal/i.test(norm(d.dept)));
   }
-  else if(/general surgery|surgeon|جراحة عامة|ജനറൽ സർജറി|ശസ്ത്രക്രിയ|सामान्य सर्जरी/i.test(n)) {
+    else if(/general surgery|surgeon|جراحة عامة|ജനറൽ സർജറി|ശസ്ത്രക്രിയ|सामान्य सर्जरी/i.test(n)) {
     matches = ds.filter(d =>
       /general surgery|جراحة عامة/i.test(norm(d.dept))
     );
