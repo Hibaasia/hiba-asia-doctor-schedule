@@ -7999,6 +7999,19 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
 
     return xrayReply[lang.value] || xrayReply.en;
   }
+  // ULTRASOUND SERVICES
+  if(/ultrasound|ultra sound|sonography|abdominal scan|pelvic scan|obstetric scan|vascular scan|thyroid scan|musculoskeletal scan|pediatric scan|paediatric scan|അൾട്രാസൗണ്ട്|അൾട്രാ സൗണ്ട്|അൾട്രാസൗണ്ട് പരിശോധന|അൾട്രാസൗണ്ട് സ്കാൻ/i.test(n)) {
+
+    const ultrasoundReply = {
+      en: 'Our Ultrasound Services include:\n\n• Abdominal Ultrasound\n• Pelvic Ultrasound\n• Obstetric Ultrasound\n• Vascular Ultrasound\n• Thyroid Ultrasound\n• Musculoskeletal Ultrasound\n• Pediatric Ultrasound',
+      ml: 'ഞങ്ങളുടെ അൾട്രാസൗണ്ട് സേവനങ്ങളിൽ ഉൾപ്പെടുന്നവ:\n\n• വയറിന്റെ അൾട്രാസൗണ്ട് (Abdominal Ultrasound)\n• പെൽവിക് അൾട്രാസൗണ്ട് (Pelvic Ultrasound)\n• ഗർഭകാല അൾട്രാസൗണ്ട് (Obstetric Ultrasound)\n• രക്തക്കുഴലുകളുടെ അൾട്രാസൗണ്ട് (Vascular Ultrasound)\n• തൈറോയ്ഡ് അൾട്രാസൗണ്ട് (Thyroid Ultrasound)\n• പേശികളുടെയും സന്ധികളുടെയും അൾട്രാസൗണ്ട് (Musculoskeletal Ultrasound)\n• കുട്ടികൾക്കുള്ള അൾട്രാസൗണ്ട് (Pediatric Ultrasound)',
+      ar: 'تشمل خدمات الموجات فوق الصوتية لدينا:\n\n• تصوير البطن بالموجات فوق الصوتية\n• تصوير الحوض بالموجات فوق الصوتية\n• تصوير الحمل بالموجات فوق الصوتية\n• تصوير الأوعية الدموية\n• تصوير الغدة الدرقية\n• تصوير العضلات والمفاصل\n• تصوير الأطفال بالموجات فوق الصوتية',
+      hi: 'हमारी अल्ट्रासाउंड सेवाओं में शामिल हैं:\n\n• पेट का अल्ट्रासाउंड\n• पेल्विक अल्ट्रासाउंड\n• गर्भावस्था संबंधी अल्ट्रासाउंड\n• रक्त वाहिकाओं का अल्ट्रासाउंड\n• थायरॉइड अल्ट्रासाउंड\n• मांसपेशियों और जोड़ों का अल्ट्रासाउंड\n• बच्चों का अल्ट्रासाउंड',
+      ur: 'ہماری الٹراساؤنڈ خدمات میں شامل ہیں:\n\n• پیٹ کا الٹراساؤنڈ\n• پیلوک الٹراساؤنڈ\n• حمل کا الٹراساؤنڈ\n• خون کی نالیوں کا الٹراساؤنڈ\n• تھائیرائیڈ الٹراساؤنڈ\n• پٹھوں اور جوڑوں کا الٹراساؤنڈ\n• بچوں کا الٹراساؤنڈ'
+    };
+
+    return ultrasoundReply[lang.value] || ultrasoundReply.en;
+  }
 
   if(/cardio|cardiology|heart|قلب|ഹൃദയ|ഹൃദ്രോഗ|കാർഡിയോളജി|हृदय|दिल|امراض القلب/i.test(n)) {
     const noCardiology = {
