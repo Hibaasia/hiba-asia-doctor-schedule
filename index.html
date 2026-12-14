@@ -7932,6 +7932,11 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
       /general medicine|general practitioner|(^|[^a-z])gp([^a-z]|$)/i.test(norm(d.dept))
     );
   }
+  else if(/internal medicine|internist|باطنية|ആന്തരിക രോഗ|ഇന്റേണൽ മെഡിസിൻ|आंतरिक चिकित्सा/i.test(n)) {
+    matches = ds.filter(d =>
+      /internal medicine|internist|باطنية/i.test(norm(d.dept))
+    );
+  }
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/i.test(n)) {
     matches = ds.filter(d => /dermat/i.test(norm(d.dept)));
   }
