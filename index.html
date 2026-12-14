@@ -7964,6 +7964,19 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
 
     return eyeReply[lang.value] || eyeReply.en;
   }
+  // OPHTHALMOLOGY SERVICES — PRIORITY
+  if(/eye exam|eye examination|comprehensive eye|vision correction|glasses|spectacles|contact lenses|കണ്ണ് പരിശോധന|നേത്ര പരിശോധന|നേത്രരോഗ വിഭാഗം|കണ്ണട|കോൺടാക്റ്റ് ലെൻസ്|കാഴ്ച പരിശോധന/i.test(n)) {
+
+    const eyeReply = {
+      en: 'Our Ophthalmology Services include:\n\n• Comprehensive Eye Exams\n• Vision Correction (Glasses and Contact Lenses)',
+      ml: 'ഞങ്ങളുടെ നേത്രരോഗ വിഭാഗത്തിലെ സേവനങ്ങളിൽ ഉൾപ്പെടുന്നവ:\n\n• സമഗ്രമായ കണ്ണ് പരിശോധന (Comprehensive Eye Exams)\n• കാഴ്ച തിരുത്തൽ — കണ്ണടകളും കോൺടാക്റ്റ് ലെൻസുകളും (Vision Correction)',
+      ar: 'تشمل خدمات طب العيون لدينا:\n\n• فحوصات شاملة للعين\n• تصحيح النظر (النظارات والعدسات اللاصقة)',
+      hi: 'हमारी नेत्र रोग सेवाओं में शामिल हैं:\n\n• व्यापक नेत्र परीक्षण\n• दृष्टि सुधार (चश्मा और कॉन्टैक्ट लेंस)',
+      ur: 'ہماری امراضِ چشم کی خدمات میں شامل ہیں:\n\n• آنکھوں کا جامع معائنہ\n• نظر کی درستگی (عینک اور کانٹیکٹ لینز)'
+    };
+
+    return eyeReply[lang.value] || eyeReply.en;
+  }
   if(matches.length) {
     return matches.map(d =>
       hibaDoctorName(d) +
