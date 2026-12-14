@@ -7922,6 +7922,11 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
   else if(/urolog|urinary|kidney|مثانة|مسالك|മൂത്ര|യൂറോളജി|गुर्दा|मूत्र/i.test(n)) {
     matches = ds.filter(d => /urolog|مسالك/i.test(norm(d.dept)));
   }
+  else if(/\bENT\b|ear|nose|throat|ചെവി|മൂക്ക്|തൊണ്ട|أنف|أذن|حنجرة/i.test(n)) {
+    matches = ds.filter(d =>
+      /(^|[^a-z])ent([^a-z]|$)|otorhinolaryng/i.test(norm(d.dept))
+    );
+  }
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/i.test(n)) {
     matches = ds.filter(d => /dermat/i.test(norm(d.dept)));
   }
