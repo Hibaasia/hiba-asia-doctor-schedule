@@ -7916,6 +7916,9 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
   else if(/child|paediatric|pediatric|طفل|കുട്ടി|ശിശുരോഗ|बच्चे|बाल रोग/i.test(n)) {
     matches = ds.filter(d => /paediatric|pediatric/i.test(norm(d.dept)));
   }
+  else if(/orthop|orthopaed|bone|عظام|അസ്ഥി|അസ്ഥിരോഗ|ഓർത്തോ|हड्डी|अस्थि/i.test(n)) {
+    matches = ds.filter(d => /orthop|orthopaed|عظام/i.test(norm(d.dept)));
+  }
   else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/i.test(n)) {
     matches = ds.filter(d => /dermat/i.test(norm(d.dept)));
   }
