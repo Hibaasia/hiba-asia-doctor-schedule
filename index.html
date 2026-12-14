@@ -7908,25 +7908,47 @@ if(/dent|tooth|teeth|أسنان|اسنان|طب الاسنان|ദന്ത|പ�
     /dent|orthodont|أسنان|اسنان|طب الاسنان/i.test(norm(d.dept))
   );
 }
-  if(matches.length){
-  let subset=matches.slice(0,6);
-  return subset.map(d=>
-    t.doctor+': '+hibaDoctorName(d)+'\n'+
-    t.dept+': '+hibaDepartment(d)+'\n'+
-    t.opd+': '+d.opd+'\n'+
-    t.country+': '+d.country+'\n'+
-    t.off+': '+d.off+'\n'+
-    t.time+': '+fmtSessions(d)
-  ).join('\n\n')
-}
-  if(/cardio|heart|قلب|ഹൃദയ|हृदय/.test(n))matches=ds.filter(d=>/cardio|قلب/i.test(norm(d.dept)));
-  else if(/child|paediatric|pediatric|طفل|കുട്ടി|बच्चे/.test(n))matches=ds.filter(d=>/paediatric|pediatric/i.test(norm(d.dept)));
-  else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/.test(n))matches=ds.filter(d=>/dermat/i.test(norm(d.dept)));
-  else if(/women|gyne|obstet|نساء|ഗൈന|महिला/.test(n))matches=ds.filter(d=>/gyne|obstet/i.test(norm(d.dept)));
-  else if(/eye|ophthal|عيون|കണ്ണ്|आंख/.test(n))matches=ds.filter(d=>/ophthal/i.test(norm(d.dept)));
-  if(matches.length)return matches.map(d=>hibaDoctorName(d)+' — '+hibaDepartment(d)+' — OPD '+d.opd+' — '+t.time+': '+fmtSessions(d)+(intentOff?' — '+t.off+': '+d.off:'')).join('\n');
+
+  // DEPARTMENT SEARCH — check department before general doctor-name matches
+  if(/cardio|cardiology|heart|قلب|ഹൃദയ|ഹൃദ്രോഗ|കാർഡിയോളജി|हृदय|दिल|امراض القلب/i.test(n)) {
+    matches = ds.filter(d => /cardio|cardiolog|قلب/i.test(norm(d.dept)));
+  }
+  else if(/child|paediatric|pediatric|طفل|കുട്ടി|ശിശുരോഗ|बच्चे|बाल रोग/i.test(n)) {
+    matches = ds.filter(d => /paediatric|pediatric/i.test(norm(d.dept)));
+  }
+  else if(/skin|derma|جلدية|ത്വക്ക്|त्वचा/i.test(n)) {
+    matches = ds.filter(d => /dermat/i.test(norm(d.dept)));
+  }
+  else if(/women|gyne|obstet|نساء|ഗൈന|സ്ത്രീരോഗ|महिला/i.test(n)) {
+    matches = ds.filter(d => /gyne|obstet/i.test(norm(d.dept)));
+  }
+  else if(/eye|ophthal|عيون|കണ്ണ്|നേത്ര|आंख|नेत्र/i.test(n)) {
+    matches = ds.filter(d => /ophthal/i.test(norm(d.dept)));
+  }
+
+  if(matches.length) {
+    return matches.map(d =>
+      hibaDoctorName(d) +
+      ' — ' + hibaDepartment(d) +
+      ' — OPD ' + d.opd +
+      ' — ' + t.time + ': ' + fmtSessions(d) +
+      (intentOff ? ' — ' + t.off + ': ' + d.off : '')
+    ).join('\n\n');
+  }
+
+  if(/cardio|cardiology|heart|قلب|ഹൃദയ|ഹൃദ്രോഗ|കാർഡിയോളജി|हृदय|दिल|امراض القلب/i.test(n)) {
+    const noCardiology = {
+      en: 'No Cardiology doctor is currently listed in the schedule.',
+      ml: 'നിലവിലെ ഡോക്ടർ ഷെഡ്യൂളിൽ കാർഡിയോളജി വിഭാഗത്തിലെ ഡോക്ടറെ കണ്ടെത്താനായില്ല.',
+      ar: 'لا يوجد طبيب قلب مدرج حالياً في جدول الأطباء.',
+      hi: 'वर्तमान डॉक्टर शेड्यूल में हृदय रोग विशेषज्ञ सूचीबद्ध नहीं हैं।',
+      ur: 'موجودہ ڈاکٹر شیڈول میں ماہرِ امراضِ قلب درج نہیں ہیں۔'
+    };
+    return noCardiology[lang.value] || noCardiology.en;
+  }
+
   return t.unknown;
- }
+
 
 async function send(q,fromVoice=false){
   q=String(q||'').trim();
