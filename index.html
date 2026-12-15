@@ -7550,8 +7550,15 @@ const spokenText = String(text || '')
 
     if (voice) utterance.voice = voice;
 
-    utterance.onend = speakNextChunk;
-    utterance.onerror = speakNextChunk;
+    utterance.onend = () => {
+  if (window.hibaSpeechRunId !== speechRunId) return;
+  setTimeout(speakNextChunk, 250);
+};
+
+utterance.onerror = () => {
+  if (window.hibaSpeechRunId !== speechRunId) return;
+  setTimeout(speakNextChunk, 250);
+};
 
     window.speechSynthesis.speak(utterance);
   }
