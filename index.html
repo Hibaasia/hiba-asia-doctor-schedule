@@ -7918,18 +7918,18 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
     }
 
     if(upcoming.length){
-  sections.push(formatDoctorList(upcoming));
+  sections.push(
+    '🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
+    formatDoctorList(upcoming)
+  );
 }
 
 return t.today +
   '\n\n' +
-  sections[0] +
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n\n' +
-  '🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
-  (upcoming.length ? sections[1] : '');
+  sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
 
-  return t.today+'\n'+t.unknown;
 }
+return t.today+'\n'+t.unknown;
 
   let matches=[];
 if(!/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n)){
