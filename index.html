@@ -7477,6 +7477,15 @@ const spokenText = String(text || '')
   .replace(/\bDr\.?\s*Murtaza Bakhsh\b/gi, () =>
     lang.value === 'en' ? 'Doctor Murtaza Baksh' : 'Murtaza Bakhsh'
   )
+        .replace(/\bFathima Zuhra\b/gi, () =>
+    lang.value === 'en' ? 'Fathima Zoo-hra' : 'Fathima Zuhra'
+  )
+  .replace(/\bMuhamed Gandil\b/gi, () =>
+    lang.value === 'en' ? 'Muhamed Gan-dil' : 'Muhamed Gandil'
+  )
+  .replace(/\bMuhamed Wahid Redwan\b/gi, () =>
+    lang.value === 'en' ? 'Muhamed Wahid Red-wan' : 'Muhamed Wahid Redwan'
+  )
   .replace(/\bDR\.?\s*/gi, lang.value === 'en' ? 'Doctor ' : 'Dr. ')
   .replace(/\bOPD\s*(\d+)\b/gi, (m, n) =>
     isMl ? 'OPD നമ്പർ ' + n :
