@@ -7870,8 +7870,8 @@ return t.unknown;
 let cur = p.h * 60 + p.m;
 
 let on = ds.filter(d => {
-  let status = getStatus(d, cur, p.s);
-  return status.live === true;
+  const status = getStatus(d, cur, p.s);
+  return status.live === true || status.upcomingToday === true;
 });
        console.log("RIYADH CURRENT TIME:", p);
 console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
