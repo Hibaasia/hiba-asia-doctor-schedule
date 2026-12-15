@@ -7909,14 +7909,9 @@ if(on.length){
       .trim();
 
   const formatDoctorList = list => list.map(d =>
-    cleanText(hibaDoctorName(d)) +
-    ' — ' + cleanText(hibaDepartment(d)) +
-    ' — ' + (lang.value === 'ur' ? 'او پی ڈی ' : 'OPD ') +
-    cleanText(d.opd) +
-    ' — ' + (lang.value === 'ur'
-      ? cleanText(fmtSessions(d)).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
-      : cleanText(fmtSessions(d)))
-   ).join('\n\n────────────────────\n\n');
+  cleanText(hibaDoctorName(d)) +
+  ' — ' + cleanText(hibaDepartment(d))
+).join('. ');
 
   let sections = [];
 
