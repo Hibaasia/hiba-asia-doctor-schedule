@@ -7884,52 +7884,55 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
   
   
   
-  if(on.length){
+  
+if(on.length){
 
-    const onDuty = on.filter(d =>
-      getStatus(d, cur, p.s).live === true
-    );
-
-    const upcoming = on.filter(d =>
-      getStatus(d, cur, p.s).upcomingToday === true
-    );
-
-    const cleanText = value =>
-  String(value || '')
-    .replace(/\*\*/g, '')
-    .replace(/\*/g, '')
-    .replace(/<[^>]*>/g, '')
-    .trim();
-
-    const formatDoctorList = list => list.map(d =>
-      cleanText(hibaDoctorName(d)) +
-      ' — ' + cleanText(hibaDepartment(d)) +
-      ' — ' + (lang.value==='ur'?'او پی ڈی ':'OPD ') +
-      cleanText(d.opd) +
-      ' — ' + (lang.value==='ur'
-        ? cleanText(fmtSessions(d)).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
-        : cleanText(fmtSessions(d)))
-    ).join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
-
-    let sections = [];
-
-    if(onDuty.length){
-      sections.push('🟢 𝐎𝐍 𝐃𝐔𝐓𝐘\n\n'+formatDoctorList(onDuty));
-    }
-
-    if(upcoming.length){
-  sections.push(
-    '🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
-    formatDoctorList(upcoming)
+  const onDuty = on.filter(d =>
+    getStatus(d, cur, p.s).live === true
   );
+
+  const upcoming = on.filter(d =>
+    getStatus(d, cur, p.s).upcomingToday === true
+  );
+
+  const cleanText = value =>
+    String(value || '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/\*/g, '')
+      .trim();
+
+  const formatDoctorList = list => list.map(d =>
+    cleanText(hibaDoctorName(d)) +
+    ' — ' + cleanText(hibaDepartment(d)) +
+    ' — ' + (lang.value === 'ur' ? 'او پی ڈی ' : 'OPD ') +
+    cleanText(d.opd) +
+    ' — ' + (lang.value === 'ur'
+      ? cleanText(fmtSessions(d)).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
+      : cleanText(fmtSessions(d)))
+  ).join('\n\n');
+
+  let sections = [];
+
+  if(onDuty.length){
+    sections.push(
+      '🟢 𝐎𝐍 𝐃𝐔𝐓𝐘\n\n' +
+      formatDoctorList(onDuty)
+    );
+  }
+
+  if(upcoming.length){
+    sections.push(
+      '🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
+      formatDoctorList(upcoming)
+    );
+  }
+
+  return t.today + '\n\n' +
+    sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
 }
 
-return t.today +
-  '\n\n' +
-  sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
-
-}
 return t.today+'\n'+t.unknown;
+
 
   let matches=[];
 if(!/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n)){
