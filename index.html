@@ -7883,6 +7883,7 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
 
   
   
+  
   if(on.length){
 
     const onDuty = on.filter(d =>
@@ -7894,7 +7895,10 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
     );
 
     const cleanText = value =>
-      String(value || '').replace(/\*/g, '').trim();
+      String(value || '')
+        .replace(/<[^>]*>/g, '')
+        .replace(/\*/g, '')
+        .trim();
 
     const formatDoctorList = list => list.map(d =>
       cleanText(hibaDoctorName(d)) +
@@ -7909,11 +7913,11 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
     let sections = [];
 
     if(onDuty.length){
-      sections.push('**🟢 ON DUTY**\n\n'+formatDoctorList(onDuty));
+      sections.push('🟢 𝐎𝐍 𝐃𝐔𝐓𝐘\n\n'+formatDoctorList(onDuty));
     }
 
     if(upcoming.length){
-      sections.push('**🟡 UPCOMING TODAY**\n\n'+formatDoctorList(upcoming));
+      sections.push('🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n'+formatDoctorList(upcoming));
     }
 
     return t.today+'\n\n'+sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
@@ -7921,6 +7925,7 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
 
   return t.today+'\n'+t.unknown;
 }
+
   let matches=[];
 if(!/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n)){
   matches=ds.filter(d=>{
