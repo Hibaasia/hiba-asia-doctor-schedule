@@ -7918,8 +7918,11 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
     }
 
     if(upcoming.length){
-      sections.push('🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n'+formatDoctorList(upcoming));
-    }
+  sections.push(
+    '\n🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
+    formatDoctorList(upcoming)
+  );
+}
 
     return t.today+'\n\n'+sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
   }
