@@ -7895,10 +7895,11 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
     );
 
     const cleanText = value =>
-      String(value || '')
-        .replace(/<[^>]*>/g, '')
-        .replace(/\*/g, '')
-        .trim();
+  String(value || '')
+    .replace(/\*\*/g, '')
+    .replace(/\*/g, '')
+    .replace(/<[^>]*>/g, '')
+    .trim();
 
     const formatDoctorList = list => list.map(d =>
       cleanText(hibaDoctorName(d)) +
