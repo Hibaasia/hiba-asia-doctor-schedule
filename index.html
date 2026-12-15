@@ -7881,17 +7881,40 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
 })));
        
 
+  
   if(on.length){
-  return t.today+'\n'+on.map(d=>
-    hibaDoctorName(d)+' — '+hibaDepartment(d)+
-' — '+(lang.value==='ur'?'او پی ڈی ':'OPD ')+d.opd+
-' — '+(lang.value==='ur'
-  ?fmtSessions(d).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
-  :fmtSessions(d))
-  ).join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
-}
+
+    const onDuty = on.filter(d =>
+      getStatus(d, cur, p.s).live === true
+    );
+
+    const upcoming = on.filter(d =>
+      getStatus(d, cur, p.s).upcomingToday === true
+    );
+
+    const formatDoctorList = list => list.map(d =>
+      hibaDoctorName(d)+' — '+hibaDepartment(d)+
+      ' — '+(lang.value==='ur'?'او پی ڈی ':'OPD ')+d.opd+
+      ' — '+(lang.value==='ur'
+        ?fmtSessions(d).replace(/\bAM\b/g,'صبح').replace(/\bPM\b/g,'شام')
+        :fmtSessions(d))
+    ).join('\n\n');
+
+    let sections = [];
+
+    if(onDuty.length){
+      sections.push('🟢 ON DUTY\n\n'+formatDoctorList(onDuty));
+    }
+
+    if(upcoming.length){
+      sections.push('🟡 UPCOMING TODAY\n\n'+formatDoctorList(upcoming));
+    }
+
+    return t.today+'\n\n'+sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
+  }
 
   return t.today+'\n'+t.unknown;
+
 }
   let matches=[];
 if(!/department|departments|specialty|specialties|service|services|قسم|أقسام|تخصص|خدمات|വിഭാഗം|ഡിപ്പാർട്ട്മെന്റ്|सेवाएं|विभाग/.test(n)){
