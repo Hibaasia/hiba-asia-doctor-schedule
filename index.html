@@ -7569,7 +7569,7 @@ const spokenText = String(text || '')
   if(who==='bot' && String(text).includes('━━━━━━━━━━━━━━━━━━━━') && /DR\./i.test(String(text))){
     const sections=String(text).split('━━━━━━━━━━━━━━━━━━━━');
     const first=sections.shift();
-    const match=first.search(/DR\./i);
+    const match=first.indexOf('🟢 𝐎𝐍 𝐃𝐔𝐓𝐘');
 
     if(match>=0){
       const intro=first.slice(0,match).trim();
