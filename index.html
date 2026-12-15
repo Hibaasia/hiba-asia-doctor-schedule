@@ -9301,36 +9301,45 @@ window.closeGreetingForm = function(){
   margin-top:7px;
 }
 
-/* ===== HIBA ASIA PREMIUM DOCTOR CARDS ===== */
+
+/* ===== HIBA ASIA PREMIUM DOCTOR CARDS V2 ===== */
 
 .doctor{
-  background:linear-gradient(155deg,#ffffff,#f7fbfd) !important;
-  border:1px solid #dce8ee !important;
-  border-top:4px solid #087dca !important;
-  border-radius:17px !important;
-  padding:15px 12px !important;
-  gap:10px !important;
-  box-shadow:0 5px 18px rgba(16,59,101,.09) !important;
+  background:linear-gradient(145deg,#ffffff,#f6fafc) !important;
+  border:1px solid #dce8ef !important;
+  border-top:4px solid #1685c5 !important;
+  border-radius:18px !important;
+  padding:16px 13px !important;
+  gap:11px !important;
+  box-shadow:0 5px 18px rgba(16,59,101,.08) !important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease !important;
 }
 
+/* ON DUTY */
 .doctor.live{
-  border-top-color:#08a66a !important;
-  background:linear-gradient(160deg,#effcf6,#ffffff 75%) !important;
+  border-top-color:#079b68 !important;
+  background:linear-gradient(155deg,#eafaf2,#ffffff 78%) !important;
+  border-color:#ccebdc !important;
+  border-top-width:4px !important;
 }
 
+/* UPCOMING TODAY */
 .doctor.soon{
-  border-top-color:#e2a43a !important;
-  background:linear-gradient(160deg,#fffaf0,#ffffff 75%) !important;
+  border-top-color:#1678d2 !important;
+  background:linear-gradient(155deg,#eef6ff,#ffffff 78%) !important;
+  border-color:#d3e5f8 !important;
+  border-top-width:4px !important;
 }
 
 /* WEEKLY OFF */
 .doctor.off{
   border-top-color:#94a3b8 !important;
+  background:linear-gradient(155deg,#f1f5f9,#ffffff 78%) !important;
 }
 
 /* DOCTOR ON LEAVE */
 .doctor.leave{
-  background:#fff7ed !important;
+  background:linear-gradient(155deg,#fff7ed,#ffffff 78%) !important;
   border:1px solid #fed7aa !important;
   border-top:4px solid #f59e0b !important;
 }
@@ -9340,10 +9349,11 @@ window.closeGreetingForm = function(){
   box-shadow:0 12px 26px rgba(217,119,6,.16) !important;
 }
 
-.doctor:hover{
-  transform:translateY(-5px);
-  box-shadow:0 12px 26px rgba(16,59,101,.16) !important;
-  border-color:#9cc9dc !important;
+@media (hover:hover){
+  .doctor:hover{
+    transform:translateY(-4px);
+    box-shadow:0 13px 28px rgba(16,59,101,.13) !important;
+  }
 }
 
 .avatar{
@@ -9351,60 +9361,78 @@ window.closeGreetingForm = function(){
   height:104px !important;
   border:3px solid #ffffff !important;
   outline:2px solid #b9dce5;
-  box-shadow:0 5px 16px rgba(16,59,101,.16) !important;
+  box-shadow:0 5px 16px rgba(16,59,101,.14) !important;
 }
 
 .name-ar{
-  font-size:15px !important;
+  font-size:16px !important;
   font-weight:900 !important;
   color:#103b65 !important;
+  line-height:1.6 !important;
 }
 
 .name-en{
   font-size:14px !important;
   font-weight:900 !important;
   color:#174d73 !important;
+  line-height:1.5 !important;
 }
 
 .country{
   font-size:10px !important;
   font-weight:800 !important;
-  padding:4px 11px !important;
+  padding:5px 11px !important;
+  border-radius:20px !important;
 }
 
 .dept{
-  border:1px solid #d5e9ec;
-  border-radius:9px !important;
-  font-weight:800 !important;
-  padding:8px !important;
+  background:#f0f8fa !important;
+  border:1px solid #d1e7eb !important;
+  border-radius:10px !important;
+  font-weight:900 !important;
+  padding:9px !important;
+  color:#15536b !important;
+  line-height:1.6 !important;
 }
 
 .detail{
-  background:#f0f5f9 !important;
-  border:1px solid #e1eaf0;
-  border-radius:9px !important;
-  padding:8px 5px !important;
+  background:#f3f7fa !important;
+  border:1px solid #e1eaf0 !important;
+  border-radius:10px !important;
+  padding:9px 6px !important;
 }
 
 .detail b{
-  color:#174766;
-  font-weight:900 !important;
-}
-
-.times{
-  background:#f0f7fb !important;
-  border:1px solid #dceaf2 !important;
-  border-radius:9px !important;
-  padding:9px !important;
   color:#174766 !important;
   font-weight:900 !important;
 }
 
+.times{
+  background:#edf6fb !important;
+  border:1px solid #d5e8f2 !important;
+  border-radius:10px !important;
+  padding:10px !important;
+  color:#174766 !important;
+  font-weight:900 !important;
+}
+
+/* STATUS BADGES */
 .status{
-  padding:6px 11px !important;
+  padding:7px 12px !important;
   font-size:10px !important;
   font-weight:900 !important;
-  box-shadow:0 2px 5px rgba(0,0,0,.05);
+  border-radius:20px !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+
+.doctor.live .status{
+  background:#d9f7e8 !important;
+  color:#087747 !important;
+}
+
+.doctor.soon .status{
+  background:#dceeff !important;
+  color:#145da0 !important;
 }
 
 .enquire{
@@ -9412,8 +9440,15 @@ window.closeGreetingForm = function(){
   padding:12px !important;
   font-weight:900 !important;
 }
-/* MOBILE: Keep both shift times inside the duty box */
-@media (max-width: 600px){
+
+/* MOBILE SHIFT TIMES */
+@media (max-width:600px){
+
+  .doctor{
+    border-radius:15px !important;
+    padding:13px 10px !important;
+    gap:9px !important;
+  }
 
   .times{
     width:100% !important;
