@@ -7924,12 +7924,7 @@ console.log("CURRENT DUTY DEBUG:", ds.map(d => ({
   );
 }
 
-    return t.today +
-  '\n\n' +
-  sections[0] +
-  '\n\n━━━━━━━━━━━━━━━━━━━━\n\n' +
-  '🟡 𝐔𝐏𝐂𝐎𝐌𝐈𝐍𝐆 𝐓𝐎𝐃𝐀𝐘\n\n' +
-  (upcoming.length ? formatDoctorList(upcoming) : '');
+    return t.today+'\n\n'+sections.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n');
 
   return t.today+'\n'+t.unknown;
 }
