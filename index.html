@@ -8255,6 +8255,7 @@ if (launch) {
 if (close) {
   close.addEventListener('click', () => {
     stopVoice();
+    window.speechSynthesis.cancel();
     panel.classList.remove('open');
   });
 }
